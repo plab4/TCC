@@ -1,0 +1,98 @@
+parágrafos fora das listas: original 1543, novo 1687
+
+[1] parágrafos do original presentes sem alteração (após a renumeração): 1521 de 1543
+    blocos reescritos: 14; parágrafos novos: 58; parágrafos removidos sem substituto: 0
+
+[1a] blocos reescritos: números e palavras do original ausentes do bloco novo
+  - original 55..55 -> novo 55..59: «O procedimento foi aplicado a três mecanismos de arquitetura distinta, chamados no restant…»
+  - original 72..72 -> novo 76..80: «O torque exigido do ombro depende do ângulo de elevação (θ). Sob condições estáticas ou se…»
+  - original 75..75 -> novo 83..83: «Quanto à fonte de energia, esses dispositivos são ativos, com atuadores, sensores e malhas…»
+  - original 80..82 -> novo 91..93: «A US 9.889.554 B2 (van Engelhoven; Kazerooni, 2018) descreve um arranjo desse tipo: um elo…»
+  - original 85..85 -> novo 96..96: «Okabe, Brittes e Brito (2026) usaram curvas de patente, entre elas as da US 9.889.554 B2 e…»
+      números que saíram do bloco: {'56': 1} {'56': 'AUSENTE'}
+  - original 91..92 -> novo 102..121: «Três arquiteturas comerciais consolidaram soluções distintas para esse problema. O shoulde…»
+      palavras que saíram do bloco: {'esses': 'em parágrafo novo'}
+  - original 96..97 -> novo 125..126: «Wu, Wang e Du (2016) aplicam o princípio a um exoesqueleto de membro superior e relatam re…»
+  - original 102..102 -> novo 131..135: «Quando os parâmetros construtivos não são divulgados pelo fabricante, resta identificá-los…»
+  - original 109..109 -> novo 142..142: «O trabalho é teórico-computacional. O procedimento parte da reconstrução geométrica do mec…»
+  - original 113..117 -> novo 149..153: «No exoesqueleto 1, a geometria do gerador de torque da US 9.889.554 B2 foi reconstruída no…»
+      palavras que saíram do bloco: {'dispositivo': 'em parágrafo novo', 'descreve': 'em parágrafo novo', 'elemento': 'em parágrafo novo', 'formado': 'em parágrafo novo', 'distanciador': 'em parágrafo novo', 'concha': 'em parágrafo novo', 'extremidade': 'em parágrafo novo', 'superior': 'em parágrafo novo', 'cuja': 'em parágrafo novo', 'inferior': 'em parágrafo novo', 'apoia': 'em parágrafo novo'}
+  - original 127..127 -> novo 163..166: «Os três mecanismos são tratados como planos, com origem O no eixo de rotação do braço. Os …»
+  - original 342..342 -> novo 381..412: «No exoesqueleto 1, a referência de comparação é a curva torque × ângulo do gerador de torq…»
+      números que saíram do bloco: {'56': 1} {'56': 'AUSENTE'}
+  - original 382..382 -> novo 452..474: «Em cada mecanismo, o parâmetro geométrico que pode ser pré-configurado durante o uso foi v…»
+  - original 1499..1499 -> novo 1643..1643: «Comparados os três, o pico de assistência fica 8,0° acima do pico gravitacional no primeir…»
+
+[2] números distintos no original: 960; com menos ocorrências na versão nova: 1
+    56: 6 -> 4
+
+[3] equações (m:oMath): original 64, novo 64; sequência idêntica byte a byte: True
+    números de equação: original 64 (1 a 64), novo 64; iguais: True; sequência 1..N contínua: True
+
+[4] parágrafos depois do título REFERÊNCIAS: original 38, novo 38; idênticos: True
+
+[5] Figura: legendas 31, numeração 1..N contínua: True; entradas na lista 31; texto de cada entrada igual ao da legenda: True
+
+[5] Tabela: legendas 22, numeração 1..N contínua: True; entradas na lista 22; texto de cada entrada igual ao da legenda: True
+    sumário: entradas original 36, novo 36; títulos idênticos: True
+
+[6] parágrafos novos ou reescritos: 166; travessões, meias-riscas ou hífen isolado fora do separador da legenda: 0
+
+[7] remissões a figuras das patentes: original 105, novo 129
+    no original e não no novo: {'Figura 56 dessa patente, em 99,8° (seçã': 1, 'Figura 22 da patente). A patente prefer': 1, 'Figura 56 da US 9.889.554 B2, da qual f': 1}
+    novas na versão visual:
+      1x 'Figura 1 da US 9.889.554 B2 (van Engel'
+      1x 'Figura 1 da EP 3 504 033 B1 (Mizera et'
+      1x 'Figura 13B da US 9.737.374 B2 (Doyle, 20'
+      1x 'Figura 62 dessa patente, em 99,8° (seçã'
+      1x 'Figuras 4 e 42 da US 9.889.554 B2 (van Engel'
+      1x 'Figura 42 da patente foi girada para a '
+      1x 'Figura 42 da patente está na Figura 11.'
+      1x 'Figuras 18 e 22 da EP 3 504 033 B1 (Mizera et'
+      1x 'Figura 22 da patente foi girada para a '
+      1x 'Figura 1 da patente e um cabo ou fio e'
+      1x 'Figura 18 da patente. Os circuitos do m'
+      1x 'Figura 22 da patente estão na Figura 12'
+      1x 'Figuras 14C, 14D e 15B da US 9.737.374 B2 (Doyle, 20'
+      1x 'Figura 14D da patente estão na Figura 13'
+      1x 'Figura 62 da US 9.889.554 B2 (van Engel'
+      1x 'Figura 16 da EP 3 504 033 B1 (Mizera et'
+      1x 'Figura 16 da US 9.737.374 B2 (Doyle, 20'
+      1x 'Figura 16 da EP 3 504 033 B1 foi girada'
+      1x 'Figura 42 da patente, reproduzida na Fi'
+      1x 'Figura 22 da patente, reproduzida na Fi'
+      1x 'Figura 62 da US 9.889.554 B2 (Figura 8a'
+      1x 'Figura 62 da US 9.889.554 B2'
+      1x 'Figura 16 da EP 3 504 033 B1'
+      1x 'Figura 16 da US 9.737.374 B2'
+      1x 'Figura 14D da patente, de grau em grau'
+      1x 'Figura 16 da patente só como conferênci'
+      1x 'Figura 16 da US 9.737.374 B2. A figura '
+
+[8] Figura: números citados no texto que não existem: []; não citados: []
+    Figura 1 (usuarios): primeira citação no parágrafo 55, legenda no parágrafo 56 -> antes
+    Figura 2 (gravidade): primeira citação no parágrafo 76, legenda no parágrafo 77 -> antes
+    Figura 3 (classificacao): primeira citação no parágrafo 83, legenda no parágrafo 85 -> antes
+    Figura 4 (exo1): primeira citação no parágrafo 91, legenda no parágrafo 103 -> antes
+    Figura 5 (exo2): primeira citação no parágrafo 92, legenda no parágrafo 108 -> antes
+    Figura 6 (exo3): primeira citação no parágrafo 102, legenda no parágrafo 113 -> antes
+    Figura 7 (principio): primeira citação no parágrafo 117, legenda no parágrafo 118 -> antes
+    Figura 8 (curvas): primeira citação no parágrafo 93, legenda no parágrafo 132 -> antes
+    Figura 9 (fluxo): primeira citação no parágrafo 142, legenda no parágrafo 145 -> antes
+    Figura 10 (angulos): primeira citação no parágrafo 163, legenda no parágrafo 164 -> antes
+    Figura 31 (faixas): primeira citação no parágrafo 1579, legenda no parágrafo 1580 -> antes
+
+[8] Tabela: números citados no texto que não existem: []; não citados: []
+    Tabela 1 (ident): primeira citação no parágrafo 381, legenda no parágrafo 382 -> antes
+    Tabela 2 (varredura): primeira citação no parágrafo 452, legenda no parágrafo 453 -> antes
+    Tabela 22 (comparacao): primeira citação no parágrafo 1579, legenda no parágrafo 1584 -> antes
+
+[9] imagens no corpo: 32; com destino ausente no pacote: []; com largura de 16 cm (5760000 EMU): 13
+
+[10] sha256 do original usado na comparação: 691507b60770b883dd20719e9cd8ab06e9eb40659391e3a571e2e75732668c10
+
+[11] palavras distintas (4 letras ou mais) no original: 2450; com menos ocorrências na versão nova: 4
+    cuja: 8 -> 7
+    descreve: 3 -> 2
+    esses: 9 -> 8
+    extremidade: 4 -> 3
