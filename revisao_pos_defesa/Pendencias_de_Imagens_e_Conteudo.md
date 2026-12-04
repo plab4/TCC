@@ -58,6 +58,8 @@ O arquivo `tcc/uso_de_ia.txt` cobre outubro e novembro de 2026. Esta reestrutura
 - as Tabelas 1, 2 e 22 foram compostas a partir do texto do TCC;
 - houve 24 intervenções no texto, descritas no relatório de alterações.
 
+A segunda revisão, de redução do texto descritivo (versão enxuta, também de dezembro de 2026), foi feita com IA: 62 parágrafos editados (33 reescritos, 16 com trechos substituídos, 12 removidos e 1 com troca de estilo) e as Figuras 6 e 7 redesenhadas, como descreve `Comparacao_Antes_e_Depois.md`.
+
 As legendas dizem "elaborada pelo autor", convenção da ABNT para figuras feitas para o próprio trabalho. Cabe ao autor decidir como registrar essa participação: atualizar o registro e, se o curso exigir, declarar no TCC.
 
 ## 7. Declaração da folha de rosto
@@ -71,16 +73,17 @@ A paginação das listas e do sumário veio da renderização no LibreOffice, qu
 2. o espaço em branco no fim das páginas que antecedem as figuras grandes (Figuras 1, 4, 5 e 6), porque a legenda fica presa à imagem e a figura inteira passa para a página seguinte quando não cabe;
 3. a Tabela 22, a única nova que pode quebrar entre páginas, e que repete o cabeçalho na página seguinte.
 
-## 9. Trechos descritivos que o autor pode condensar
+O mesmo vale para a versão enxuta, que tem 94 páginas na renderização do LibreOffice (a visual tem 96). Na versão com marcas, listas e sumário estão com a paginação da versão visual: depois de aceitar as marcas, é preciso atualizar os campos outra vez.
 
-Os trechos abaixo ficaram parcialmente redundantes com as figuras novas, mas definem numerais, componentes ou hipóteses usados adiante. Por isso a condensação deve ser decisão do autor.
+## 9. Trechos descritivos condensados na versão enxuta
 
-| Trecho | O que a figura já mostra | O que precisa ficar no texto |
-|---|---|---|
-| Seção 3.1, parágrafo do exoesqueleto 3 ("No exoesqueleto 3, nas Figuras 14C e 14D...", 135 palavras) | caminho dos cabos 560 e 634, polias 564, 570 e 630, mola 636 e pivô 584 (Figura 6 e sua chave) | o sentido do movimento ("ao baixar o braço, o cabo 560 desenrola-se...") e os numerais usados no circuito da seção 3.4 |
-| Seção 3.1, parágrafo do came ("A secundária 570 é o came...", 117 palavras) | zonas Z10 a Z12 (Figura 6b) e curvas AASM, AWM e RM (Figura 8c) | a definição de cada zona e a ausência de cotas, rigidez e comprimento livre na patente |
-| Seção 2.6, histórico comercial (shoulderX, Paexo, IX Shoulder Air, Airframe) | os desenhos dos três mecanismos (Figuras 4 a 6) | as fontes que ligam cada produto à patente e a ressalva de que essa ligação não foi conferida |
-| Seção 3.10, parágrafos por mecanismo | parâmetro, faixa, passo, grandezas congeladas e critérios (Tabela 2) | a justificativa da escolha de cada parâmetro e os detalhes das montagens nos furos do exoesqueleto 3 |
+A versão visual deixava ao autor a condensação dos trechos abaixo. A versão enxuta a executou, junto com os demais cortes de texto descritivo dos capítulos 2 e 3. Na versão com marcas, cada edição pode ser aceita ou recusada no Word, e `Comparacao_Antes_e_Depois.md` mostra cada parágrafo antes e depois, com o destino da informação retirada.
+
+| Trecho | Na versão enxuta |
+|---|---|
+| Seção 3.1, parágrafos do exoesqueleto 3 e do came | fundidos num só (edições E17 e E18). O caminho dos cabos passou para a chave da Figura 6, ordenada pelo caminho da força, e para a Figura 7c; o sentido do movimento, para a Nota da Figura 6 e a seta “braço desce” da Figura 7c. Ficaram no texto a ausência de cotas, rigidez e comprimento livre na patente, as curvas AASM, AWM e RM e a definição de cada zona do came. |
+| Seção 2.6, histórico comercial | mantido, porque encurtá-lo afirmaria uma ligação entre produto e patente que as fontes não confirmam. Só “gerador de mola, cabo e polia”, que repetia a seção 2.3 e a chave da Figura 4, passou a “gerador de torque” (E6). |
+| Seção 3.10, parágrafos por mecanismo | encurtados (E52 a E56): faixas e passos saíram do texto e ficam na Tabela 2. Continuam no texto a justificativa da escolha de cada parâmetro, a regra de recálculo de s<sub>0</sub>(h) no exoesqueleto 1, o critério de validade do giro do came e as montagens nos furos do exoesqueleto 3. |
 
 ## 10. Observação opcional sobre o perfil 198 da Figura 62
 

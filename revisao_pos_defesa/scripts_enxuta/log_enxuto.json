@@ -1,0 +1,1024 @@
+{
+ "classes": {
+  "R": "descrição redundante eliminada",
+  "F": "descrição transferida para figura ou legenda",
+  "T": "explicação técnica preservada e sintetizada",
+  "M": "conteúdo matemático preservado",
+  "N": "conteúdo que não pôde ser reduzido por ser necessário à reprodução do modelo"
+ },
+ "edicoes": [
+  {
+   "id": "E1",
+   "secao": "2.1",
+   "tipo": "reescrever",
+   "estilo": "Normal",
+   "antes": "O torque exigido do ombro depende do ângulo de elevação, θ (Figura 2). Sob condições estáticas ou semiestáticas, o momento gravitacional sobre o conjunto braço-antebraço varia proporcionalmente ao seno do ângulo articular, com pico quando o segmento fica perpendicular ao vetor da gravidade, a 90° de elevação (Grazi et al., 2020; Palazzi et al., 2022). É esse perfil que qualquer dispositivo de apoio precisa acompanhar.",
+   "depois": "Em condição estática ou semiestática, o momento gravitacional sobre o conjunto braço-antebraço é proporcional ao seno da elevação θ (Figura 2) e atinge o pico a 90°, com o segmento perpendicular à gravidade (Grazi et al., 2020; Palazzi et al., 2022).",
+   "notas": [
+    [
+     "T",
+     "A dependência do torque com θ, a proporcionalidade ao seno e o pico a 90° ficam numa frase, com as mesmas citações."
+    ],
+    [
+     "R",
+     "Saem a frase de abertura, que antecipava o que a Figura 2 mostra, e a de fecho (“É esse perfil que qualquer dispositivo de apoio precisa acompanhar”), retomada como requisito de projeto na seção 2.6 (curva τ(θ))."
+    ]
+   ]
+  },
+  {
+   "id": "E2",
+   "secao": "2.2",
+   "tipo": "reescrever",
+   "estilo": "Normal",
+   "antes": "Quanto à fonte de energia (Figura 3), esses dispositivos são ativos, com atuadores, sensores e malhas de controle (Perry; Rosen; Burns, 2007; Rahman et al., 2015), passivos, que armazenam e restituem energia em elementos elásticos, ou semipassivos, que regulam mecanicamente o nível de assistência sem injetar energia no movimento (Grazi et al., 2020). No apoio ao ombro em contexto ocupacional, predominam os passivos, cujo estado da arte é sistematizado por Reyes et al. (2023).",
+   "depois": "Quanto à fonte de energia, os exoesqueletos são ativos (Perry; Rosen; Burns, 2007; Rahman et al., 2015), passivos ou semipassivos (Grazi et al., 2020), classes caracterizadas na Figura 3. No apoio ao ombro em contexto ocupacional, predominam os passivos, cujo estado da arte é sistematizado por Reyes et al. (2023).",
+   "notas": [
+    [
+     "F",
+     "A caracterização de cada classe (atuadores, sensores e malha de controle; elemento elástico que armazena e restitui energia; regulação mecânica sem injetar energia) está nos três quadros da Figura 3."
+    ],
+    [
+     "T",
+     "As citações continuam ligadas às mesmas classes."
+    ]
+   ]
+  },
+  {
+   "id": "E3",
+   "secao": "2.3",
+   "tipo": "reescrever",
+   "estilo": "Normal",
+   "antes": "A US 9.889.554 B2 (van Engelhoven; Kazerooni, 2018) descreve um arranjo desse tipo (Figura 4, seção 2.6): um elo proximal, solidário a uma base fixada ao tronco, articula-se com um elo distal que acompanha o braço, e um gerador de força de tração, formado por mola e cabo tensionado sobre uma polia, produz o torque de apoio. Abaixo de um ângulo de transição (⟨i⟩toggle angle⟨/i⟩), uma protuberância junto à junta restringe o gerador de força, o torque cai a um valor residual e o braço recupera a liberdade de movimento.",
+   "depois": "Na US 9.889.554 B2 (van Engelhoven; Kazerooni, 2018), o torque de apoio vem de um gerador de força de tração, uma mola que traciona um cabo sobre uma polia do elo que acompanha o braço (Figura 4, seção 2.6). Abaixo de um ângulo de transição (⟨i⟩toggle angle⟨/i⟩), uma protuberância junto à junta restringe o gerador de força, e o torque cai a um valor residual, o que devolve ao braço a liberdade de movimento.",
+   "notas": [
+    [
+     "F",
+     "A ligação do elo proximal à base do tronco e a articulação com o elo distal estão na chave da Figura 4 (150, 151, 152) e no esquema da Figura 7a."
+    ],
+    [
+     "T",
+     "Ficam o princípio (mola, cabo e polia no elo do braço) e o mecanismo do ângulo de transição, com a queda do torque a um valor residual."
+    ]
+   ]
+  },
+  {
+   "id": "E4",
+   "secao": "2.3",
+   "tipo": "reescrever",
+   "estilo": "Normal",
+   "antes": "A EP 3 504 033 B1 (Mizera et al., 2023) trata o mesmo problema por outro caminho (Figura 5, seção 2.6): a força de um atuador passivo é transmitida por um elemento rígido apoiado na pelve, e o elemento elástico atua diretamente sobre uma alavanca solidária ao braço, sem cabo nem polia. A faixa sem torque com o braço baixado vem de um elemento de encosto junto à articulação, em que o elástico passa a se apoiar a partir de um ângulo ajustável; com esse elemento sobre o eixo de rotação, as forças dos dois trechos do elástico passam pelo eixo e não produzem torque, embora o elástico continue tracionado.",
+   "depois": "Na EP 3 504 033 B1 (Mizera et al., 2023), o elemento elástico liga uma barra apoiada na pelve diretamente a uma alavanca solidária ao braço, sem cabo nem polia (Figura 5, seção 2.6). A faixa sem torque com o braço baixado vem de um elemento de encosto junto à articulação, no qual o elástico se apoia a partir de um ângulo ajustável: na posição preferida pela patente, com esse elemento sobre o eixo de rotação, as forças dos dois trechos do elástico passam pelo eixo e não produzem torque, embora o elástico continue tracionado.",
+   "notas": [
+    [
+     "R",
+     "Sai “trata o mesmo problema por outro caminho” e a descrição do elemento rígido como transmissor, que repetia “barra apoiada na pelve”."
+    ],
+    [
+     "T",
+     "Entra aqui “na posição preferida pela patente”, informação que estava no parágrafo do elemento 78 da seção 3.1, removido."
+    ],
+    [
+     "T",
+     "A explicação física do torque nulo (forças dos dois trechos pelo eixo, elástico ainda tracionado) fica inteira."
+    ]
+   ]
+  },
+  {
+   "id": "E5",
+   "secao": "2.3",
+   "tipo": "reescrever",
+   "estilo": "Normal",
+   "antes": "Nenhum dos dois documentos, contudo, permite quantificar o torque: as curvas publicadas (Figura 8) têm a abscissa em graus, mas a ordenada não tem unidade declarada na US 9.889.554 B2 e não tem sequer valores na EP 3 504 033 B1. Isso inviabiliza o aproveitamento direto dos dados publicados e motiva a reconstrução geométrica adotada neste trabalho.",
+   "depois": "Nenhum dos dois documentos, contudo, permite quantificar o torque (seção 2.9), o que motiva a reconstrução geométrica adotada neste trabalho.",
+   "notas": [
+    [
+     "R",
+     "A descrição dos eixos das curvas publicadas repetia a seção 2.9 e a Figura 8."
+    ],
+    [
+     "T",
+     "Abscissa em graus, ordenada sem unidade e, na EP, sem valores: passou para a seção 2.9, que agora cobre as três patentes."
+    ]
+   ]
+  },
+  {
+   "id": "E6",
+   "secao": "2.6",
+   "tipo": "trocar",
+   "estilo": "Primeiropargrafo",
+   "antes": "Três arquiteturas comerciais consolidaram soluções distintas para esse problema. As patentes não citam os nomes comerciais, e a associação de cada produto à sua patente não pôde ser conferida (seção 3.1); as Figuras 4 a 6 reproduzem os desenhos das patentes, e não os produtos. O shoulderX, desenvolvido na Universidade da Califórnia em Berkeley, usa o gerador de mola, cabo e polia da US 9.889.554 B2 (van Engelhoven; Kazerooni, 2018), mecanismo do exoesqueleto 1 (Figura 4).",
+   "depois": "Três arquiteturas comerciais consolidaram soluções distintas para esse problema. As patentes não citam os nomes comerciais, e a associação de cada produto à sua patente não pôde ser conferida (seção 3.1); as Figuras 4 a 6 reproduzem os desenhos das patentes, e não os produtos. O shoulderX, desenvolvido na Universidade da Califórnia em Berkeley, usa o gerador de torque da US 9.889.554 B2 (van Engelhoven; Kazerooni, 2018), mecanismo do exoesqueleto 1 (Figura 4).",
+   "notas": [
+    [
+     "R",
+     "“de mola, cabo e polia” repetia a seção 2.3 e a chave da Figura 4."
+    ]
+   ]
+  },
+  {
+   "id": "E7",
+   "secao": "2.6",
+   "tipo": "reescrever",
+   "estilo": "Fonteenota",
+   "antes": "Nota: o funcionamento e o caminho dos cabos estão descritos na seção 3.1. O circuito do cabo de ancoragem e o contorno do came sobre a Figura 14D da patente estão na Figura 13, e o fundo do canal do came, na Figura 14.",
+   "depois": "Nota: na chave, os numerais de 636 a 562 seguem o caminho da força, da mola ao suporte do tronco; ao baixar o braço, o cabo 560 desenrola-se da polia primária, o par de polias gira, e o cabo 634 enrola-se no came, estendendo a mola. O esquema da transmissão está na Figura 7c; o circuito do cabo de ancoragem e o contorno do came sobre a Figura 14D da patente, na Figura 13; e o fundo do canal do came, na Figura 14.",
+   "notas": [
+    [
+     "F",
+     "O caminho dos cabos (560 de 562 à primária 564, fixado em 561; 634 do came, em 573, pela polia 630 até a mola 636, presa ao chassi) passou para a chave da Figura 6, agora ordenada pelo caminho da força e com o ponto 561."
+    ],
+    [
+     "F",
+     "O sentido do movimento, que estava no parágrafo do exoesqueleto 3 da seção 3.1, passou para esta nota e para a seta de giro da Figura 7c."
+    ]
+   ]
+  },
+  {
+   "id": "E8",
+   "secao": "2.6",
+   "tipo": "trocar",
+   "estilo": "Normal",
+   "antes": "As três soluções buscam o mesmo objetivo funcional: sintetizar, com a geometria e um único elemento elástico, um perfil de torque que acompanhe o momento gravitacional do membro superior ao longo da elevação. A Figura 7 compara, nos três mecanismos, o caminho da força, da origem no elemento elástico ao torque no ombro.",
+   "depois": "As três soluções buscam o mesmo objetivo funcional: sintetizar, com a geometria e um único elemento elástico, um perfil de torque que acompanhe o momento gravitacional do membro superior ao longo da elevação (Figura 7).",
+   "notas": [
+    [
+     "R",
+     "A frase sobre a Figura 7 repetia a legenda (“Caminho da força nos três mecanismos, do elemento elástico ao torque no ombro”)."
+    ]
+   ]
+  },
+  {
+   "id": "E9",
+   "secao": "2.6",
+   "tipo": "trocar",
+   "estilo": "Fonteenota",
+   "antes": "Nota: esquemas sem escala, com a topologia dos modelos da seção 3.4. As setas verdes indicam o sentido em que o torque eleva o braço; no exoesqueleto 1, esse torque é −τ, na convenção da seção 3.3. No exoesqueleto 2, abaixo de 24,55° de anteversão, o elástico apoia-se no elemento 78 (regime II).",
+   "depois": "Nota: esquemas sem escala, com a topologia dos modelos da seção 3.4. As setas verdes indicam o sentido em que o torque eleva o braço; no exoesqueleto 1, esse torque é −τ, na convenção da seção 3.3. No exoesqueleto 2, abaixo de 24,55° de anteversão, o elástico apoia-se no elemento 78 (regime II). No exoesqueleto 3, a seta cinza indica o sentido em que o par de polias gira quando o braço desce (seção 3.8).",
+   "notas": [
+    [
+     "F",
+     "Acréscimo: a nota explica a seta de giro nova da Figura 7c; a Figura 7b passou a nomear o elemento 8 como elemento distanciador, como na EP."
+    ]
+   ]
+  },
+  {
+   "id": "E10",
+   "secao": "2.7",
+   "tipo": "reescrever",
+   "estilo": "Normal",
+   "antes": "No dispositivo da EP 3 504 033 B1, o elástico liga diretamente a barra à alavanca, sem o arranjo de cabo e polia que, segundo Herder (2001), aproxima a mola da condição de comprimento livre nulo. O perfil de torque resulta da variação simultânea do comprimento do elástico e do braço de alavanca com o ângulo, e o contato com o elemento de encosto introduz uma segunda configuração geométrica, de torque nulo ou reduzido, na faixa de braço baixado (Figura 7b).",
+   "depois": "No exoesqueleto 2, não há o arranjo de cabo e polia que, segundo Herder (2001), aproxima a mola da condição de comprimento livre nulo: o perfil de torque resulta da variação simultânea do comprimento do elástico e do braço de alavanca com o ângulo, e o contato com o elemento de encosto acrescenta, com o braço baixado, uma segunda configuração geométrica, de torque nulo ou reduzido (Figura 7b).",
+   "notas": [
+    [
+     "R",
+     "“o elástico liga diretamente a barra à alavanca” repetia a seção 2.3."
+    ],
+    [
+     "T",
+     "A consequência para o balanceamento (sem comprimento livre nulo; perfil pela variação conjunta de comprimento e braço; segunda configuração no contato) fica inteira."
+    ]
+   ]
+  },
+  {
+   "id": "E11",
+   "secao": "2.8",
+   "tipo": "trocar",
+   "estilo": "Normal",
+   "antes": "Como tais parâmetros são fornecidos no centro de massa de cada segmento, sua transposição ao eixo da junta do exoesqueleto demanda o teorema dos eixos paralelos, segundo o qual o momento de inércia em eixo paralelo corresponde à soma do momento no centro de massa com o produto da massa pelo quadrado da distância entre os eixos.",
+   "depois": "Como tais parâmetros são fornecidos no centro de massa de cada segmento, sua transposição ao eixo da junta do exoesqueleto demanda o teorema dos eixos paralelos, ou de Steiner (Equação (1), seção 3.2).",
+   "notas": [
+    [
+     "M",
+     "O enunciado verbal do teorema repetia a Equação (1) e as definições de I⟨sub⟩O⟨/sub⟩, I⟨sub⟩cm⟨/sub⟩, M e d da seção 3.2."
+    ],
+    [
+     "T",
+     "O texto liga os dois nomes do teorema, usados nas seções 2.8 (eixos paralelos) e 3.2 e 4.1 (Steiner)."
+    ]
+   ]
+  },
+  {
+   "id": "E12",
+   "secao": "2.9",
+   "tipo": "reescrever",
+   "estilo": "Primeiropargrafo",
+   "antes": "Quando os parâmetros construtivos não são divulgados pelo fabricante, resta identificá-los a partir daquilo que a patente efetivamente publica. As curvas de torque dessas fontes são, em geral, qualitativas (Figura 8): a ordenada aparece rotulada apenas como torque, sem unidade declarada, circunstância que permite ajustar a forma do perfil, mas não convertê-lo em newton-metro sem dado adicional documentado.",
+   "depois": "Quando os parâmetros construtivos não são divulgados pelo fabricante, resta identificá-los a partir daquilo que a patente efetivamente publica. Nas três patentes, a abscissa das curvas está em graus, mas a ordenada não tem unidade declarada e, na EP 3 504 033 B1, não tem sequer valores (Figura 8): as curvas permitem ajustar a forma do perfil, mas não convertê-lo em newton-metro sem dado adicional documentado.",
+   "notas": [
+    [
+     "T",
+     "Recebe a informação que saiu da seção 2.3 e corrige a generalização anterior (“rotulada apenas como torque”): a ordenada é “Torque” na US 9.889.554 B2, “Moment” na US 9.737.374 B2 e não tem rótulo na EP 3 504 033 B1, como diz o quadro da Figura 8."
+    ]
+   ]
+  },
+  {
+   "id": "E13",
+   "secao": "Capítulo 3",
+   "tipo": "reescrever",
+   "estilo": "Primeiropargrafo",
+   "antes": "O trabalho é teórico-computacional. O procedimento parte da reconstrução geométrica do mecanismo e chega ao torque estático que ele entrega em função do ângulo, passando pela identificação dos parâmetros que a patente não publica. Cada seção deste capítulo é uma etapa do procedimento (Figura 9) e trata dos exoesqueletos 1, 2 e 3, nessa ordem, como o capítulo 4.",
+   "depois": "O trabalho é teórico-computacional: as seções deste capítulo seguem as etapas da Figura 9, da reconstrução geométrica ao torque estático em função do ângulo, passando pela identificação dos parâmetros que a patente não publica, e tratam dos exoesqueletos 1, 2 e 3, nessa ordem, como o capítulo 4.",
+   "notas": [
+    [
+     "R",
+     "Três frases viram uma; a sequência das etapas é a da Figura 9."
+    ]
+   ]
+  },
+  {
+   "id": "E14",
+   "secao": "3.1",
+   "tipo": "reescrever",
+   "estilo": "Primeiropargrafo",
+   "antes": "No exoesqueleto 1, a geometria do gerador de torque da US 9.889.554 B2 foi reconstruída no Autodesk Fusion sobre os desenhos da patente, em especial a vista em corte do gerador de torque (Figura 42 da patente, reproduzida na Figura 4b), e escalada a partir de uma estimativa de medida antropométrica. Da reconstrução saem as constantes geométricas, a pose de referência, e a massa, o centro de massa e o momento de inércia de cada peça (seção 4.1). Por dependerem do fator de escala, da interpretação de desenhos não cotados e do material atribuído a cada peça, essas grandezas são classificadas como “medidas em CAD”, e não como dimensões ou propriedades do dispositivo comercial.",
+   "depois": "No exoesqueleto 1, o gerador de torque foi reconstruído no Autodesk Fusion sobre os desenhos da US 9.889.554 B2, sobretudo a vista em corte da Figura 42 da patente (Figura 4b), e escalado a partir de uma estimativa de medida antropométrica. A reconstrução fornece as constantes geométricas, a pose de referência e a massa, o centro de massa e o momento de inércia de cada peça (seção 4.1). Como dependem do fator de escala, da interpretação de desenhos não cotados e do material atribuído a cada peça, essas grandezas são classificadas como “medidas em CAD”, e não como dimensões ou propriedades do dispositivo comercial.",
+   "notas": [
+    [
+     "N",
+     "Ferramenta, desenho de origem, escala e a classificação “medidas em CAD” com sua justificativa são necessários para reproduzir e qualificar os dados; o parágrafo só foi enxugado."
+    ]
+   ]
+  },
+  {
+   "id": "E15",
+   "secao": "3.1",
+   "tipo": "reescrever",
+   "estilo": "Normal",
+   "antes": "No exoesqueleto 2, os componentes da EP 3 504 033 B1 (Mizera et al., 2023), da Ottobock, estão identificados na Figura 5: o elemento de apoio do braço liga-se pela articulação 20 à barra 18, elemento de transmissão de força apoiado num cinto pélvico. O atuador passivo, uma mola de tração na Figura 1 da patente e um cabo ou fio elástico na Figura 18 da patente, tem uma extremidade presa à barra 18, e a outra atua sobre um elemento de alavanca do elemento distanciador 8, de modo que a força é aplicada excentricamente em relação ao eixo da articulação 20.",
+   "depois": "No exoesqueleto 2, o circuito do mecanismo da EP 3 504 033 B1 (Mizera et al., 2023), cujos componentes estão na Figura 5, foi fechado no modelo em CAD, com as grandezas da Tabela 5 (seção 4.1); o elemento 78, Anlageelement na patente, é chamado aqui de elemento de encosto. A planilha de composição inercial identifica o modelo como Ottobock IX Shoulder Air; como a patente não nomeia o produto, a correspondência entre esse produto, o modelo em CAD e os desenhos da patente não está documentada.",
+   "notas": [
+    [
+     "F",
+     "Ligações entre componentes (6 formado por 8 e 10, articulação 20, barra 18, cinto pélvico 16) e tipo de atuador (mola de tração na Figura 1 da patente, cabo ou fio elástico na Figura 18): Nota da Figura 5, que já trazia essas informações."
+    ],
+    [
+     "R",
+     "“da Ottobock” repetia a seção 2.6. A força aplicada fora do eixo da articulação está na seção 2.3 (alavanca solidária ao braço), na seção 3.4 (alavanca OP de comprimento ⟨i⟩e⟨/i⟩) e na seção 3.10 (⟨i⟩e⟨/i⟩⟨sub⟩c⟨/sub⟩ como excentricidade)."
+    ],
+    [
+     "T",
+     "Do parágrafo do elemento 78, removido: o nome Anlageelement e o termo adotado ficam aqui; o contato a partir de um ângulo, na seção 2.3 e na Figura 5b; a posição preferida sobre o eixo, na seção 2.3."
+    ],
+    [
+     "N",
+     "A ressalva sobre a correspondência entre produto, modelo em CAD e patente fica inteira."
+    ]
+   ]
+  },
+  {
+   "id": "E16",
+   "secao": "3.1",
+   "tipo": "excluir",
+   "estilo": "Normal",
+   "antes": "O elemento 78, chamado na patente de Anlageelement e aqui de elemento de encosto, fica junto à articulação 20 e encosta no elemento elástico a partir de um ângulo predeterminado entre o elemento de apoio do braço e a barra (Figura 22 da patente, reproduzida na Figura 5b). A patente prefere o elemento 78 sobre o eixo da articulação 20. O circuito foi fechado no modelo em CAD, cujas grandezas estão na Tabela 5 (seção 4.1). A planilha de composição inercial identifica o modelo como Ottobock IX Shoulder Air; como a patente não nomeia o produto, a correspondência entre esse produto, o modelo em CAD e os desenhos da patente não está documentada.",
+   "depois": null,
+   "notas": [
+    [
+     "T",
+     "Conteúdo redistribuído: ver E15 e E4."
+    ]
+   ]
+  },
+  {
+   "id": "E17",
+   "secao": "3.1",
+   "tipo": "reescrever",
+   "estilo": "Normal",
+   "antes": "No exoesqueleto 3, nas Figuras 14C e 14D da US 9.737.374 B2 (Doyle, 2017), da Levitate, reproduzidas na Figura 6a, o chassi 580 do apoio de braço gira em torno do pivô horizontal do ombro, 584. O cabo de ancoragem 560 sai do ponto 562, preso ao suporte do tronco, enrola-se na polia primária 564 e prende-se a ela. A polia secundária 570 é solidária à primária, e as duas giram em torno do pino 572, no chassi. O cabo da mola 634 prende-se à secundária no ponto 573, passa pela polia de reversão 630, no pino 632, e chega à mola 636, cuja outra ponta fica presa ao chassi. Ao baixar o braço, o cabo 560 desenrola-se da primária, o par de polias gira, e o cabo 634 enrola-se na secundária, estendendo a mola.",
+   "depois": "No exoesqueleto 3, a US 9.737.374 B2 (Doyle, 2017) não traz cotas do mecanismo nem a rigidez e o comprimento livre da mola: os desenhos das Figuras 14C, 14D, 15A e 15B da patente são a única fonte geométrica, e a Figura 16 da patente traz, sem unidade na ordenada, o momento do dispositivo (AASM), o do peso do braço (AWM) e o resultante (RM) em função do ângulo Θ do apoio de braço (Figura 8c; seção 3.3). A polia secundária 570, solidária à primária 564, é o came (Figura 6b), cujo canal a patente divide em três zonas: na Z10, o raio é constante; na Z11, ele diminui continuamente; e na Z12, o canal forma um trecho reto.",
+   "notas": [
+    [
+     "F",
+     "O caminho dos cabos 560 e 634 pelas polias 564, 570 e 630 até a mola 636, com as fixações 561, 562 e 573 e o pino 572, ficou na chave da Figura 6 (ordenada pelo caminho da força) e no esquema da Figura 7c; o sentido do movimento, na Nota da Figura 6 e na seta da Figura 7c."
+    ],
+    [
+     "R",
+     "“da Levitate” repetia a seção 2.6; a definição de Θ (eixo maior com a horizontal, positivo acima) repetia a seção 3.3, onde continua."
+    ],
+    [
+     "N",
+     "Ausência de cotas, rigidez e comprimento livre, desenhos que servem de fonte, curvas AASM, AWM e RM e a definição de cada zona do came ficam no texto: delimitam o que o modelo pode identificar."
+    ],
+    [
+     "T",
+     "Os parágrafos do caminho dos cabos e do came foram fundidos num só."
+    ]
+   ]
+  },
+  {
+   "id": "E18",
+   "secao": "3.1",
+   "tipo": "excluir",
+   "estilo": "Normal",
+   "antes": "A secundária 570 é o came (Figura 6b). A patente divide o canal em três zonas: na Z10, o raio é constante; na Z11, ele diminui continuamente; e na Z12, o canal forma um trecho reto (Doyle, 2017). A Figura 16 da US 9.737.374 B2 traz o momento do dispositivo (AASM), o do peso do braço (AWM) e o resultante (RM) em função do ângulo Θ do eixo maior do apoio de braço com a horizontal, positivo acima dela, sem unidade na ordenada (Figura 8c). O documento não traz cotas do mecanismo nem a rigidez e o comprimento livre da mola: os desenhos das Figuras 14C, 14D, 15A e 15B são a única fonte geométrica da patente.",
+   "depois": null,
+   "notas": [
+    [
+     "T",
+     "Fundido em E17."
+    ]
+   ]
+  },
+  {
+   "id": "E19",
+   "secao": "3.1",
+   "tipo": "reescrever",
+   "estilo": "Normal",
+   "antes": "O modelo é plano e representa só a rotação do apoio de braço em torno do eixo do pivô 584. O circuito do mecanismo foi fechado no modelo em CAD deste trabalho, cuja pose é a da Figura 14D, e as grandezas medidas nesse modelo estão na Tabela 7 (seção 4.1).",
+   "depois": "O modelo é plano e representa só a rotação do apoio de braço em torno do eixo do pivô 584. O circuito do mecanismo foi fechado no modelo em CAD deste trabalho, na pose da Figura 14D da patente, com as grandezas da Tabela 7 (seção 4.1).",
+   "notas": [
+    [
+     "N",
+     "Hipótese de modelo plano, pose de referência e origem das grandezas ficam no texto."
+    ]
+   ]
+  },
+  {
+   "id": "E20",
+   "secao": "3.2",
+   "tipo": "reescrever",
+   "estilo": "Normal",
+   "antes": "No exoesqueleto 2, o membro humano é o de referência (seção 3), em série a partir de O. O momento de inércia de cada segmento no centro de massa é M⟨sub⟩s⟨/sub⟩ (k L)⟨sup⟩2⟨/sup⟩, com k o raio de giração transversal em fração do comprimento L, e o transporte ao eixo da articulação 20 usa o teorema de Steiner. A Tabela 6, na seção 4.1, reúne os resultados, que coincidem com os da planilha de composição inercial.",
+   "depois": "No exoesqueleto 2, o membro de referência fica em série a partir de O, e o momento de inércia de cada segmento no centro de massa é M⟨sub⟩s⟨/sub⟩ (k L)⟨sup⟩2⟨/sup⟩, com k o raio de giração transversal em fração do comprimento L. Os resultados, na Tabela 6 (seção 4.1), coincidem com os da planilha de composição inercial.",
+   "notas": [
+    [
+     "R",
+     "“o transporte ao eixo da articulação 20 usa o teorema de Steiner” repetia a primeira frase da seção 3.2, que vale para os três modelos."
+    ],
+    [
+     "M",
+     "A expressão M⟨sub⟩s⟨/sub⟩ (k L)⟨sup⟩2⟨/sup⟩ e a definição de k e L ficam."
+    ]
+   ]
+  },
+  {
+   "id": "E21",
+   "secao": "3.2",
+   "tipo": "reescrever",
+   "estilo": "Normal",
+   "antes": "No exoesqueleto 3, o membro superior é o de referência (seção 3), alinhado ao eixo maior do apoio de braço, com o centro do ombro admitido no eixo do pivô 584 e o transporte ao eixo pelo teorema de Steiner. O artigo de Okabe, Brittes e Brito (2026), que usa a curva desta patente numa simulação multicorpos, adota massas que correspondem às frações de de Leva (1996) para 82,8 kg de massa corporal; esse membro entra só na comparação da seção 4.8.",
+   "depois": "No exoesqueleto 3, o membro de referência fica alinhado ao eixo maior do apoio de braço, com o centro do ombro admitido no eixo do pivô 584. O artigo de Okabe, Brittes e Brito (2026), que usa a curva desta patente numa simulação multicorpos, adota massas que correspondem às frações de de Leva (1996) para 82,8 kg de massa corporal; esse membro entra só na comparação da seção 4.8.",
+   "notas": [
+    [
+     "R",
+     "Sai a repetição do teorema de Steiner (primeira frase da seção 3.2)."
+    ],
+    [
+     "N",
+     "As hipóteses de alinhamento e de centro do ombro no pivô 584 ficam."
+    ]
+   ]
+  },
+  {
+   "id": "E22",
+   "secao": "3.3",
+   "tipo": "reescrever",
+   "estilo": "Primeiropargrafo",
+   "antes": "Os três mecanismos são tratados como planos, com origem O no eixo de rotação do braço. Os ângulos são medidos a partir de +x, no sentido anti-horário, com u(x) = (cos x, sin x); os comprimentos estão em milímetros, e os ângulos entram em graus, com uma única conversão para radianos dentro das contas. A Figura 10 resume as convenções angulares de cada mecanismo, detalhadas a seguir.",
+   "depois": "Os três mecanismos são tratados como planos, com origem O no eixo de rotação do braço e as convenções angulares da Figura 10. Os ângulos são medidos a partir de +x, no sentido anti-horário, com u(x) = (cos x, sin x); os comprimentos estão em milímetros, e os ângulos entram em graus, com uma única conversão para radianos dentro das contas.",
+   "notas": [
+    [
+     "R",
+     "A frase final, que anunciava a Figura 10, foi incorporada à primeira."
+    ],
+    [
+     "M",
+     "A definição de u(x) fica aqui e passa a ser a única do capítulo (ver E35)."
+    ]
+   ]
+  },
+  {
+   "id": "E23",
+   "secao": "3.3",
+   "tipo": "reescrever",
+   "estilo": "Normal",
+   "antes": "No exoesqueleto 1, a origem O fica no eixo da junta (pivô). A variável independente do modelo é q, o ângulo interno θ* entre os elos referido ao desenho:",
+   "depois": "No exoesqueleto 1, a variável independente é q, o ângulo interno θ* entre os elos referido ao desenho:",
+   "notas": [
+    [
+     "R",
+     "“a origem O fica no eixo da junta (pivô)” repetia a primeira frase da seção 3.3 e a Nota da Figura 11."
+    ]
+   ]
+  },
+  {
+   "id": "E24",
+   "secao": "3.3",
+   "tipo": "reescrever",
+   "estilo": "Normal",
+   "antes": "No exoesqueleto 2, a origem O fica no eixo da articulação 20, admitido coincidente com o centro do ombro, com eixo x anterior e eixo y para cima, nas convenções da seção 3.",
+   "depois": "No exoesqueleto 2, O fica no eixo da articulação 20, com eixo x anterior e eixo y para cima, e a variável independente é q, a direção da alavanca OP, de comprimento ⟨i⟩e⟨/i⟩ (seção 3.4). A anteversão do braço, θ⟨sub⟩el⟨/sub⟩, de 0° com o braço pendente e 90° com o braço horizontal à frente, é a abscissa das Figuras 16 e 17 da patente e dispensa conversão em elevação anatômica. O modelo iguala o giro do elemento de apoio do braço em relação à barra 18 à anteversão, o que supõe o eixo da articulação 20 no centro do ombro e a barra 18 fixa em relação ao tronco; a patente não garante essa condição, e as comparações angulares com as Figuras 16 e 17 da patente dependem dessa hipótese.",
+   "notas": [
+    [
+     "T",
+     "Três parágrafos curtos viram um; “admitido coincidente com o centro do ombro” estava repetido na hipótese da última frase, que fica."
+    ],
+    [
+     "N",
+     "Referencial, variável independente, definição de θ⟨sub⟩el⟨/sub⟩ e a hipótese com seu limite de validade ficam."
+    ]
+   ]
+  },
+  {
+   "id": "E25",
+   "secao": "3.3",
+   "tipo": "excluir",
+   "estilo": "Normal",
+   "antes": "A variável independente é q, a direção da alavanca, representada pelo segmento OP, de comprimento ⟨i⟩e⟨/i⟩ (seção 3.4). A anteversão do braço, θ⟨sub⟩el⟨/sub⟩, com 0° para o braço pendente e 90° para o braço horizontal à frente, é a abscissa das Figuras 16 e 17 da patente e não precisa ser convertida em elevação anatômica.",
+   "depois": null,
+   "notas": [
+    [
+     "T",
+     "Fundido em E24."
+    ]
+   ]
+  },
+  {
+   "id": "E26",
+   "secao": "3.3",
+   "tipo": "excluir",
+   "estilo": "Normal",
+   "antes": "O modelo admite que o giro do elemento de apoio do braço em relação à barra 18 seja igual à anteversão, o que supõe o eixo da articulação 20 no centro do ombro e a barra 18 fixa em relação ao tronco. A patente não garante essa condição, e as comparações angulares com as Figuras 16 e 17 da patente dependem dessa hipótese.",
+   "depois": null,
+   "notas": [
+    [
+     "T",
+     "Fundido em E24."
+    ]
+   ]
+  },
+  {
+   "id": "E27",
+   "secao": "3.3",
+   "tipo": "reescrever",
+   "estilo": "Normal",
+   "antes": "em que q⟨sub⟩pose⟨/sub⟩ é a direção de OP na pose do CAD e θ⟨sub⟩b,pose⟨/sub⟩ o ângulo do braço com a horizontal nessa pose, positivo acima.",
+   "depois": "em que q⟨sub⟩pose⟨/sub⟩ é a direção de OP na pose do CAD e θ⟨sub⟩b,pose⟨/sub⟩ = 7,962°, o ângulo do braço com a horizontal nessa pose, positivo acima dela, com o sinal conferido no CAD (Tabela 5). O torque τ é positivo no sentido anti-horário, o de θ⟨sub⟩el⟨/sub⟩ crescente, e τ > 0 assiste a subida do braço; o torque do peso tem sinal oposto na faixa de 0° a 180°.",
+   "notas": [
+    [
+     "M",
+     "Definições de q⟨sub⟩pose⟨/sub⟩ e θ⟨sub⟩b,pose⟨/sub⟩, valor e sinal conferido, e a convenção de sinal do torque ficam; três parágrafos viram um."
+    ]
+   ]
+  },
+  {
+   "id": "E28",
+   "secao": "3.3",
+   "tipo": "excluir",
+   "estilo": "Normal",
+   "antes": "O torque τ é positivo no sentido anti-horário, que é o de θ⟨sub⟩el⟨/sub⟩ crescente; τ > 0 assiste a subida do braço. O torque do peso tem sinal oposto na faixa de 0° a 180°.",
+   "depois": null,
+   "notas": [
+    [
+     "T",
+     "Fundido em E27."
+    ]
+   ]
+  },
+  {
+   "id": "E29",
+   "secao": "3.3",
+   "tipo": "excluir",
+   "estilo": "Normal",
+   "antes": "O ângulo θ⟨sub⟩b,pose⟨/sub⟩ = 7,962° é positivo, como conferido no CAD: na pose, o braço fica acima da horizontal.",
+   "depois": null,
+   "notas": [
+    [
+     "T",
+     "Fundido em E27."
+    ]
+   ]
+  },
+  {
+   "id": "E30",
+   "secao": "3.3",
+   "tipo": "excluir",
+   "estilo": "Normal",
+   "antes": "No exoesqueleto 3, a origem O fica no eixo do pivô 584, no referencial do CAD, que é o das Figuras 14C e 14D girado de 180°, nas convenções da seção 3.",
+   "depois": null,
+   "notas": [
+    [
+     "T",
+     "Fundido em E31."
+    ]
+   ]
+  },
+  {
+   "id": "E31",
+   "secao": "3.3",
+   "tipo": "reescrever",
+   "estilo": "Normal",
+   "antes": "A variável independente é q, o ângulo entre C⟨sub⟩2⟨/sub⟩ e a horizontal, 61,724° na pose do CAD; q cresce quando o braço desce. A abscissa da Figura 16 da US 9.737.374 B2 é Θ, o ângulo do eixo maior do apoio de braço com a horizontal, positivo acima dela; a elevação a partir do braço pendente é Θ + 90°. A comparação com o peso do membro supõe o braço alinhado ao eixo maior e o centro do ombro no pivô 584. No CAD, o eixo maior do apoio de braço fica 26,741° além de C⟨sub⟩2⟨/sub⟩, no sentido em que q cresce, e, portanto,",
+   "depois": "No exoesqueleto 3, O fica no eixo do pivô 584, no referencial do CAD, que é o das Figuras 14C e 14D da patente girado de 180°, e a variável independente é q, o ângulo entre C⟨sub⟩2⟨/sub⟩ (seção 3.4) e a horizontal, de 61,724° na pose do CAD, que cresce quando o braço desce. A abscissa da Figura 16 da patente é Θ, o ângulo do eixo maior do apoio de braço com a horizontal, positivo acima dela; a elevação a partir do braço pendente é Θ + 90°, e a comparação com o peso do membro supõe o braço alinhado ao eixo maior e o centro do ombro no pivô 584. No CAD, o eixo maior fica 26,741° além de C⟨sub⟩2⟨/sub⟩, no sentido em que q cresce, e, portanto,",
+   "notas": [
+    [
+     "M",
+     "Referencial, q, Θ, a relação Θ + 90° e a defasagem de 26,741° que leva à Equação (7) ficam."
+    ],
+    [
+     "N",
+     "A hipótese da comparação com o peso (braço no eixo maior, ombro no pivô 584) fica."
+    ]
+   ]
+  },
+  {
+   "id": "E32",
+   "secao": "3.3",
+   "tipo": "reescrever",
+   "estilo": "Normal",
+   "antes": "e a pose do CAD está em Θ = −88,465°. As propriedades de massa da seção 3.2 estão em outro referencial, o da peça, que é o da Figura 14D girado; os ângulos a⟨sub⟩i⟨/sub⟩ são medidos a partir do eixo maior.",
+   "depois": "e a pose do CAD está em Θ = −88,465°. As propriedades de massa da seção 3.2 estão em outro referencial, o da peça, que é o da Figura 14D da patente girado, e os ângulos a⟨sub⟩i⟨/sub⟩ são medidos a partir do eixo maior. O torque τ é positivo no sentido anti-horário, o de Θ crescente, e τ > 0 assiste a subida do braço; o torque do peso tem sinal oposto.",
+   "notas": [
+    [
+     "M",
+     "Convenção de sinal fundida ao parágrafo anterior, sem mudança."
+    ]
+   ]
+  },
+  {
+   "id": "E33",
+   "secao": "3.3",
+   "tipo": "excluir",
+   "estilo": "Normal",
+   "antes": "O torque τ é positivo no sentido anti-horário, que é o de Θ crescente; τ > 0 assiste a subida do braço. O torque do peso tem sinal oposto.",
+   "depois": null,
+   "notas": [
+    [
+     "T",
+     "Fundido em E32."
+    ]
+   ]
+  },
+  {
+   "id": "E34",
+   "secao": "3.4",
+   "tipo": "reescrever",
+   "estilo": "Primeiropargrafo",
+   "antes": "No exoesqueleto 1, a cinemática do gerador de torque é descrita por um circuito vetorial fechado, percorrido do pivô O até a ancoragem A do cabo, de A até o ponto de tangência T ao longo do vão livre do cabo, de T até o centro D do tambor e de D de volta a O ao longo do elo. O vetor fixo do pivô à ancoragem, no referencial do desenho, é",
+   "depois": "No exoesqueleto 1, o circuito vetorial do gerador de torque passa pelo pivô O, pela ancoragem A do cabo, pelo ponto T em que o cabo tangencia o tambor e pelo centro D do tambor e volta a O pelo elo (Figura 11). O vetor fixo de O a A, no referencial do desenho, é",
+   "notas": [
+    [
+     "M",
+     "Pontos e ordem do circuito ficam; os trechos (s de A a T, R, C) são definidos logo após a Equação (9), como antes."
+    ],
+    [
+     "R",
+     "“a cinemática é descrita por um circuito vetorial fechado, percorrido…” vira “o circuito passa por…”."
+    ]
+   ]
+  },
+  {
+   "id": "E35",
+   "secao": "3.4",
+   "tipo": "trocar",
+   "estilo": "Normal",
+   "antes": "em que h e p são as componentes desse vetor no referencial do elo proximal. A posição da ancoragem h é o parâmetro geométrico mais incerto do mecanismo e permanece explícita em todas as equações; a cota lida no CAD, H⟨sub⟩CAD⟨/sub⟩ = 34,785 mm, é uma medida em CAD, distinta do valor adotado no modelo, H⟨sub⟩CAL⟨/sub⟩ = 22,701 mm (seção 3.9). Com u(x) = (cos x, sin x) e u⟨sub⟩⊥⟨/sub⟩(x) = (−sin x, cos x), o fechamento do circuito se escreve",
+   "depois": "em que h e p são as componentes desse vetor no referencial do elo proximal. A posição da ancoragem h é o parâmetro geométrico mais incerto do mecanismo e permanece explícita em todas as equações; a cota lida no CAD, H⟨sub⟩CAD⟨/sub⟩ = 34,785 mm, é uma medida em CAD, distinta do valor adotado no modelo, H⟨sub⟩CAL⟨/sub⟩ = 22,701 mm (seção 3.9). Com u⟨sub⟩⊥⟨/sub⟩(x) = (−sin x, cos x), o fechamento do circuito se escreve",
+   "notas": [
+    [
+     "M",
+     "u(x) já está definido na seção 3.3; fica só a definição nova, u⟨sub⟩⊥⟨/sub⟩."
+    ]
+   ]
+  },
+  {
+   "id": "E36",
+   "secao": "3.4",
+   "tipo": "excluir",
+   "estilo": "Normal",
+   "antes": "A Figura 11 sobrepõe esse circuito à Figura 42 da US 9.889.554 B2, na pose de referência, alinhado pelo pivô 151, que faz o papel de O, e pelo centro do tambor 183, que faz o papel de D. O vetor B foi desenhado com a cota do CAD, h = H⟨sub⟩CAD⟨/sub⟩ = 34,785 mm, medida de 151 ao longo do 150 até antes do 176, e com p = 3,155 mm, a 90°, até o 176, onde fica a ancoragem A.",
+   "depois": null,
+   "notas": [
+    [
+     "F",
+     "Alinhamento pelo pivô 151 e pelo centro do tambor 183, pose de referência e cotas usadas para desenhar B (h = H⟨sub⟩CAD⟨/sub⟩ = 34,785 mm, de 151 ao longo do 150 até antes do 176; p = 3,155 mm, a 90°, até o 176): Nota da Figura 11, que já trazia o alinhamento; p também está na Tabela 3."
+    ]
+   ]
+  },
+  {
+   "id": "E37",
+   "secao": "3.4",
+   "tipo": "reescrever",
+   "estilo": "Fonteenota",
+   "antes": "Nota: desenho da patente em cinza. O é o pivô, A a ancoragem do cabo, D o centro do tambor e T o ponto de tangência; as componentes h e p de B estão tracejadas. O desenho foi alinhado pelo pivô 151 (O) e pelo centro do tambor 183 (D), que por isso coincidem por construção; a posição de A no 176 é o que a sobreposição testa. Com h = H⟨sub⟩CAL⟨/sub⟩ = 22,701 mm, valor adotado no modelo, A fica 12,084 mm abaixo, sobre a perna h. O painel da direita amplia a região do pivô, onde se distinguem o vetor B e o braço m.",
+   "depois": "Nota: desenho da patente em cinza, na pose de referência. O é o pivô, A a ancoragem do cabo, D o centro do tambor e T o ponto de tangência. O vetor B foi desenhado com h = H⟨sub⟩CAD⟨/sub⟩ = 34,785 mm, medida de 151 ao longo do 150 até antes do 176, e p = 3,155 mm, a 90°, até o 176, onde fica A; as duas componentes estão tracejadas. O desenho foi alinhado pelo pivô 151 (O) e pelo centro do tambor 183 (D), que por isso coincidem por construção; a posição de A no 176 é o que a sobreposição testa. Com h = H⟨sub⟩CAL⟨/sub⟩ = 22,701 mm, valor adotado no modelo, A fica 12,084 mm abaixo, sobre a perna h. O painel da direita amplia a região do pivô, onde se distinguem o vetor B e o braço m.",
+   "notas": [
+    [
+     "F",
+     "Recebe a pose e as cotas usadas para desenhar B, que estavam no texto (E36)."
+    ]
+   ]
+  },
+  {
+   "id": "E38",
+   "secao": "3.4",
+   "tipo": "reescrever",
+   "estilo": "Normal",
+   "antes": "No exoesqueleto 2, a ancoragem A do elástico fica na barra 18, e o ponto P, no pino do rasgo da alavanca solidária ao braço. No CAD, o elástico prende-se a uma peça de C⟨sub⟩3⟨/sub⟩ = 14,907 mm, articulada nesse pino e desenhada girada de β⟨sub⟩c⟨/sub⟩ = −49,647°. Por ser articulada, a peça se alinha ao elástico, e a força age no pino, como na Figura 22 da patente. A alavanca é, assim, o segmento OP, de comprimento ⟨i⟩e⟨/i⟩ = e⟨sub⟩c⟨/sub⟩ = 34,785 mm e direção q; a peça só entra para fechar o circuito com o comprimento do elástico medido no CAD (seção 4.1). O vetor fixo de A a O e as posições de P e do centro do elemento 78 são",
+   "depois": "No exoesqueleto 2, a ancoragem A do elástico fica na barra 18, e P, no pino do rasgo da alavanca solidária ao braço (Figura 12). No CAD, o elástico prende-se a uma peça articulada nesse pino (C⟨sub⟩3⟨/sub⟩ e β⟨sub⟩c⟨/sub⟩ na Tabela 5); por ser articulada, a peça se alinha ao elástico, e a força age no pino, como na Figura 22 da patente. A alavanca é, assim, o segmento OP, de comprimento ⟨i⟩e⟨/i⟩ = e⟨sub⟩c⟨/sub⟩ = 34,785 mm e direção q, e a peça só entra para fechar o circuito com o comprimento do elástico medido no CAD (seção 4.1). O vetor fixo de A a O e as posições de P e do centro do elemento 78 são",
+   "notas": [
+    [
+     "F",
+     "C⟨sub⟩3⟨/sub⟩ = 14,907 mm e β⟨sub⟩c⟨/sub⟩ = −49,647° ficam na Tabela 5, já citada."
+    ],
+    [
+     "N",
+     "A justificativa de a força agir no pino (peça articulada) e o papel da peça no fechamento ficam, porque definem o ponto de aplicação usado no modelo."
+    ]
+   ]
+  },
+  {
+   "id": "E39",
+   "secao": "3.4",
+   "tipo": "excluir",
+   "estilo": "Normal",
+   "antes": "A Figura 12 sobrepõe esses circuitos à Figura 22 da patente, com o braço elevado e com o braço baixado. Em cada desenho, o modelo foi calculado na anteversão lida na figura, θ⟨sub⟩el⟨/sub⟩ = 96,5° e −2,2°, e alinhado pelo centro da articulação 20, que faz o papel de O, e pela extremidade inferior do elástico desenhado, junto à braçadeira da barra 18, onde fica a ancoragem A.",
+   "depois": null,
+   "notas": [
+    [
+     "R",
+     "A primeira frase repetia a legenda da Figura 12."
+    ],
+    [
+     "F",
+     "As anteversões lidas no desenho (96,5° e −2,2°) e os pontos de alinhamento (centro da articulação 20 e extremidade inferior do elástico junto à braçadeira da barra 18) foram para a Nota da Figura 12."
+    ]
+   ]
+  },
+  {
+   "id": "E40",
+   "secao": "3.4",
+   "tipo": "trocar",
+   "estilo": "Fonteenota",
+   "antes": "Nota: desenho da patente em cinza, girado para a orientação de leitura. Regime I, com o braço elevado: circuito fechado C⟨sub⟩1⟨/sub⟩, C⟨sub⟩2⟨/sub⟩, ⟨i⟩e⟨/i⟩ e s. Regime II, com o braço baixado: circuito fechado C⟨sub⟩1⟨/sub⟩, C⟨sub⟩2⟨/sub⟩, p e s − x, e triângulo ⟨i⟩e⟨/i⟩, p e x; o elemento 78, na ponta de p, só entra depois do contato. As linhas pontilhadas indicam o eixo do braço. À direita, ampliação da região do pivô. Em cada pose, O e A coincidem por construção, porque o desenho foi alinhado por esses dois pontos; só P e o elemento 78 testam o modelo. O P do modelo fica a 1,8 mm do pino do elástico desenhado com o braço elevado e a 4,7 mm com o braço baixado; com o braço baixado, o centro do elemento 78 do CAD fica a 22,7 mm do ponto em que o elástico desenhado se dobra.",
+   "depois": "Nota: desenho da patente em cinza, girado para a orientação de leitura. Regime I, com o braço elevado: circuito fechado C⟨sub⟩1⟨/sub⟩, C⟨sub⟩2⟨/sub⟩, ⟨i⟩e⟨/i⟩ e s. Regime II, com o braço baixado: circuito fechado C⟨sub⟩1⟨/sub⟩, C⟨sub⟩2⟨/sub⟩, p e s − x, e triângulo ⟨i⟩e⟨/i⟩, p e x; o elemento 78, na ponta de p, só entra depois do contato. As linhas pontilhadas indicam o eixo do braço. À direita, ampliação da região do pivô. Em cada pose, o modelo foi calculado na anteversão lida no desenho, θ⟨sub⟩el⟨/sub⟩ = 96,5° com o braço elevado e −2,2° com o braço baixado, e alinhado pelo centro da articulação 20 (O) e pela extremidade inferior do elástico desenhado, junto à braçadeira da barra 18 (A); esses dois pontos coincidem por construção, e só P e o elemento 78 testam o modelo. O P do modelo fica a 1,8 mm do pino do elástico desenhado com o braço elevado e a 4,7 mm com o braço baixado; com o braço baixado, o centro do elemento 78 do CAD fica a 22,7 mm do ponto em que o elástico desenhado se dobra.",
+   "notas": [
+    [
+     "F",
+     "Recebe as anteversões e os pontos de alinhamento que estavam no texto (E39)."
+    ]
+   ]
+  },
+  {
+   "id": "E41",
+   "secao": "3.4",
+   "tipo": "reescrever",
+   "estilo": "Normal",
+   "antes": "No exoesqueleto 3, o cabo 560 fecha um circuito vetorial com o suporte e o chassi (Figura 13), pelos pontos O, o pivô 584; A, o ponto de ancoragem 562; D, o pino 572; e T, o ponto em que o cabo deixa a polia primária. Os vetores são C⟨sub⟩1⟨/sub⟩, de A a O, fixo no suporte, na direção γ; C⟨sub⟩2⟨/sub⟩, de O a D, solidário ao chassi, na direção 180° − q do referencial do CAD; R, de D a T, o raio da polia primária, na direção φ; e S, de T a A, o vão livre do cabo, na direção θ. O circuito fechado, S u(θ) + R u(φ) + C⟨sub⟩2⟨/sub⟩ u(180° − q) + C⟨sub⟩1⟨/sub⟩ u(γ) = 0, tem as componentes",
+   "depois": "No exoesqueleto 3, o cabo 560 fecha o circuito da Figura 13, em que O é o pivô 584, A o ponto de ancoragem 562, D o pino 572 e T o ponto em que o cabo deixa a polia primária. No referencial do CAD, os vetores do circuito são O − A = C⟨sub⟩1⟨/sub⟩ u(γ), fixo no suporte; D − O = C⟨sub⟩2⟨/sub⟩ u(180° − q), solidário ao chassi; T − D = R u(φ), com R o raio da primária; e A − T = S u(θ), com S o vão livre do cabo. O circuito fechado, S u(θ) + R u(φ) + C⟨sub⟩2⟨/sub⟩ u(180° − q) + C⟨sub⟩1⟨/sub⟩ u(γ) = 0, tem as componentes",
+   "notas": [
+    [
+     "M",
+     "As extremidades e o sentido de cada vetor passam a ser dados pela própria relação vetorial (O − A, D − O, T − D, A − T), no lugar de “de A a O”, “de O a D”…; a legenda da Figura 13 traz as mesmas extremidades."
+    ],
+    [
+     "R",
+     "“fecha um circuito vetorial com o suporte e o chassi” e a lista dos pontos em frases separadas foram condensados."
+    ],
+    [
+     "N",
+     "Correspondência entre pontos e numerais, referencial do CAD e direção de cada vetor ficam: sem eles o circuito não se reproduz."
+    ]
+   ]
+  },
+  {
+   "id": "E42",
+   "secao": "3.4",
+   "tipo": "reescrever",
+   "estilo": "Normal",
+   "antes": "O mecanismo tem um grau de liberdade: a variável primária é q, e as secundárias são S e φ, porque o cabo sai tangente à polia, com θ = φ − 90°, e a tangência elimina uma incógnita, não uma equação. Com d = A − D, a solução é fechada:",
+   "depois": "O mecanismo tem um grau de liberdade: a variável primária é q, e as secundárias são S e φ, porque o cabo sai tangente à polia, com θ = φ + σ 90°, e a tangência elimina uma incógnita, não uma equação; o lado σ = −1, isto é, θ = φ − 90°, é o confirmado na pose do CAD. Com d = A − D, a solução é fechada:",
+   "notas": [
+    [
+     "M",
+     "A condição de tangência estava em dois parágrafos (antes e depois da Figura 13); agora fica num só, com σ e o lado confirmado no CAD."
+    ]
+   ]
+  },
+  {
+   "id": "E43",
+   "secao": "3.4",
+   "tipo": "reescrever",
+   "estilo": "Normal",
+   "antes": "O cabo 560 deixa a polia primária tangente a ela, com θ = φ + σ 90°; o lado σ = −1, isto é, θ = φ − 90°, é o confirmado na pose do CAD. O vetor de O a T é",
+   "depois": "O vetor de O a T é",
+   "notas": [
+    [
+     "M",
+     "A tangência θ = φ + σ 90° e o lado σ = −1 foram para E42."
+    ]
+   ]
+  },
+  {
+   "id": "E44",
+   "secao": "3.5",
+   "tipo": "reescrever",
+   "estilo": "Primeiropargrafo",
+   "antes": "No exoesqueleto 1, a mola é tracionada pelo cabo, que vai da ancoragem até o tambor, onde se enrola. Admitido cabo inextensível, a extensão da mola acompanha a variação do caminho total do cabo, composto pelo vão livre s e pelo arco enrolado no tambor, cujo comprimento varia com o ângulo porque o vão livre gira em relação ao elo distal. Sendo ψ o ângulo entre a direção do cabo e a direção do elo, reduzido ao intervalo (−π, π),",
+   "depois": "No exoesqueleto 1, admitido o cabo inextensível, a extensão da mola acompanha a variação do caminho total do cabo, soma do vão livre s com o arco enrolado no tambor, que varia com o ângulo porque o vão livre gira em relação ao elo distal. Sendo ψ o ângulo entre a direção do cabo e a do elo, reduzido ao intervalo (−π, π),",
+   "notas": [
+    [
+     "F",
+     "“a mola é tracionada pelo cabo, que vai da ancoragem até o tambor, onde se enrola” é o que mostram a Figura 7a e a chave da Figura 4."
+    ],
+    [
+     "N",
+     "A hipótese de cabo inextensível, a composição do caminho e a definição de ψ ficam."
+    ]
+   ]
+  },
+  {
+   "id": "E45",
+   "secao": "3.5",
+   "tipo": "reescrever",
+   "estilo": "Normal",
+   "antes": "No exoesqueleto 3, a força da mola chega ao cabo 560 pelo par de polias. O cabo da mola 634 sai da secundária 570 e segue até a polia de reversão 630, e o par gira sem atrito em torno de D. Com F⟨sub⟩s⟨/sub⟩ a tração no cabo da mola e r o raio efetivo da secundária, isto é, a distância de D à linha do cabo 634, o equilíbrio do par dá F⟨sub⟩a⟨/sub⟩ R = F⟨sub⟩s⟨/sub⟩ r.",
+   "depois": "No exoesqueleto 3, a força da mola chega ao cabo 560 pelo par de polias, que gira sem atrito em torno de D. Com F⟨sub⟩s⟨/sub⟩ a tração no cabo da mola e r o raio efetivo da secundária, isto é, a distância de D à linha do cabo 634, o equilíbrio de momentos do par em torno de D dá F⟨sub⟩a⟨/sub⟩ R = F⟨sub⟩s⟨/sub⟩ r.",
+   "notas": [
+    [
+     "F",
+     "O trajeto do cabo 634, da secundária à polia 630, está na chave da Figura 6 e na Figura 7c."
+    ],
+    [
+     "M",
+     "A hipótese sem atrito, a definição de r e o equilíbrio F⟨sub⟩a⟨/sub⟩ R = F⟨sub⟩s⟨/sub⟩ r ficam."
+    ]
+   ]
+  },
+  {
+   "id": "E46",
+   "secao": "3.5",
+   "tipo": "trocar",
+   "estilo": "Normal",
+   "antes": "Por simplificação, a polia de reversão 630 fica fora da varredura: o cabo 634 é tomado na direção de 572 para 632, medida na Figura 14D, como se a polia estivesse no infinito; numa geometria de teste, essa simplificação muda r em até 0,031 R20. A mola, cuja rigidez e cujo comprimento livre a patente não informa, entra como mola linear, e o torque fica",
+   "depois": "Por simplificação, a polia de reversão 630 fica fora da varredura: o cabo 634 é tomado na direção de 572 para 632, medida na Figura 14D da patente, como se a polia estivesse no infinito; numa geometria de teste, essa simplificação muda r em até 0,031 R20. A mola entra como mola linear, e o torque fica",
+   "notas": [
+    [
+     "R",
+     "Que a patente não informa rigidez nem comprimento livre está na seção 3.1."
+    ]
+   ]
+  },
+  {
+   "id": "E47",
+   "secao": "3.7",
+   "tipo": "reescrever",
+   "estilo": "Normal",
+   "antes": "No exoesqueleto 1, o torque estático do peso do conjunto braço-exoesqueleto em relação ao pivô é calculado de forma independente da cadeia do cabo: não usa K, X⟨sub⟩pose⟨/sub⟩ nem h. O centro de massa (x⟨sub⟩cm⟨/sub⟩, y⟨sub⟩cm⟨/sub⟩), dado na pose de referência no referencial do desenho (Tabela 4), gira com o elo, e o desenho gira ainda α + 90° − θ⟨sub⟩off⟨/sub⟩ = −22,589° para alinhar sua vertical com a da configuração calibrada:",
+   "depois": "No exoesqueleto 1, o cálculo não usa K, X⟨sub⟩pose⟨/sub⟩ nem h: o centro de massa (x⟨sub⟩cm⟨/sub⟩, y⟨sub⟩cm⟨/sub⟩) do conjunto braço-exoesqueleto, dado na pose de referência no referencial do desenho (Tabela 4), gira com o elo, e o desenho gira ainda α + 90° − θ⟨sub⟩off⟨/sub⟩ = −22,589° para alinhar sua vertical com a da configuração calibrada:",
+   "notas": [
+    [
+     "R",
+     "“calculado de forma independente da cadeia do cabo” repetia a primeira frase da seção 3.7."
+    ],
+    [
+     "M",
+     "Os parâmetros que não entram no cálculo, o referencial e o giro de −22,589° ficam."
+    ]
+   ]
+  },
+  {
+   "id": "E48",
+   "secao": "3.8",
+   "tipo": "trocar",
+   "estilo": "Normal",
+   "antes": "No exoesqueleto 3, o equilíbrio é escrito pelo trabalho virtual num giro δq, em radianos, em que o apoio de braço gira δΘ = −δq (Equação (7)). Realizam trabalho a tração do cabo 560, que atua em T, o peso do conjunto e o torque τ⟨sub⟩u⟨/sub⟩ do usuário. Com a primária presa ao chassi, o giro δq mudaria o vão S de m⟨sub⟩a⟨/sub⟩ δq; como o cabo 560 é inextensível e preso em A, a primária gira δθ⟨sub⟩p⟨/sub⟩ = −m⟨sub⟩a⟨/sub⟩ δq/R em relação ao chassi, e a mola estende-se de δx = −r δθ⟨sub⟩p⟨/sub⟩. Os trabalhos virtuais da força do cabo 560 e da força da mola são iguais, e",
+   "depois": "No exoesqueleto 3, num giro δq, em radianos, o apoio de braço gira δΘ = −δq (Equação (7)), e a força elástica que realiza trabalho é a tração F⟨sub⟩a⟨/sub⟩ do cabo 560, aplicada em T (seção 3.4). Com a primária presa ao chassi, o giro δq mudaria o vão S de m⟨sub⟩a⟨/sub⟩ δq; como o cabo 560 é inextensível e preso em A, a primária gira δθ⟨sub⟩p⟨/sub⟩ = −m⟨sub⟩a⟨/sub⟩ δq/R em relação ao chassi, e a mola estende-se de δx = −r δθ⟨sub⟩p⟨/sub⟩. Os trabalhos virtuais da força do cabo 560 e da força da mola são iguais, e",
+   "notas": [
+    [
+     "R",
+     "Que o equilíbrio é escrito pelo trabalho virtual e que o peso e τ⟨sub⟩u⟨/sub⟩ realizam trabalho está na primeira frase da seção 3.8, que vale para os três mecanismos."
+    ],
+    [
+     "M",
+     "δΘ = −δq e o ponto de aplicação da força ficam; a dedução de δθ⟨sub⟩p⟨/sub⟩ e δx segue igual."
+    ]
+   ]
+  },
+  {
+   "id": "E49",
+   "secao": "3.8",
+   "tipo": "trocar",
+   "estilo": "Normal",
+   "antes": "A rotação das polias também sai do enrolamento. Com o cabo 560 inextensível, S + R w é constante, em que w é o arco enrolado de T a 561, e o giro absoluto das polias é φ − S/R, mais uma constante. O ponto 561 e o comprimento total do cabo só fixam essa constante, que vem do giro do came medido na Figura 14D (seção 4.1).",
+   "depois": "A rotação das polias também sai do enrolamento. Com o cabo 560 inextensível, S + R w é constante, em que w é o arco enrolado de T ao ponto 561, onde o cabo se prende à primária, e o giro absoluto das polias é φ − S/R, mais uma constante. O ponto 561 e o comprimento total do cabo só fixam essa constante, que vem do giro do came medido na Figura 14D da patente (seção 4.1).",
+   "notas": [
+    [
+     "T",
+     "Acréscimo: o numeral 561 aparecia sem definição; que o cabo 560 se prende à primária vinha do parágrafo do caminho dos cabos (E17), e a chave da Figura 6 passou a trazer o 561."
+    ]
+   ]
+  },
+  {
+   "id": "E50",
+   "secao": "3.9",
+   "tipo": "trocar",
+   "estilo": "Normal",
+   "antes": "No exoesqueleto 2, as Figuras 16 e 17 da EP 3 504 033 B1 são apresentadas como representações exemplares das curvas de força que o dispositivo pode aplicar ao braço; o documento não informa se foram medidas ou calculadas, nem a configuração do dispositivo que as gerou. A abscissa é o ângulo de anteversão, com escala de 0° a 180° e grade a cada 20°. A ordenada não tem rótulo nem valores, apenas linhas de grade: há cinco divisões acima da linha de razão nula e uma abaixo.",
+   "depois": "No exoesqueleto 2, as Figuras 16 e 17 da EP 3 504 033 B1 são apresentadas como representações exemplares das curvas de força que o dispositivo pode aplicar ao braço; o documento não informa se foram medidas ou calculadas, nem a configuração do dispositivo que as gerou. A abscissa, a anteversão de 0° a 180°, tem grade a cada 20°, e a ordenada, sem rótulo nem valores, tem cinco divisões acima da linha de razão nula e uma abaixo.",
+   "notas": [
+    [
+     "N",
+     "A escala e as divisões da grade são necessárias para reproduzir a digitalização; só a redação foi condensada."
+    ]
+   ]
+  },
+  {
+   "id": "E51",
+   "secao": "3.9",
+   "tipo": "trocar",
+   "estilo": "Normal",
+   "antes": "As três curvas foram geradas com o mesmo atuador e pré-tensões diferentes; admite-se que a geometria e a rigidez sejam as mesmas nas três, hipótese testada pela coincidência dos fatores G⟨sub⟩i⟨/sub⟩ (seção 4.4). Com o elástico tracionado, a razão de cada curva i escreve-se",
+   "depois": "Admite-se que as três curvas, de pré-tensões diferentes, tenham a mesma geometria e a mesma rigidez, hipótese testada pela coincidência dos fatores G⟨sub⟩i⟨/sub⟩ (seção 4.4). Com o elástico tracionado, a razão de cada curva i escreve-se",
+   "notas": [
+    [
+     "R",
+     "Que as três curvas vêm de um único atuador, com pré-tensões diferentes, está no parágrafo “Segundo a patente, as três curvas…”, da mesma seção."
+    ],
+    [
+     "N",
+     "A hipótese de geometria e rigidez iguais e o teste pela coincidência dos fatores G⟨sub⟩i⟨/sub⟩ ficam."
+    ]
+   ]
+  },
+  {
+   "id": "E52",
+   "secao": "3.10",
+   "tipo": "trocar",
+   "estilo": "Primeiropargrafo",
+   "antes": "Em cada mecanismo, o parâmetro geométrico que pode ser pré-configurado durante o uso foi varrido, com os demais congelados. A varredura é um diagnóstico, e não uma otimização: nenhum parâmetro do modelo é substituído pelo resultado, e cada valor é testado por critérios de validade física que não usam a curva da patente. A Tabela 2 resume o parâmetro varrido, a faixa, as grandezas congeladas e os critérios de cada mecanismo.",
+   "depois": "Em cada mecanismo, o parâmetro geométrico que pode ser pré-configurado durante o uso foi varrido, com os demais congelados (Tabela 2). A varredura é um diagnóstico, e não uma otimização: nenhum parâmetro do modelo é substituído pelo resultado, e cada valor é testado por critérios de validade física que não usam a curva da patente.",
+   "notas": [
+    [
+     "R",
+     "A frase final repetia a legenda da Tabela 2."
+    ]
+   ]
+  },
+  {
+   "id": "E53",
+   "secao": "3.10",
+   "tipo": "reescrever",
+   "estilo": "Normal",
+   "antes": "No exoesqueleto 1, para separar o que a curva extraída informa sobre h do que a geometria impõe, h foi varrido de 8 a 60 mm, em passo de 0,005 mm, com o acréscimo dos valores exatos H⟨sub⟩CAL⟨/sub⟩ e H⟨sub⟩CAD⟨/sub⟩, num total de 10.402 valores distintos, porque a cota do CAD, 34,785 mm, já pertence à malha. K permanece congelado em 174,68 em todos os valores de h e não é reidentificado por h.",
+   "depois": "No exoesqueleto 1, a varredura de h separa o que a curva extraída informa sobre h do que a geometria impõe. Na malha de h (Tabela 2), a cota do CAD, 34,785 mm, já é um dos nós, e por isso o acréscimo de H⟨sub⟩CAL⟨/sub⟩ e H⟨sub⟩CAD⟨/sub⟩ resulta em 10.402 valores distintos. K não é reidentificado em cada h, e a referência s⟨sub⟩0⟨/sub⟩(h) da Equação (37) é recalculada para manter X⟨sub⟩pose⟨/sub⟩ e, com ela, a pré-tensão de montagem: essa escolha de modelagem isola o efeito de h do efeito da montagem.",
+   "notas": [
+    [
+     "F",
+     "Faixa de 8 a 60 mm, passo de 0,005 mm, K = 174,68 e X⟨sub⟩pose⟨/sub⟩ = 37,383 mm: Tabela 2."
+    ],
+    [
+     "N",
+     "Objetivo da varredura, motivo de 10.402 valores, regra de recálculo de s⟨sub⟩0⟨/sub⟩(h) e sua justificativa ficam; dois parágrafos viram um."
+    ]
+   ]
+  },
+  {
+   "id": "E54",
+   "secao": "3.10",
+   "tipo": "excluir",
+   "estilo": "Normal",
+   "antes": "Ao variar h, a referência s⟨sub⟩0⟨/sub⟩(h) da Equação (37) é recalculada de modo que a extensão da mola na pose permaneça X⟨sub⟩pose⟨/sub⟩ = 37,383 mm, preservando a pré-tensão de montagem. Essa ancoragem é uma escolha de modelagem, que isola o efeito de h do efeito da montagem.",
+   "depois": null,
+   "notas": [
+    [
+     "T",
+     "Fundido em E53."
+    ]
+   ]
+  },
+  {
+   "id": "E55",
+   "secao": "3.10",
+   "tipo": "reescrever",
+   "estilo": "Normal",
+   "antes": "No exoesqueleto 2, o comprimento e⟨sub⟩c⟨/sub⟩, do pivô ao pino do rasgo da alavanca, é a excentricidade do ponto de aplicação, um dos parâmetros de ajuste previstos na patente e objeto da Figura 17 da patente. A varredura manteve s⟨sub⟩0⟨/sub⟩ = 300,750 mm e K = 2,55 N/mm, isto é, o mesmo elástico, e variou apenas e⟨sub⟩c⟨/sub⟩, de 20 a 50 mm em passo de 0,05 mm, com o acréscimo do valor do CAD, num total de 602 valores. As demais grandezas ficaram congeladas nos valores da Tabela 5.",
+   "depois": "No exoesqueleto 2, varreu-se e⟨sub⟩c⟨/sub⟩, a distância do pivô ao pino do rasgo da alavanca, que é a excentricidade do ponto de aplicação, um dos parâmetros de ajuste previstos na patente e objeto da Figura 17 da patente; com s⟨sub⟩0⟨/sub⟩ e K congelados, o elástico é o mesmo em toda a varredura (Tabela 2).",
+   "notas": [
+    [
+     "F",
+     "s⟨sub⟩0⟨/sub⟩ = 300,750 mm, K = 2,55 N/mm, faixa de 20 a 50 mm, passo de 0,05 mm, 602 valores e as demais grandezas da Tabela 5: Tabela 2."
+    ],
+    [
+     "N",
+     "A justificativa da escolha de e⟨sub⟩c⟨/sub⟩ e a consequência de congelar s⟨sub⟩0⟨/sub⟩ e K ficam."
+    ]
+   ]
+  },
+  {
+   "id": "E56",
+   "secao": "3.10",
+   "tipo": "reescrever",
+   "estilo": "Normal",
+   "antes": "No exoesqueleto 3, o giro do came em relação à primária pode ser pré-configurado na montagem e é a grandeza menos certa da cadeia, porque os dois desenhos discordam (seção 4.1), e é a que decide em que zona o cabo da mola sai em cada Θ; por isso, foi o parâmetro varrido. A varredura repetiu o ajuste da seção 3.9 com o came girado de −120° a +40° em relação ao desenho da Figura 14D, de grau em grau, com as demais grandezas nos valores da Tabela 7. Só valem os giros em que o cabo da mola sai do canal em toda a faixa do ajuste, entre as duas pontas do rebaixo onde fica a âncora 573. As marcas das zonas na Figura 16 da US 9.737.374 B2 não entram no ajuste e servem de conferência.",
+   "depois": "No exoesqueleto 3, varreu-se o giro do came em relação à primária, que pode ser pré-configurado na montagem, é a grandeza menos certa da cadeia, porque os dois desenhos discordam (seção 4.1), e decide em que zona o cabo da mola sai em cada Θ. Em cada giro, repetiu-se o ajuste da seção 3.9; só valem os giros em que o cabo da mola sai do canal em toda a faixa do ajuste, entre as duas pontas do rebaixo onde fica a âncora 573, e as marcas das zonas na Figura 16 da US 9.737.374 B2 não entram no ajuste e servem de conferência.",
+   "notas": [
+    [
+     "F",
+     "Faixa de −120° a +40° em relação à Figura 14D da patente, passo de 1° e grandezas da Tabela 7: Tabela 2."
+    ],
+    [
+     "N",
+     "As três justificativas da escolha do parâmetro, o critério de validade e o papel das marcas das zonas ficam."
+    ]
+   ]
+  },
+  {
+   "id": "E57",
+   "secao": "3.11",
+   "tipo": "trocar",
+   "estilo": "Normal",
+   "antes": "No exoesqueleto 2, as verificações são asserções executadas a cada cálculo, com tolerância declarada, que o interrompem se alguma for violada. Além das equações de fechamento e do trabalho virtual, elas conferem a continuidade na troca de regime e o caso limite p = 0. A identificação pelo espaçamento entre as curvas é conferida pelo teste sintético da seção 3.9.",
+   "depois": "No exoesqueleto 2, as verificações são asserções executadas a cada cálculo, com tolerância declarada, que o interrompem se alguma for violada. Além das equações de fechamento e do trabalho virtual, elas conferem a continuidade na troca de regime e o caso limite p = 0.",
+   "notas": [
+    [
+     "R",
+     "O teste sintético da identificação está descrito na seção 3.9."
+    ]
+   ]
+  },
+  {
+   "id": "E58",
+   "secao": "4.2",
+   "tipo": "trocar",
+   "estilo": "Normal",
+   "antes": "No exoesqueleto 3, foram extraídos 106 pontos de cada curva da Figura 16 da US 9.737.374 B2, um por grau de Θ = −75° a 30°; a RM foi mantida em 101 deles, onde fecha com AASM + AWM com diferença de no máximo 0,94 unidade. A AASM tem máximo de 75,55 em Θ = 1° e fica acima de 95% dele de −20° a 9°, o trecho de sustentação quase constante que a patente atribui à Z11; ela vale 16,25 em −75° e 20,78 em 30°. A AWM é um cosseno puro, −78,22 cos Θ, e AASM/|AWM| vale 0,96 na horizontal.",
+   "depois": "No exoesqueleto 3, a RM foi mantida em 101 dos 106 pontos extraídos de cada curva, onde fecha com AASM + AWM com diferença de no máximo 0,94 unidade. A AASM tem máximo de 75,55 em Θ = 1° e fica acima de 95% dele de −20° a 9°, o trecho de sustentação quase constante que a patente atribui à Z11; ela vale 16,25 em −75° e 20,78 em 30°. A AWM é um cosseno puro, −78,22 cos Θ, e AASM/|AWM| vale 0,96 na horizontal.",
+   "notas": [
+    [
+     "R",
+     "A digitalização, um ponto por grau de Θ = −75° a 30°, está descrita na seção 3.9."
+    ],
+    [
+     "T",
+     "Os resultados da extração ficam inteiros."
+    ]
+   ]
+  },
+  {
+   "id": "E59",
+   "secao": "4.2",
+   "tipo": "trocar",
+   "estilo": "Normal",
+   "antes": "A Figura 16 da US 9.737.374 B2, porém, não é só um traçado: cada curva tem 27 marcadores, de Θ = −74° a 30°, a cada 4°, e a linha entre eles apenas os liga. Os marcadores são os dados que a patente publica; seus valores foram lidos no mesmo traçado, e 76 dos 80 com leitura têm o símbolo encontrado na imagem junto ao valor lido, com desvio RMS de 0,36 unidade. Neles, a AWM é um cosseno de amplitude 78,11, contra 78,22 na curva grau a grau, e a RM é negativa em todos, de −1,48, em Θ = −14°, a −37,34, em Θ = 26°: a figura nunca mostra o peso do braço todo sustentado. Os 3 últimos marcadores ficam acima do limite de subida do modelo, Θ = 22,0°, e não entram nos ajustes.",
+   "depois": "Nos marcadores da Figura 16 da patente (seção 3.9), 76 dos 80 com leitura têm o símbolo encontrado na imagem junto ao valor lido, com desvio RMS de 0,36 unidade. Neles, a AWM é um cosseno de amplitude 78,11, contra 78,22 na curva grau a grau, e a RM é negativa em todos, de −1,48, em Θ = −14°, a −37,34, em Θ = 26°: a figura nunca mostra o peso do braço todo sustentado. Os 3 últimos marcadores ficam acima do limite de subida do modelo, Θ = 22,0°, e não entram nos ajustes.",
+   "notas": [
+    [
+     "R",
+     "Número e posição dos marcadores e o fato de serem os dados publicados estão na seção 3.9."
+    ],
+    [
+     "T",
+     "Os resultados nos marcadores ficam inteiros."
+    ]
+   ]
+  },
+  {
+   "id": "E60",
+   "secao": "4.7",
+   "tipo": "excluir",
+   "estilo": "Primeiropargrafo",
+   "antes": "Em cada mecanismo, foi varrido o parâmetro geométrico que pode ser pré-configurado durante o uso, com os demais congelados (seção 3.10): a posição h da ancoragem no exoesqueleto 1, o trecho e⟨sub⟩c⟨/sub⟩ da alavanca no exoesqueleto 2 e o giro do came no exoesqueleto 3.",
+   "depois": null,
+   "notas": [
+    [
+     "R",
+     "Repetia a seção 3.10 e a Tabela 2."
+    ]
+   ]
+  },
+  {
+   "id": "E61",
+   "secao": "4.7",
+   "tipo": "estilo",
+   "estilo": "Normal",
+   "antes": "No exoesqueleto 1, a família de curvas para sete valores de h (Figura 21) não se abre de modo uniforme. Medido o espalhamento entre as curvas, máximo menos mínimo em cada θ*, surgem dois nós, em θ* = 68,03°, com espalhamento de 9,35 u.p., e em θ* = 185,71°, com 0,18 u.p.; a abertura máxima, de 106,79 u.p., ocorre em θ* = 130,38°. Os pontos extraídos próximos dos nós quase não carregam informação sobre h, e a capacidade de discriminar h concentra-se na faixa central, aproximadamente de θ* = 100° a 160°, isto é, de 63° a 123° de elevação.",
+   "depois": "No exoesqueleto 1, a família de curvas para sete valores de h (Figura 21) não se abre de modo uniforme. Medido o espalhamento entre as curvas, máximo menos mínimo em cada θ*, surgem dois nós, em θ* = 68,03°, com espalhamento de 9,35 u.p., e em θ* = 185,71°, com 0,18 u.p.; a abertura máxima, de 106,79 u.p., ocorre em θ* = 130,38°. Os pontos extraídos próximos dos nós quase não carregam informação sobre h, e a capacidade de discriminar h concentra-se na faixa central, aproximadamente de θ* = 100° a 160°, isto é, de 63° a 123° de elevação.",
+   "notas": [
+    [
+     "T",
+     "Passa a ser o primeiro parágrafo da seção 4.7."
+    ]
+   ],
+   "estilo_novo": "Primeiropargrafo"
+  },
+  {
+   "id": "E62",
+   "secao": "4.7",
+   "tipo": "trocar",
+   "estilo": "Normal",
+   "antes": "No exoesqueleto 3, o ajuste foi repetido com o came girado de −120° a +40° em relação ao desenho, de grau em grau (Figura 24a), e o cabo da mola sai do canal em toda a faixa entre −86° e +40°; abaixo de −86°, ele chegaria à ponta de baixo do rebaixo, e esses giros foram descartados. Nessa faixa, o melhor resultado com k e x⟨sub⟩0⟨/sub⟩ positivos ocorre com o came girado de −49°: R² = 0,953, RMSE de 0,63 N·m, k = 2,053 N/mm e x⟨sub⟩0⟨/sub⟩ = 121,2 mm (Figura 24b). Com esse giro, a Z11 do modelo vai de −22,7° a 2,4°, e a saída na Z12 ocorre de −53,2° a −51,2°: as duas ficam dentro das marcas da patente, que não entram no ajuste. O ajuste da mola e as marcas das zonas indicam o mesmo giro, o que sugere que a curva da patente corresponde a uma montagem diferente da desenhada nas Figuras 14C e 14D, com o came girado em relação à primária ou com a âncora em outra posição.",
+   "depois": "No exoesqueleto 3, o cabo da mola sai do canal em toda a faixa do ajuste para giros do came entre −86° e +40° (Figura 24a); abaixo de −86°, ele chegaria à ponta de baixo do rebaixo, e esses giros foram descartados. Nessa faixa, o melhor resultado com k e x⟨sub⟩0⟨/sub⟩ positivos ocorre com o came girado de −49°: R² = 0,953, RMSE de 0,63 N·m, k = 2,053 N/mm e x⟨sub⟩0⟨/sub⟩ = 121,2 mm (Figura 24b). Com esse giro, a Z11 do modelo vai de −22,7° a 2,4°, e a saída na Z12 ocorre de −53,2° a −51,2°: as duas ficam dentro das marcas da patente, que não entram no ajuste. O ajuste da mola e as marcas das zonas indicam o mesmo giro, o que sugere que a curva da patente corresponde a uma montagem diferente da desenhada nas Figuras 14C e 14D da patente, com o came girado em relação à primária ou com a âncora em outra posição.",
+   "notas": [
+    [
+     "R",
+     "Faixa e passo do giro estão na seção 3.10 e na Tabela 2."
+    ],
+    [
+     "T",
+     "Os resultados ficam inteiros."
+    ]
+   ]
+  }
+ ]
+}

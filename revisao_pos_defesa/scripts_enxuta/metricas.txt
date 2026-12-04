@@ -1,0 +1,35 @@
+| Seção | Texto corrido antes | depois | variação | Legendas e notas antes | depois |
+|---|---:|---:|---:|---:|---:|
+| 2.1 | 146 | 122 | -16.4% | 91 | 91 |
+| 2.2 | 264 | 240 | -9.1% | 35 | 35 |
+| 2.3 | 331 | 263 | -20.5% | 0 | 0 |
+| 2.6 | 358 | 337 | -5.9% | 423 | 485 |
+| 2.7 | 258 | 245 | -5.0% | 0 | 0 |
+| 2.8 | 149 | 125 | -16.1% | 0 | 0 |
+| 2.9 | 141 | 149 | +5.7% | 92 | 92 |
+| 3 (abertura) | 163 | 152 | -6.7% | 18 | 18 |
+| 3.1 | 632 | 357 | -43.5% | 0 | 0 |
+| 3.2 | 255 | 223 | -12.5% | 0 | 0 |
+| 3.3 | 698 | 647 | -7.3% | 37 | 37 |
+| 3.4 | 1344 | 1141 | -15.1% | 388 | 460 |
+| 3.5 | 825 | 787 | -4.6% | 48 | 48 |
+| 3.7 | 305 | 289 | -5.2% | 0 | 0 |
+| 3.8 | 1024 | 1023 | -0.1% | 0 | 0 |
+| 3.9 | 1660 | 1643 | -1.0% | 59 | 59 |
+| 3.10 | 722 | 607 | -15.9% | 19 | 19 |
+| 3.11 | 355 | 340 | -4.2% | 0 | 0 |
+| 4.2 | 499 | 439 | -12.0% | 0 | 0 |
+| 4.7 | 1336 | 1278 | -4.3% | 370 | 370 |
+
+capítulo 2: corrido 2104 -> 1938 (-7.9%); legendas e notas 641 -> 703 (+62)
+capítulo 3: corrido 8356 -> 7582 (-9.3%); legendas e notas 569 -> 641 (+72)
+capítulo 4: corrido 6952 -> 6834 (-1.7%); legendas e notas 1830 -> 1830 (+0)
+capítulos 2 e 3: corrido 10460 -> 9520 (-9.0%)
+documento (caps. 1 a 5): corrido 18982 -> 17924 (-5.6%)
+parágrafos alterados, cap. 2, corrido: 721 -> 555 (-23.0%)
+parágrafos alterados, cap. 2, notas: 97 -> 159 (+63.9%)
+parágrafos alterados, cap. 3, corrido: 3111 -> 2337 (-24.9%)
+parágrafos alterados, cap. 3, notas: 256 -> 328 (+28.1%)
+parágrafos alterados, cap. 4, corrido: 460 -> 342 (-25.7%)
+parágrafos alterados de texto corrido (todos): 4292 -> 3234 (-24.7%)
+parágrafos alterados de texto corrido, caps. 2 e 3: 3832 -> 2892 (-24.5%)
