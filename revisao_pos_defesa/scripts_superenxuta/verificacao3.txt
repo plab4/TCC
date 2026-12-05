@@ -1,0 +1,54 @@
+[1] equações m:oMath: entrada 64, saída 64; sequência idêntica byte a byte: True
+    números de equação: entrada 64, saída 64; iguais: True; contínuos de 1 a 64: True
+[2] Figura: legendas na entrada 31, na saída 31; números da saída contínuos: True; entradas na lista: 31
+[2] Tabela: legendas na entrada 22, na saída 23; números da saída contínuos: True; entradas na lista: 23
+[3] Figura: citadas que não existem: []; sem citação no texto: []; primeira citação depois da legenda: []
+[3] Tabela: citadas que não existem: []; sem citação no texto: []; primeira citação depois da legenda: []
+[3] Equação: remissões a números inexistentes: []; equações nunca citadas por número: 20 (contagem informativa)
+[3] seção: títulos numerados 26; remissões a seções inexistentes: []
+    remissões a capítulos: {3: 1, 4: 3}
+[4] parágrafos dos capítulos 1 a 5, fora das legendas, com U+2014 ou U+2013: 0
+[5] entradas de REFERÊNCIAS: entrada 38, saída 38; idênticas: True
+    AGÊNCIA BRASIL (2026): citações nos capítulos 1 a 5, entrada 1, saída 1
+    ARAKELIAN (2016): citações nos capítulos 1 a 5, entrada 1, saída 1
+    ATIA (2018): citações nos capítulos 1 a 5, entrada 1, saída 1
+    BÄR (2021): citações nos capítulos 1 a 5, entrada 2, saída 1
+    BARSOTTI (2015): citações nos capítulos 1 a 5, entrada 1, saída 1
+    BOUTERAA (2016): citações nos capítulos 1 a 5, entrada 1, saída 1
+    BRENT (1973): citações nos capítulos 1 a 5, entrada 2, saída 1
+    DE LEVA (1996): citações nos capítulos 1 a 5, entrada 8, saída 8
+    DE LOOZE (2016): citações nos capítulos 1 a 5, entrada 1, saída 1
+    DOYLE (2017): citações nos capítulos 1 a 5, entrada 17, saída 17
+    EXOSKELETON REPORT ([202-]): citações nos capítulos 1 a 5, entrada 1, saída 1
+    GOPURA (2009): citações nos capítulos 1 a 5, entrada 1, saída 1
+    GRAZI (2020): citações nos capítulos 1 a 5, entrada 3, saída 3
+    GULL (2020): citações nos capítulos 1 a 5, entrada 1, saída 1
+    HERDER (2001): citações nos capítulos 1 a 5, entrada 2, saída 2
+    KIM (2018): citações nos capítulos 1 a 5, entrada 2, saída 2
+    KIM (2018): citações nos capítulos 1 a 5, entrada 2, saída 2
+    MANOEL (2025): citações nos capítulos 1 a 5, entrada 1, saída 1
+    MIZERA (2023): citações nos capítulos 1 a 5, entrada 11, saída 10
+    MOELLER (2022): citações nos capítulos 1 a 5, entrada 4, saída 4
+    NÄF (2018): citações nos capítulos 1 a 5, entrada 1, saída 1
+    NASR (2022): citações nos capítulos 1 a 5, entrada 4, saída 4
+    NGUYEN (2026): citações nos capítulos 1 a 5, entrada 1, saída 1
+    OBUKHOV (2025): citações nos capítulos 1 a 5, entrada 1, saída 1
+    OKABE (2026): citações nos capítulos 1 a 5, entrada 5, saída 5
+    PALAZZI (2022): citações nos capítulos 1 a 5, entrada 1, saída 1
+    PERRY (2007): citações nos capítulos 1 a 5, entrada 3, saída 3
+    RAHMAN (2015): citações nos capítulos 1 a 5, entrada 2, saída 2
+    REYES (2023): citações nos capítulos 1 a 5, entrada 2, saída 2
+    SEIDLER (2020): citações nos capítulos 1 a 5, entrada 2, saída 2
+    SHEN (2020): citações nos capítulos 1 a 5, entrada 1, saída 1
+    SPADA (2017): citações nos capítulos 1 a 5, entrada 1, saída 1
+    SUITX ([202-]): citações nos capítulos 1 a 5, entrada 2, saída 3
+    VAN DER MOLEN (2017): citações nos capítulos 1 a 5, entrada 2, saída 2
+    VAN ENGELHOVEN (2018): citações nos capítulos 1 a 5, entrada 7, saída 6
+    WU (2016): citações nos capítulos 1 a 5, entrada 1, saída 1
+    YOON (2022): citações nos capítulos 1 a 5, entrada 1, saída 1
+    ZEIAEE (2017): citações nos capítulos 1 a 5, entrada 2, saída 2
+    referências sem citação na saída: []
+[6] números distintos nos capítulos 1 a 5: entrada 900, saída 827; números da saída ausentes da entrada: ['98']
+    números da entrada que não aparecem mais em lugar nenhum dos capítulos 1 a 5 (texto, tabelas, notas): 74
+    -0,0067; -0,0134; -0,255; -1,48; -34; -37,34; -38; -42; -50; -58; -6; 0,0006; 0,105; 0,18; 0,3; 0,309480; 0,31; 0,310876; 0,320911; 0,321116; 0,564; 0,6; 0,670; 0,79; 0,796; 0,894; 0,96; 0,974; 0,98; 0,999; 1,000; 1,01; 1,0777; 1,34; 1,37; 10,38; 10,40; 106,79; 114; 12,0; 144,0; 147; 150,1; 158; 16,25; 168; 169,80; 17,570; 170,28; 192,5; 2,4432; 2.10; 2.7; 2.8; 2.9; 20,78; 22,4; 27,900; 283; 30,0; 375,9; 4,6319; 54,0; 54,5; 73,5; 75,55; 78,22; 78,291; 8,79; 81,840; 81,87; 87,1; 9,35; 96,99
+[7] imagens: entrada 32, saída 32; w:tbl: entrada 73, saída 74 (a saída tem a Tabela 1 nova)

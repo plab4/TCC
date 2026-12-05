@@ -60,6 +60,8 @@ O arquivo `tcc/uso_de_ia.txt` cobre outubro e novembro de 2026. Esta reestrutura
 
 A segunda revisão, de redução do texto descritivo (versão enxuta, também de dezembro de 2026), foi feita com IA: 62 parágrafos editados (33 reescritos, 16 com trechos substituídos, 12 removidos e 1 com troca de estilo) e as Figuras 6 e 7 redesenhadas, como descreve `Comparacao_Antes_e_Depois.md`.
 
+A terceira revisão, de redução do texto corrido dos capítulos 1 a 5 (versão superenxuta, também de dezembro de 2026), foi feita com IA: 480 edições em três etapas e uma tabela nova, a Tabela 1, composta a partir do texto do TCC, como descreve `Relatorio_reducao_textual.md`. Com ela, as tabelas seguintes foram renumeradas, e as Tabelas 1, 2 e 22 citadas acima são, na versão superenxuta, as Tabelas 2, 3 e 23.
+
 As legendas dizem "elaborada pelo autor", convenção da ABNT para figuras feitas para o próprio trabalho. Cabe ao autor decidir como registrar essa participação: atualizar o registro e, se o curso exigir, declarar no TCC.
 
 ## 7. Declaração da folha de rosto
@@ -74,6 +76,8 @@ A paginação das listas e do sumário veio da renderização no LibreOffice, qu
 3. a Tabela 22, a única nova que pode quebrar entre páginas, e que repete o cabeçalho na página seguinte.
 
 O mesmo vale para a versão enxuta, que tem 94 páginas na renderização do LibreOffice (a visual tem 96). Na versão com marcas, listas e sumário estão com a paginação da versão visual: depois de aceitar as marcas, é preciso atualizar os campos outra vez.
+
+A versão superenxuta tem 83 páginas na renderização do LibreOffice, e o mesmo procedimento vale para ela. Nela, a tabela do item 3 é a Tabela 23. A Tabela 1, nova, também quebra entre páginas (da 27 para a 28 no LibreOffice), com o cabeçalho repetido e sem partir linhas.
 
 ## 9. Trechos descritivos condensados na versão enxuta
 
