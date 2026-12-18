@@ -1,0 +1,233 @@
+{
+ "versao_enviada": [
+  {
+   "antes": "Prof. Dr. José Luiz Pereira BrittesFCA/UNICAMP",
+   "depois": "Prof. Dr. Felipe Wenzel da Silva TuckmantelFCA/UNICAMP"
+  },
+  {
+   "antes": "Prof. Dr. Felipe Wenzel da Silva TuckmantelFCA/UNICAMP",
+   "depois": "Prof. Dr. Adauto Lucas da SilvaFCA/UNICAMP"
+  },
+  {
+   "antes": "Ao Prof. Dr. Felipe Wenzel da Silva Tuckmantel, por ter aceitado o convite para compor a banca examinadora e por somar seus conhecimentos de pesquisa ao tema deste trabalho.",
+   "depois": "Aos professores Prof. Dr. Felipe Wenzel da Silva Tuckmantel e Prof Dr. Adauto Lucas da Silva, por terem aceitado o convite para compor a banca examinadora e por somar seus conhecimentos de pesquisa ao tema deste trabalho."
+  }
+ ],
+ "citacoes": [
+  {
+   "antigo": "van der Molen et al.",
+   "novo": "Van der Molen et al.",
+   "ocorrencias": 1,
+   "paragrafo_antes": "Montagem automotiva, construção civil, solda e manutenção industrial exigem trabalho com os braços elevados, muitas vezes acima da linha dos ombros. Essa postura está associada ao dobro do risco de distúrbios do ombro (van der Molen et al., 2017), e Seidler et al. (2020) estimam aumento de 21% no risco a cada mil horas com as mãos acima dessa linha. No Brasil, as lesões do ombro (CID M75) somaram 135.093 dos 4,12 milhões de afastamentos por incapacidade temporária concedidos em 2025 (Agência Brasil, 2026) e foram a razão de afastamento mais frequente entre as mulheres nos 786.923 benefícios acidentários por distúrbios osteomusculares relacionados ao trabalho de 2008 a 2018 (Manoel; Cavalcante, 2025).",
+   "paragrafo_depois": "Montagem automotiva, construção civil, solda e manutenção industrial exigem trabalho com os braços elevados, muitas vezes acima da linha dos ombros. Essa postura está associada ao dobro do risco de distúrbios do ombro (Van der Molen et al., 2017), e Seidler et al. (2020) estimam aumento de 21% no risco a cada mil horas com as mãos acima dessa linha. No Brasil, as lesões do ombro (CID M75) somaram 135.093 dos 4,12 milhões de afastamentos por incapacidade temporária concedidos em 2025 (Agência Brasil, 2026) e foram a razão de afastamento mais frequente entre as mulheres nos 786.923 benefícios acidentários por distúrbios osteomusculares relacionados ao trabalho de 2008 a 2018 (Manoel; Cavalcante, 2025)."
+  },
+  {
+   "antigo": "van der Molen et al.",
+   "novo": "Van der Molen et al.",
+   "ocorrencias": 1,
+   "paragrafo_antes": "É a limitação apontada por Nasr, Ferguson e McPhee (2022): com o torque fixado em cada ângulo, o ajuste favorável numa faixa implica desvio em outra, e aqui o compromisso privilegia a faixa acima da horizontal, onde se concentra o risco documentado por van der Molen et al. (2017) e Seidler et al. (2020), à custa de subcompensação na faixa inferior.",
+   "paragrafo_depois": "É a limitação apontada por Nasr, Ferguson e McPhee (2022): com o torque fixado em cada ângulo, o ajuste favorável numa faixa implica desvio em outra, e aqui o compromisso privilegia a faixa acima da horizontal, onde se concentra o risco documentado por Van der Molen et al. (2017) e Seidler et al. (2020), à custa de subcompensação na faixa inferior."
+  },
+  {
+   "antigo": "van Engelhoven; Kazerooni",
+   "novo": "Van Engelhoven; Kazerooni",
+   "ocorrencias": 1,
+   "paragrafo_antes": "O procedimento foi aplicado a três mecanismos, chamados no restante do texto de exoesqueletos 1, 2 e 3 (Figura 1): o gerador de torque de mola, cabo e polia da US 9.889.554 B2 (van Engelhoven; Kazerooni, 2018), o dispositivo de elástico e alavanca da EP 3 504 033 B1 (Mizera et al., 2023) e o mecanismo de cabo e came de raio variável da US 9.737.374 B2 (Doyle, 2017).",
+   "paragrafo_depois": "O procedimento foi aplicado a três mecanismos, chamados no restante do texto de exoesqueletos 1, 2 e 3 (Figura 1): o gerador de torque de mola, cabo e polia da US 9.889.554 B2 (Van Engelhoven; Kazerooni, 2018), o dispositivo de elástico e alavanca da EP 3 504 033 B1 (Mizera et al., 2023) e o mecanismo de cabo e came de raio variável da US 9.737.374 B2 (Doyle, 2017)."
+  },
+  {
+   "antigo": "van Engelhoven; Kazerooni",
+   "novo": "Van Engelhoven; Kazerooni",
+   "ocorrencias": 1,
+   "paragrafo_antes": "Fonte: Figura 1 da US 9.889.554 B2 (van Engelhoven; Kazerooni, 2018), Figura 1 da EP 3 504 033 B1 (Mizera et al., 2023) e Figura 13B da US 9.737.374 B2 (Doyle, 2017); recorte e chaves de leitura em português elaborados pelo autor.",
+   "paragrafo_depois": "Fonte: Figura 1 da US 9.889.554 B2 (Van Engelhoven; Kazerooni, 2018), Figura 1 da EP 3 504 033 B1 (Mizera et al., 2023) e Figura 13B da US 9.737.374 B2 (Doyle, 2017); recorte e chaves de leitura em português elaborados pelo autor."
+  },
+  {
+   "antigo": "van Engelhoven; Kazerooni",
+   "novo": "Van Engelhoven; Kazerooni",
+   "ocorrencias": 1,
+   "paragrafo_antes": "Três arquiteturas comerciais consolidaram soluções distintas; as patentes não citam nomes comerciais, a associação de cada produto à sua patente não pôde ser conferida (seção 3.1), e as Figuras 4 a 6 reproduzem os desenhos das patentes, e não os produtos. O shoulderX, desenvolvido na Universidade da Califórnia em Berkeley, usa o gerador de torque da US 9.889.554 B2 (van Engelhoven; Kazerooni, 2018), mecanismo do exoesqueleto 1 (Figura 4): uma mola traciona um cabo sobre uma polia do elo do braço, e, abaixo de um ângulo de transição (toggle angle), uma protuberância junto à junta restringe o gerador de força e reduz o torque a um valor residual, o que libera o braço.",
+   "paragrafo_depois": "Três arquiteturas comerciais consolidaram soluções distintas; as patentes não citam nomes comerciais, a associação de cada produto à sua patente não pôde ser conferida (seção 3.1), e as Figuras 4 a 6 reproduzem os desenhos das patentes, e não os produtos. O shoulderX, desenvolvido na Universidade da Califórnia em Berkeley, usa o gerador de torque da US 9.889.554 B2 (Van Engelhoven; Kazerooni, 2018), mecanismo do exoesqueleto 1 (Figura 4): uma mola traciona um cabo sobre uma polia do elo do braço, e, abaixo de um ângulo de transição (toggle angle), uma protuberância junto à junta restringe o gerador de força e reduz o torque a um valor residual, o que libera o braço."
+  },
+  {
+   "antigo": "van Engelhoven; Kazerooni",
+   "novo": "Van Engelhoven; Kazerooni",
+   "ocorrencias": 1,
+   "paragrafo_antes": "Fonte: Figuras 4 e 42 da US 9.889.554 B2 (van Engelhoven; Kazerooni, 2018); recorte e chave de leitura em português elaborados pelo autor.",
+   "paragrafo_depois": "Fonte: Figuras 4 e 42 da US 9.889.554 B2 (Van Engelhoven; Kazerooni, 2018); recorte e chave de leitura em português elaborados pelo autor."
+  },
+  {
+   "antigo": "van Engelhoven; Kazerooni",
+   "novo": "Van Engelhoven; Kazerooni",
+   "ocorrencias": 1,
+   "paragrafo_antes": "Fonte: Figura 62 da US 9.889.554 B2 (van Engelhoven; Kazerooni, 2018), Figura 16 da EP 3 504 033 B1 (Mizera et al., 2023) e Figura 16 da US 9.737.374 B2 (Doyle, 2017); recorte e chave de leitura elaborados pelo autor.",
+   "paragrafo_depois": "Fonte: Figura 62 da US 9.889.554 B2 (Van Engelhoven; Kazerooni, 2018), Figura 16 da EP 3 504 033 B1 (Mizera et al., 2023) e Figura 16 da US 9.737.374 B2 (Doyle, 2017); recorte e chave de leitura elaborados pelo autor."
+  },
+  {
+   "antigo": "van Engelhoven; Kazerooni",
+   "novo": "Van Engelhoven; Kazerooni",
+   "ocorrencias": 1,
+   "paragrafo_antes": "Fonte: adaptada da Figura 42 da US 9.889.554 B2 (van Engelhoven; Kazerooni, 2018), com o circuito do modelo sobreposto pelo autor.",
+   "paragrafo_depois": "Fonte: adaptada da Figura 42 da US 9.889.554 B2 (Van Engelhoven; Kazerooni, 2018), com o circuito do modelo sobreposto pelo autor."
+  },
+  {
+   "antigo": "de Looze et al.",
+   "novo": "De Looze et al.",
+   "ocorrencias": 1,
+   "paragrafo_antes": "Exoesqueletos passivos, que devolvem ao usuário a energia armazenada em molas, predominam na indústria por serem leves, baratos e independentes de fonte externa de energia (de Looze et al., 2016; Reyes et al., 2023), e revisões de estudos experimentais sugerem redução consistente da atividade dos deltoides e do trapézio no trabalho acima da cabeça (Bär et al., 2021; Moeller et al., 2022). O torque que eles entregam é função do ângulo de elevação, fixada pela geometria e pela mola; onde essa função se afasta do torque gravitacional do braço, a musculatura do usuário compensa a diferença (Nasr; Ferguson; McPhee, 2022).",
+   "paragrafo_depois": "Exoesqueletos passivos, que devolvem ao usuário a energia armazenada em molas, predominam na indústria por serem leves, baratos e independentes de fonte externa de energia (De Looze et al., 2016; Reyes et al., 2023), e revisões de estudos experimentais sugerem redução consistente da atividade dos deltoides e do trapézio no trabalho acima da cabeça (Bär et al., 2021; Moeller et al., 2022). O torque que eles entregam é função do ângulo de elevação, fixada pela geometria e pela mola; onde essa função se afasta do torque gravitacional do braço, a musculatura do usuário compensa a diferença (Nasr; Ferguson; McPhee, 2022)."
+  },
+  {
+   "antigo": "de Leva (1996)",
+   "novo": "De Leva (1996)",
+   "ocorrencias": 1,
+   "paragrafo_antes": "a)reconstruir em CAD a geometria dos três mecanismos a partir dos desenhos das patentes e compor as propriedades de massa do conjunto que gira com o braço, com braço, antebraço e mão segundo de Leva (1996), transportados ao eixo da junta pelo teorema dos eixos paralelos;",
+   "paragrafo_depois": "a)reconstruir em CAD a geometria dos três mecanismos a partir dos desenhos das patentes e compor as propriedades de massa do conjunto que gira com o braço, com braço, antebraço e mão segundo De Leva (1996), transportados ao eixo da junta pelo teorema dos eixos paralelos;"
+  },
+  {
+   "antigo": "de Leva (1996)",
+   "novo": "De Leva (1996)",
+   "ocorrencias": 1,
+   "paragrafo_antes": "Fonte: elaborada pelo autor, com os parâmetros de de Leva (1996).",
+   "paragrafo_depois": "Fonte: elaborada pelo autor, com os parâmetros de De Leva (1996)."
+  },
+  {
+   "antigo": "de Leva (1996)",
+   "novo": "De Leva (1996)",
+   "ocorrencias": 1,
+   "paragrafo_antes": "Os parâmetros inerciais de braço, antebraço e mão vêm de de Leva (1996), que ajusta os dados de Zatsiorsky e Seluyanov, obtidos por varredura de raios gama, aos centros articulares usuais em biomecânica, em frações da massa corporal e do comprimento do segmento; dados no centro de massa de cada segmento, são transportados ao eixo da junta pelo teorema dos eixos paralelos, ou de Steiner (Equação (1)).",
+   "paragrafo_depois": "Os parâmetros inerciais de braço, antebraço e mão vêm de De Leva (1996), que ajusta os dados de Zatsiorsky e Seluyanov, obtidos por varredura de raios gama, aos centros articulares usuais em biomecânica, em frações da massa corporal e do comprimento do segmento; dados no centro de massa de cada segmento, são transportados ao eixo da junta pelo teorema dos eixos paralelos, ou de Steiner (Equação (1))."
+  },
+  {
+   "antigo": "de Leva (1996)",
+   "novo": "De Leva (1996)",
+   "ocorrencias": 1,
+   "paragrafo_antes": "Nos três modelos, o membro superior é o do indivíduo masculino de referência de de Leva (1996), de 73,0 kg e 1,741 m: braço, antebraço e mão em série ao longo do eixo do braço, com o cotovelo estendido e sem ferramenta na mão; o torque do peso usa g = 9,80665 m/s2.",
+   "paragrafo_depois": "Nos três modelos, o membro superior é o do indivíduo masculino de referência de De Leva (1996), de 73,0 kg e 1,741 m: braço, antebraço e mão em série ao longo do eixo do braço, com o cotovelo estendido e sem ferramenta na mão; o torque do peso usa g = 9,80665 m/s2."
+  },
+  {
+   "antigo": "de Leva (1996)",
+   "novo": "De Leva (1996)",
+   "ocorrencias": 1,
+   "paragrafo_antes": "No exoesqueleto 3, a comparação da seção 4.8 usa também o membro do artigo de Okabe, Brittes e Brito (2026), cujas massas correspondem às frações de de Leva (1996) para 82,8 kg de massa corporal.",
+   "paragrafo_depois": "No exoesqueleto 3, a comparação da seção 4.8 usa também o membro do artigo de Okabe, Brittes e Brito (2026), cujas massas correspondem às frações de De Leva (1996) para 82,8 kg de massa corporal."
+  },
+  {
+   "antigo": "de Leva (1996)",
+   "novo": "De Leva (1996)",
+   "ocorrencias": 1,
+   "paragrafo_antes": "Fonte: elaborada pelo autor, com dados de de Leva (1996) e do modelo em CAD.",
+   "paragrafo_depois": "Fonte: elaborada pelo autor, com dados de De Leva (1996) e do modelo em CAD."
+  },
+  {
+   "antigo": "de Leva (1996)",
+   "novo": "De Leva (1996)",
+   "ocorrencias": 1,
+   "paragrafo_antes": "Fonte: elaborada pelo autor, com dados de de Leva (1996) e do modelo em CAD.",
+   "paragrafo_depois": "Fonte: elaborada pelo autor, com dados de De Leva (1996) e do modelo em CAD."
+  },
+  {
+   "antigo": "de Leva (1996)",
+   "novo": "De Leva (1996)",
+   "ocorrencias": 1,
+   "paragrafo_antes": "Os três mecanismos foram reconstruídos em CAD a partir dos desenhos das patentes, com as propriedades de massa do conjunto braço-exoesqueleto compostas a partir de de Leva (1996), e modelados por cinemática de circuito fechado em forma fechada, com o torque estático confrontado com o torque gravitacional e com a curva publicada. Os parâmetros não publicados foram identificados sob restrições declaradas, e as relações de circuito e o princípio dos trabalhos virtuais fecham, nos três modelos, dentro da precisão numérica ou da resolução das medidas.",
+   "paragrafo_depois": "Os três mecanismos foram reconstruídos em CAD a partir dos desenhos das patentes, com as propriedades de massa do conjunto braço-exoesqueleto compostas a partir de De Leva (1996), e modelados por cinemática de circuito fechado em forma fechada, com o torque estático confrontado com o torque gravitacional e com a curva publicada. Os parâmetros não publicados foram identificados sob restrições declaradas, e as relações de circuito e o princípio dos trabalhos virtuais fecham, nos três modelos, dentro da precisão numérica ou da resolução das medidas."
+  },
+  {
+   "antigo": "(suitX, [202-])",
+   "novo": "(SuitX, [202-])",
+   "ocorrencias": 1,
+   "paragrafo_antes": "Para expressar o torque em N·m, K foi fixado por hipótese de projeto, e não identificado: 40% do torque do peso em θel = 90°, menor valor da alegação comercial de que o IX Shoulder Air reduz em 40% ou mais a sobrecarga no ombro no trabalho acima da cabeça (suitX, [202-]), alegação que não consta da patente, não informa as condições da medida e não foi verificada neste trabalho. O valor correspondente é",
+   "paragrafo_depois": "Para expressar o torque em N·m, K foi fixado por hipótese de projeto, e não identificado: 40% do torque do peso em θel = 90°, menor valor da alegação comercial de que o IX Shoulder Air reduz em 40% ou mais a sobrecarga no ombro no trabalho acima da cabeça (SuitX, [202-]), alegação que não consta da patente, não informa as condições da medida e não foi verificada neste trabalho. O valor correspondente é"
+  },
+  {
+   "antigo": "(suitX, [202-])",
+   "novo": "(SuitX, [202-])",
+   "ocorrencias": 1,
+   "paragrafo_antes": "No exoesqueleto 2, o modelo não reproduz a forma da Figura 16 da patente, o que não afeta o s0 do espaçamento, mas afeta a distribuição angular do torque; o torque em N·m é um cenário com K = K40, tirado da alegação comercial de 40% de assistência (suitX, [202-]); e as comparações angulares supõem o eixo da articulação 20 no centro do ombro e a barra 18 fixa no tronco.",
+   "paragrafo_depois": "No exoesqueleto 2, o modelo não reproduz a forma da Figura 16 da patente, o que não afeta o s0 do espaçamento, mas afeta a distribuição angular do torque; o torque em N·m é um cenário com K = K40, tirado da alegação comercial de 40% de assistência (SuitX, [202-]); e as comparações angulares supõem o eixo da articulação 20 no centro do ombro e a barra 18 fixa no tronco."
+  },
+  {
+   "antigo": "Fonte: adaptada de Mizera et al. (2023), Figura 22, p. 37 do documento B1, com os circuitos",
+   "novo": "Fonte: adaptada da Figura 22 da EP 3 504 033 B1 (Mizera et al., 2023, p. 37), com os circuitos",
+   "ocorrencias": 1,
+   "paragrafo_antes": "Fonte: adaptada de Mizera et al. (2023), Figura 22, p. 37 do documento B1, com os circuitos do modelo sobrepostos pelo autor.",
+   "paragrafo_depois": "Fonte: adaptada da Figura 22 da EP 3 504 033 B1 (Mizera et al., 2023, p. 37), com os circuitos do modelo sobrepostos pelo autor."
+  }
+ ],
+ "et_al_italico": [
+  {
+   "ocorrencias": 2,
+   "paragrafo": "Montagem automotiva, construção civil, solda e manutenção industrial exigem trabalho com os braços elevados, muitas vezes acima da linha dos ombros. Essa postur"
+  },
+  {
+   "ocorrencias": 4,
+   "paragrafo": "Exoesqueletos passivos, que devolvem ao usuário a energia armazenada em molas, predominam na indústria por serem leves, baratos e independentes de fonte externa"
+  },
+  {
+   "ocorrencias": 1,
+   "paragrafo": "O procedimento foi aplicado a três mecanismos, chamados no restante do texto de exoesqueletos 1, 2 e 3 (Figura 1): o gerador de torque de mola, cabo e polia da "
+  },
+  {
+   "ocorrencias": 1,
+   "paragrafo": "Fonte: Figura 1 da US 9.889.554 B2 (Van Engelhoven; Kazerooni, 2018), Figura 1 da EP 3 504 033 B1 (Mizera et al., 2023) e Figura 13B da US 9.737.374 B2 (Doyle, "
+  },
+  {
+   "ocorrencias": 3,
+   "paragrafo": "Com os braços elevados, os flexores e abdutores do ombro sustentam torques articulares intensos (Moeller et al., 2022; Perry; Rosen; Burns, 2007), o que induz f"
+  },
+  {
+   "ocorrencias": 9,
+   "paragrafo": "Os exoesqueletos de membro superior (Gull; Bai; Bak, 2020) servem à reabilitação de sequelas neurológicas (Barsotti et al., 2015; Bouteraa; Ben Abdallah, 2016; "
+  },
+  {
+   "ocorrencias": 2,
+   "paragrafo": "Fonte: elaborada pelo autor, com base em Perry, Rosen e Burns (2007), Rahman et al. (2015) e Grazi et al. (2020)."
+  },
+  {
+   "ocorrencias": 3,
+   "paragrafo": "Os efeitos têm direção consistente, mas magnitude variável: na revisão de Moeller et al. (2022), a atividade de deltoide e trapézio cai na maioria dos 35 estudo"
+  },
+  {
+   "ocorrencias": 1,
+   "paragrafo": "O Paexo, da Ottobock, emprega um elemento elástico sobre um braço de alavanca ajustável, com suporte máximo perto da horizontal e nulo com o braço junto ao corp"
+  },
+  {
+   "ocorrencias": 1,
+   "paragrafo": "Fonte: Figuras 18 e 22 da EP 3 504 033 B1 (Mizera et al., 2023); recorte e chave de leitura em português elaborados pelo autor."
+  },
+  {
+   "ocorrencias": 3,
+   "paragrafo": "O complexo do ombro é modelável como junta de três rotações cujo centro glenoumeral se desloca durante a elevação (Gopura; Kiguchi, 2009; Shen; Ferguson; Rosen,"
+  },
+  {
+   "ocorrencias": 1,
+   "paragrafo": "Na EP 3 504 033 B1, uma única articulação, de eixo distinto do de abdução do ombro, liga o apoio do braço à barra, que pode girar em relação ao cinto pélvico e "
+  },
+  {
+   "ocorrencias": 1,
+   "paragrafo": "Fonte: Figura 62 da US 9.889.554 B2 (Van Engelhoven; Kazerooni, 2018), Figura 16 da EP 3 504 033 B1 (Mizera et al., 2023) e Figura 16 da US 9.737.374 B2 (Doyle,"
+  },
+  {
+   "ocorrencias": 1,
+   "paragrafo": "No exoesqueleto 2, o circuito do mecanismo da EP 3 504 033 B1 (Mizera et al., 2023) foi fechado no modelo em CAD (Tabela 6; seção 4.1); o elemento 78, Anlageele"
+  },
+  {
+   "ocorrencias": 1,
+   "paragrafo": "Fonte: adaptada da Figura 22 da EP 3 504 033 B1 (Mizera et al., 2023, p. 37), com os circuitos do modelo sobrepostos pelo autor."
+  },
+  {
+   "ocorrencias": 1,
+   "paragrafo": "Fonte: elaborada pelo autor, a partir da EP 3 504 033 B1 (Mizera et al., 2023)."
+  },
+  {
+   "ocorrencias": 1,
+   "paragrafo": "Fonte: elaborada pelo autor, a partir da EP 3 504 033 B1 (Mizera et al., 2023)."
+  },
+  {
+   "ocorrencias": 2,
+   "paragrafo": "É a limitação apontada por Nasr, Ferguson e McPhee (2022): com o torque fixado em cada ângulo, o ajuste favorável numa faixa implica desvio em outra, e aqui o c"
+  }
+ ],
+ "total_et_al_italico": 38
+}
