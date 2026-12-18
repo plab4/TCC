@@ -13,13 +13,16 @@ Arquivo corrigido: `TCC_Modelagem_de_mecanismos_passivos_citacoes_ABNT.docx`.
 
 ## Base usada
 
-O PDF enviado não saiu exatamente da versão superenxuta do repositório. No Word, foram alterados três parágrafos:
-- folha de aprovação: a banca passou a ser Eduardo Paiva Okabe, Felipe Wenzel da Silva Tuckmantel e Adauto Lucas da Silva, em vez de Okabe, José Luiz Pereira Brittes e Tuckmantel;
-- agradecimentos: o parágrafo dirigido à banca passou a citar os dois examinadores.
+As correções foram aplicadas direto no DOCX do autor que gerou o PDF enviado (`TCC_Modelagem_de_mecanismos_passivos.docx`, SHA-256 `ea847bbdd015fd5182fdbcaa0df0f36e73594da0da8710f0caec34b468632417`). Só o `word/document.xml` mudou. As outras 66 partes do arquivo são iguais, byte a byte, às do DOCX do autor: imagens, fontes, cabeçalhos e estilos.
 
-O arquivo corrigido parte da versão superenxuta e reproduz esses três parágrafos com o texto do PDF enviado. Depois disso, todos os parágrafos coincidem com o PDF enviado, exceto as citações corrigidas.
+Em relação à versão superenxuta do repositório, o DOCX do autor difere em três pontos:
+- três parágrafos alterados no Word:
+  - folha de aprovação: a banca passou a ser Eduardo Paiva Okabe, Felipe Wenzel da Silva Tuckmantel e Adauto Lucas da Silva, em vez de Okabe, José Luiz Pereira Brittes e Tuckmantel;
+  - agradecimentos: o parágrafo dirigido à banca passou a citar os dois examinadores;
+- os números de página do sumário e das listas, atualizados pelo Word;
+- ajustes internos que o Word faz ao salvar: nomes dos arquivos de imagem, fontes incorporadas e identificadores das relações.
 
-Uma mudança só de formatação feita no Word não aparece no texto do PDF e, por isso, não foi reproduzida. Se houve alguma, aplique as correções no seu próprio arquivo, como explica a seção "Como aplicar no seu arquivo do Word".
+A primeira entrega deste arquivo foi feita antes de o autor enviar o DOCX. Ela partia da versão superenxuta e reproduzia os três parágrafos pelo texto do PDF; agora foi substituída. As duas versões têm o mesmo texto e o mesmo itálico. Só diferem nos números de página do sumário e das listas, que agora são os do Word.
 
 ## Correções
 
@@ -101,41 +104,23 @@ Na NBR 10520:2023, a página vai dentro da chamada, depois da data: (Autor, ano,
 
 ## Conferências
 
-- **Diferenças em relação à versão superenxuta**, parágrafo a parágrafo (`diferencas_docx.py`):
-  - 23 parágrafos com texto alterado: 3 das alterações feitas no Word e 20 das citações;
+- **Diferenças em relação ao DOCX do autor**, parágrafo a parágrafo (`diferencas_docx.py`):
+  - 20 parágrafos com texto alterado, todos por correção de citação;
   - 11 parágrafos só com o itálico alterado;
   - nenhuma propriedade de parágrafo alterada.
-- **Formatação** (`conferir_formatacao.py`, e a mesma conferência nos parágrafos com texto alterado): a única mudança de formatação é o itálico dos 38 *et al.*
+- **Formatação** (`conferir_formatacao.py`):
+  - a única mudança é o itálico dos 38 *et al.*;
+  - quebras de página gravadas pelo Word, indicadores, campos e desenhos continuam com a mesma contagem.
 - **Contagem de *et al.***: 38 em itálico nas chamadas e 19 em redondo nas Referências.
-- **Validação do XML** (`validate.py`, com a versão superenxuta como original): passou.
-- **Comparação com o texto do PDF enviado** (`comparar_pdf_docx.py` e `linhas_pdf_no_docx.py`): as únicas diferenças são as 20 trocas de texto das citações. A folha de aprovação e os agradecimentos coincidem.
+- **Pacote** (`empacotar.py`): só o `word/document.xml` difere do DOCX do autor. A ordem e a compressão das entradas foram mantidas.
+- **Validação do XML** (`validate.py`, com o DOCX do autor como original): passou.
+- **Comparação com o texto do PDF enviado** (`comparar_pdf_docx.py` e `linhas_pdf_no_docx.py`): as únicas diferenças são as 20 trocas de texto das citações. Inclui a folha de aprovação, os agradecimentos e os números de página do sumário e das listas.
+- **Correspondência com as Referências** (`conferir_referencias.py`): as 96 chamadas têm entrada com o mesmo primeiro autor e o mesmo ano, e as 38 entradas são citadas.
+- **Mesma correção nas duas entregas**: o texto e o itálico coincidem com os da primeira entrega, exceto nos números de página do sumário e das listas.
 - **Renderização no LibreOffice**:
   - 83 páginas, contra 84 no Word do PDF enviado, uma diferença entre os programas que já aparecia nas versões anteriores;
-  - as páginas 3, 12 e 32 foram conferidas na imagem.
-- **Arquivos originais**: o DOCX superenxuto não foi alterado; o SHA-256 é o mesmo de antes.
-
-## Como aplicar no seu arquivo do Word
-
-Use esta seção se o seu arquivo tiver mudanças que não estão no DOCX corrigido.
-
-No Word, abra Página Inicial > Substituir (Ctrl+U), clique em "Mais >>" e marque a opção de diferenciar maiúsculas e minúsculas.
-
-1. Use "Substituir tudo" em cada linha. O número esperado de trocas está entre parênteses. As Referências não são afetadas, porque estão em caixa alta e a busca diferencia maiúsculas.
-   - `van der Molen` por `Van der Molen` (2)
-   - `van Engelhoven` por `Van Engelhoven` (6)
-   - `de Looze` por `De Looze` (1)
-   - `de Leva` por `De Leva` (8)
-   - `(suitX, [202-])` por `(SuitX, [202-])` (2)
-2. Troque à mão a fonte da Figura 12 pelo texto da correção 4.
-3. Para o *et al.* em itálico:
-   1. Selecione do título do capítulo 1 até o fim do capítulo 5, antes do título Referências.
-   2. Em "Localizar", digite `et al.`
-   3. Em "Substituir por", digite `^&`.
-   4. Em Formatar > Fonte, escolha Itálico.
-   5. Clique em "Substituir tudo".
-   6. Quando o Word perguntar se deseja continuar no restante do documento, responda "Não".
-   
-   O esperado são 38 trocas.
+  - as páginas 12 e 32 foram conferidas na imagem.
+- **Arquivos originais**: nem o DOCX superenxuto nem o DOCX do autor foram alterados. O trabalho foi feito em cópias.
 
 ## Observações fora do comentário, não alteradas
 

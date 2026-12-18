@@ -2,10 +2,11 @@
 
 Uso: python3 -I corrigir_citacoes.py <document.xml de entrada> <document.xml de saída> <registro.json>
 
-A entrada é o document.xml da versão superenxuta. O script faz duas coisas, nesta ordem:
-1. reproduz as alterações que o autor fez no Word antes de enviar o PDF à biblioteca
-   (composição da banca na folha de aprovação e parágrafo dos agradecimentos), com o
-   texto exatamente como está no PDF enviado;
+A entrada é o document.xml do DOCX do autor, que gerou o PDF enviado, ou o da versão
+superenxuta. O script faz duas coisas, nesta ordem:
+1. confere as alterações que o autor fez no Word antes de enviar o PDF à biblioteca
+   (composição da banca na folha de aprovação e parágrafo dos agradecimentos); se a
+   entrada for a versão superenxuta, reproduz essas alterações com o texto do PDF enviado;
 2. corrige as chamadas de citação, só antes do título "Referências":
    - "et al." em itálico;
    - sobrenomes com prefixo começando com maiúscula, como na entrada da lista de
@@ -45,52 +46,75 @@ def trocar_em_wt(p, antigo, novo):
     return n
 
 
+def _com_italico(rpr):
+    """Devolve uma cópia de rPr (ou um rPr novo) com w:i e w:iCs na posição do esquema."""
+    nrpr = copy.deepcopy(rpr) if rpr is not None else etree.Element(W + "rPr")
+    idx = 0
+    for i, c in enumerate(nrpr):
+        if etree.QName(c).localname in ("rStyle", "rFonts", "b", "bCs"):
+            idx = i + 1
+    nrpr.insert(idx, etree.Element(W + "i"))
+    nrpr.insert(idx + 1, etree.Element(W + "iCs"))
+    return nrpr
+
+
 def italico_et_al(p):
-    """Separa cada 'et al.' num run próprio, com w:i e w:iCs; devolve o número de ocorrências."""
+    """Separa cada 'et al.' num run próprio, com w:i e w:iCs; devolve o número de ocorrências.
+
+    O run original é dividido em grupos consecutivos (redondo, itálico), na ordem dos filhos.
+    Marcas sem largura, como w:lastRenderedPageBreak, que o Word grava ao salvar, ficam no
+    grupo em que estavam; as demais propriedades e atributos do run são copiados para cada grupo."""
     n = 0
     for r in list(p.iter(W + "r")):
-        filhos = [c for c in r if c.tag != W + "rPr"]
-        if len(filhos) != 1 or filhos[0].tag != W + "t":
-            if any(c.tag == W + "t" and "et al." in (c.text or "") for c in filhos):
-                raise SystemExit(f"run com 'et al.' e outros elementos: {texto(p)[:80]!r}")
-            continue
-        s = filhos[0].text or ""
-        if "et al." not in s:
+        if not any(c.tag == W + "t" and "et al." in (c.text or "") for c in r):
             continue
         rpr = r.find(W + "rPr")
         if rpr is not None and rpr.find(W + "i") is not None:
             continue  # já em itálico
-        pedacos = re.split(r"(et al\.)", s)
+        itens = []
+        for c in r:
+            if c.tag == W + "rPr":
+                continue
+            if c.tag == W + "t" and "et al." in (c.text or ""):
+                for ped in re.split(r"(et al\.)", c.text):
+                    if not ped:
+                        continue
+                    t = etree.Element(W + "t")
+                    t.text = ped
+                    if ped != ped.strip():
+                        t.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+                    if ped == "et al.":
+                        n += 1
+                        itens.append(("it", t))
+                    else:
+                        itens.append(("rom", t))
+            elif c.tag == W + "lastRenderedPageBreak":
+                itens.append((None, c))
+            else:
+                itens.append(("rom", c))
+        grupos, pendentes = [], []
+        for est, el in itens:
+            if est is None:
+                (grupos[-1][1] if grupos else pendentes).append(el)
+                continue
+            if not grupos or grupos[-1][0] != est:
+                grupos.append([est, []])
+            if pendentes:
+                grupos[-1][1].extend(pendentes)
+                pendentes = []
+            grupos[-1][1].append(el)
+        if pendentes:
+            raise SystemExit(f"run sem texto: {texto(p)[:80]!r}")
         pai = r.getparent()
         pos = pai.index(r)
         novos = []
-        for ped in pedacos:
-            if not ped:
-                continue
-            nr = etree.Element(W + "r")
-            for k, v in r.attrib.items():
-                nr.set(k, v)
-            nrpr = copy.deepcopy(rpr) if rpr is not None else None
-            if ped == "et al.":
-                n += 1
-                if nrpr is None:
-                    nrpr = etree.Element(W + "rPr")
-                # w:i e w:iCs vêm depois de rStyle, rFonts e b/bCs na ordem do esquema
-                ordem = ["rStyle", "rFonts", "b", "bCs"]
-                idx = 0
-                for i, c in enumerate(nrpr):
-                    if etree.QName(c).localname in ordem:
-                        idx = i + 1
-                ei = etree.Element(W + "i")
-                eics = etree.Element(W + "iCs")
-                nrpr.insert(idx, ei)
-                nrpr.insert(idx + 1, eics)
+        for est, els in grupos:
+            nr = etree.Element(W + "r", attrib=dict(r.attrib))
+            nrpr = _com_italico(rpr) if est == "it" else (copy.deepcopy(rpr) if rpr is not None else None)
             if nrpr is not None:
                 nr.append(nrpr)
-            t = etree.SubElement(nr, W + "t")
-            t.text = ped
-            if ped != ped.strip():
-                t.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+            for el in els:
+                nr.append(el)
             novos.append(nr)
         pai.remove(r)
         for k, nr in enumerate(novos):
@@ -119,19 +143,26 @@ def main():
          "Aos professores Prof. Dr. Felipe Wenzel da Silva Tuckmantel e Prof Dr. Adauto Lucas da Silva, por terem aceitado o convite",
          lambda t: t.startswith("Ao Prof. Dr. Felipe Wenzel da Silva Tuckmantel, por ter aceitado")),
     ]
-    # a ordem importa: a segunda troca só pode valer para o parágrafo que ainda diz Tuckmantel
-    # antes da primeira troca; por isso os alvos são fixados antes de trocar
-    alvos = []
-    for antigo, novo, teste in autor:
-        cand = [p for p in ps[:ref] if teste(texto(p))]
-        if len(cand) != 1:
-            raise SystemExit(f"alteração do autor: {len(cand)} parágrafos para {antigo!r}")
-        alvos.append((cand[0], antigo, novo))
-    for p, antigo, novo in alvos:
-        antes = texto(p)
-        if trocar_em_wt(p, antigo, novo) != 1:
-            raise SystemExit(f"troca do autor falhou: {antigo!r}")
-        log["versao_enviada"].append({"antes": antes, "depois": texto(p)})
+    textos = [texto(p) for p in ps[:ref]]
+    ja_feito = (textos.count("Prof. Dr. Adauto Lucas da SilvaFCA/UNICAMP") == 1
+                and sum(t.startswith(autor[2][1]) for t in textos) == 1
+                and not any(t.startswith("Prof. Dr. José Luiz Pereira Brittes") for t in textos))
+    if ja_feito:
+        log["versao_enviada"].append("as três alterações do Word já estão no arquivo de entrada")
+    else:
+        # os alvos são fixados antes de trocar: depois da primeira troca, o parágrafo da
+        # folha de aprovação que dizia Brittes passa a ter o mesmo texto do seguinte
+        alvos = []
+        for antigo, novo, teste in autor:
+            cand = [p for p in ps[:ref] if teste(texto(p))]
+            if len(cand) != 1:
+                raise SystemExit(f"alteração do autor: {len(cand)} parágrafos para {antigo!r}")
+            alvos.append((cand[0], antigo, novo))
+        for p, antigo, novo in alvos:
+            antes = texto(p)
+            if trocar_em_wt(p, antigo, novo) != 1:
+                raise SystemExit(f"troca do autor falhou: {antigo!r}")
+            log["versao_enviada"].append({"antes": antes, "depois": texto(p)})
 
     # 2. chamadas de citação (só antes das Referências)
     trocas = [
