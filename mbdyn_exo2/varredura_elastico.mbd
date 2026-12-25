@@ -1,0 +1,48 @@
+# Sem gravidade: isola o torque do elastico.
+# Exo 2 (EP 3 504 033 B1): varredura estatica de theta, de 0 a 180 graus.
+# O tempo e so o parametro da varredura (1 grau por segundo): o modelo e
+# estatico e nao ha forca de inercia.
+# Resultado: momento z da junta JT_OMBRO (coluna 13 do .jnt), igual ao
+# torque aplicado ao braco.
+begin: data;
+	problem: initial value;
+end: data;
+
+include: "exo2_comum.set";
+set: const real THETA_INICIAL = 0.;
+set: const real FATOR_G = 0.;
+
+begin: initial value;
+	initial time: 0.;
+	final time: 180.;
+	time step: 0.1;
+	method: ms, 0.6;
+	tolerance: 1.e-8;
+	max iterations: 50;
+	derivatives tolerance: 1.e-4;
+	derivatives max iterations: 50;
+	linear solver: naive, colamd;
+end: initial value;
+
+begin: control data;
+	model: static;
+	structural nodes: 5;
+	joints: 4;
+	rigid bodies: 4;
+	gravity;
+	output precision: 16;
+end: control data;
+
+include: "exo2_nos.inc";
+
+begin: elements;
+	include: "exo2_elementos.inc";
+
+	# articulacao 20 com o angulo do braco imposto
+	joint: JT_OMBRO, total joint,
+		NO_TRONCO, position, null,
+		NO_BRACO, position, null,
+		position constraint, active, active, active, null,
+		orientation constraint, active, active, active,
+			single, 0., 0., 1., ramp, pi/180., 0., forever, -pi/2.;
+end: elements;

@@ -1,0 +1,22 @@
+# Rotulos e grandezas derivadas comuns aos tres casos do exo 2.
+# Referencial: origem na articulacao 20 (pivo O), x anterior, y para cima,
+# z saindo do plano. theta = 0 com o braco pendente e 90 graus na horizontal.
+# O eixo x do no BRACO aponta em theta - 90 graus.
+include: "parametros.set";
+
+set: const integer NO_TRONCO = 1;
+set: const integer NO_BRACO = 2;
+# nos de saida (dummy), com rotulo maior que o do no de base
+set: const integer NO_A = 11;
+set: const integer NO_P = 12;
+set: const integer NO_78 = 13;
+
+set: const integer JT_TRONCO = 1;
+set: const integer JT_OMBRO = 20;
+set: const integer EL_REGIME_I = 31;
+set: const integer EL_REGIME_II = 32;
+
+# Regime II: o trecho A-78 leva a mesma tracao do elastico inteiro. A extensao
+# total e |A-78| + d - s0, logo o comprimento de referencia do trecho e s0 - d.
+set: const real L0_I = L_LIVRE;
+set: const real L0_II = L_LIVRE - D_78P;

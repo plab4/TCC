@@ -1,0 +1,41 @@
+# GERADO por gerar_parametros.py. Nao editar a mao.
+# Origem: torque_model_ottobock.py e results/ottobock_tcc_numeros.json.
+# Curva da Figura 16 da EP 3 504 033 B1: tracejada. Unidades SI.
+
+# ancoragem A no tronco, em relacao ao pivo O [m]
+set: const real X_A = -0.08339040779093394;
+set: const real Y_A = -0.33135384620894587;
+# pino P da alavanca, no referencial do braco [m]
+set: const real X_P = -0.030861677231844655;
+set: const real Y_P = 0.016048461092498585;
+# elemento 78, no referencial do braco [m]
+set: const real X_C = -3.383320647632692e-06;
+set: const real Y_C = -0.0077539992618739255;
+# elastico: comprimento livre, trecho 78-P e rigidez.
+# K = K40 e hipotese de projeto (40 % do peso a 90 graus), nao medida.
+set: const real L_LIVRE = 0.3007501678440648;
+set: const real D_78P = 0.038971674611585454;
+set: const real K_EL = 2549.82087128749;
+
+# gravidade [m/s^2]
+set: const real G_ACEL = 9.80665;
+# braco: massa [kg], CG no referencial do braco [m], Izz no CG [kg m^2]
+set: const real M_BRACO = 1.9783;
+set: const real XG_BRACO = 0.16259723999999998;
+set: const real YG_BRACO = 0.0;
+set: const real J_BRACO = 0.0113597926680422;
+# antebraco: massa [kg], CG no referencial do braco [m], Izz no CG [kg m^2]
+set: const real M_ANTEBRACO = 1.1826;
+set: const real XG_ANTEBRACO = 0.40469486;
+set: const real YG_ANTEBRACO = 0.0;
+set: const real J_ANTEBRACO = 0.00600497532219285;
+# mao: massa [kg], CG no referencial do braco [m], Izz no CG [kg m^2]
+set: const real M_MAO = 0.4453;
+set: const real XG_MAO = 0.6186979999999999;
+set: const real YG_MAO = 0.0;
+set: const real J_MAO = 0.0008707669900795082;
+# exo: massa [kg], CG no referencial do braco [m], Izz no CG [kg m^2]
+set: const real M_EXO = 0.16395099999999999;
+set: const real XG_EXO = 0.04173083853799861;
+set: const real YG_EXO = 0.022398516913302313;
+set: const real J_EXO = 0.0009659;

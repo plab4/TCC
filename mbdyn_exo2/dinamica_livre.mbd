@@ -1,0 +1,42 @@
+# Exo 2 (EP 3 504 033 B1): braco solto em repouso em theta = 60 graus.
+# Caso de verificacao numerica (energia e equacao de movimento), nao um
+# movimento humano: nao ha torque muscular, atrito nem batente do ombro, e a
+# oscilacao passa por theta < 0, fora da faixa analisada no modelo estatico.
+begin: data;
+	problem: initial value;
+end: data;
+
+include: "exo2_comum.set";
+set: const real THETA_INICIAL = 60.*pi/180.;
+set: const real FATOR_G = 1.;
+
+begin: initial value;
+	initial time: 0.;
+	final time: 5.;
+	time step: 5.e-4;
+	method: ms, 0.6;
+	tolerance: 1.e-8;
+	max iterations: 50;
+	derivatives tolerance: 1.e-4;
+	derivatives max iterations: 50;
+	linear solver: naive, colamd;
+end: initial value;
+
+begin: control data;
+	structural nodes: 5;
+	joints: 4;
+	rigid bodies: 4;
+	gravity;
+	output precision: 16;
+end: control data;
+
+include: "exo2_nos.inc";
+
+begin: elements;
+	include: "exo2_elementos.inc";
+
+	# articulacao 20 livre em torno de z
+	joint: JT_OMBRO, revolute hinge,
+		NO_TRONCO, position, null, orientation, eye,
+		NO_BRACO, position, null, orientation, eye;
+end: elements;
