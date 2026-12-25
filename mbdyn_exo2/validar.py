@@ -127,8 +127,10 @@ def ler_linhas(caminho, rotulo):
     """Linhas de um .jnt ou .mov com o rotulo dado, uma por passo."""
     with open(caminho) as arq:
         linhas = [x.split() for x in arq]
-    return np.array([[float(v) for v in x] for x in linhas
-                     if x and x[0] == str(rotulo)])
+    linhas = [[float(v) for v in x] for x in linhas if x and x[0] == str(rotulo)]
+    # elemento que nunca ficou ativo: tabela vazia, larga o bastante para as
+    # colunas usadas
+    return np.array(linhas) if linhas else np.empty((0, 25))
 
 
 def rodar(mbdyn, caso, saida):
@@ -196,15 +198,16 @@ def figura(varreduras, din, caminho):
                       label=f"MBDyn, {nome}")
     eixos[0].axhline(0, color="0.6", lw=0.6)
     eixos[0].set(xlabel="θ (graus)", ylabel="torque no ombro (N·m)",
-                 title="Varredura estática", xlim=(0, 180))
+                 title="Varredura estática", xlim=(0, 180), ylim=(-7.5, 7))
     t, th, ref = din
     eixos[1].plot(t, np.degrees(ref), color="#2a78d6", lw=1.2, label="Python")
     eixos[1].plot(t[::200], np.degrees(th[::200]), "o", mfc="none", ms=4,
                   color="#eb6834", label="MBDyn")
     eixos[1].set(xlabel="tempo (s)", ylabel="θ (graus)",
                  title="Braço solto em θ = 60°", xlim=(0, t[-1]))
-    for ax in eixos:
-        ax.legend(frameon=False, fontsize=8)
+    eixos[0].legend(frameon=False, fontsize=8, ncol=2, loc="upper center")
+    eixos[1].set_ylim(-45, 80)
+    eixos[1].legend(frameon=False, fontsize=8, ncol=2, loc="upper center")
     fig.savefig(caminho, dpi=200)
 
 

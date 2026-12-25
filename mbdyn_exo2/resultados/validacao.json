@@ -1,0 +1,44 @@
+{
+ "entrada": {
+  "dif_max_torque_elastico_Nm": 8.43769498715119e-15,
+  "dif_max_torque_peso_Nm": 4.440892098500626e-15,
+  "dif_max_forca_N": 3.410605131648481e-13,
+  "dif_max_comprimento_mm": 1.1368683772161603e-13,
+  "angulos_com_regime_diferente": 0,
+  "dif_inercia_kgm2": 5.551115123125783e-17
+ },
+ "varredura_elastico": {
+  "passos": 1802,
+  "dif_max_torque_Nm": 1.3658671971228387e-09,
+  "theta_dif_max_graus": 1.0999999999995964,
+  "torque_max_mbdyn_Nm": 4.37869186537646,
+  "dif_max_forca_N": 5.837108574269223e-12,
+  "dif_max_comprimento_m": 2.3305801732931287e-15,
+  "passos_regime_II_mbdyn": 246,
+  "passos_regime_II_modelo": 246
+ },
+ "varredura_total": {
+  "passos": 1802,
+  "dif_max_torque_Nm": 9.976980130943502e-09,
+  "theta_dif_max_graus": 73.2000000000006,
+  "torque_max_mbdyn_Nm": 1.4695865360097,
+  "dif_max_forca_N": 6.178169087434071e-12,
+  "dif_max_comprimento_m": 2.3874235921539368e-15,
+  "passos_regime_II_mbdyn": 246,
+  "passos_regime_II_modelo": 246
+ },
+ "dinamica_livre": {
+  "passos": 10002,
+  "dif_max_theta_graus": 0.00030411398542994165,
+  "desvio_max_energia_J": 6.296448387121956e-06,
+  "desvio_relativo_energia": 1.992103656345991e-06,
+  "theta_min_graus": -36.574869452253104,
+  "theta_max_graus": 60.00000000000001
+ },
+ "aprovado": {
+  "entrada": true,
+  "varredura_elastico": true,
+  "varredura_total": true,
+  "dinamica_livre": true
+ }
+}

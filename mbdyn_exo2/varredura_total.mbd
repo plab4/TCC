@@ -30,6 +30,9 @@ begin: control data;
 	joints: 4;
 	rigid bodies: 4;
 	gravity;
+	# a geometria inicial ja satisfaz os vinculos; sem isto a forca do
+	# elastico poderia deslocar o angulo inicial na montagem
+	skip initial joint assembly;
 	output precision: 16;
 end: control data;
 
