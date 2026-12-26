@@ -39,6 +39,7 @@ end: control data;
 include: "exo2_nos.inc";
 
 begin: elements;
+	include: "membro_elementos.inc";
 	include: "exo2_elementos.inc";
 
 	# articulacao 20 com o angulo do braco imposto

@@ -1,0 +1,15 @@
+# Movimento imposto na elevacao, igual com e sem o exo.
+# HIPOTESE, nao dado medido: sobe de 0 a THETA_ALVO em T_MOV, espera T_ESPERA
+# e desce em T_MOV. O perfil 10 s^3 - 15 s^4 + 6 s^5 comeca e termina com
+# velocidade e aceleracao nulas. Os valores podem ser trocados sem editar o
+# arquivo, pela variavel de ambiente MBDYNVARS (ver elevacao.py).
+set: ifndef const real THETA_ALVO = 90.;	# graus
+set: ifndef const real T_MOV = 2.;	# s
+set: ifndef const real T_ESPERA = 1.;	# s
+# Braco parado antes do movimento. Nos primeiros passos as reacoes trazem um
+# transitorio numerico (secao 4.1.3 do manual) que decai em cerca de 0,04 s;
+# elevacao.py so analisa a partir do inicio do movimento.
+set: const real T_PARTIDA = 0.2;	# s
+set: const real THETA_INICIAL = 0.;
+set: const real FATOR_G = 1.;
+set: const real T_FINAL = T_PARTIDA + 2.*T_MOV + T_ESPERA;
