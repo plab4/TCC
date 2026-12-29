@@ -1,0 +1,186 @@
+# Gerado por juntar.py a partir de elevacao_sem_exo.mbd.
+# Elevacao do braco com movimento imposto, sem o exo: so o membro humano.
+begin: data;
+	problem: initial value;
+end: data;
+
+# Rotulos e grandezas derivadas comuns a todos os casos do exo 2.
+# Referencial: origem na articulacao 20 (pivo O), admitida no centro do ombro,
+# x anterior, y para cima, z saindo do plano. theta = 0 com o braco pendente,
+# 90 graus na horizontal e 180 graus na vertical para cima. O referencial do
+# braco tem origem em O e eixo x ao longo do braco, na direcao theta - 90.
+# GERADO por gerar_parametros.py. Nao editar a mao.
+# Origem: torque_model_ottobock.py e results/ottobock_tcc_numeros.json.
+# Curva da Figura 16 da EP 3 504 033 B1: tracejada. Unidades SI.
+
+# ancoragem A no tronco, em relacao ao pivo O [m]
+set: const real X_A = -0.08339040779093394;
+set: const real Y_A = -0.33135384620894587;
+# pino P da alavanca, no referencial do braco [m]
+set: const real X_P = -0.030861677231844655;
+set: const real Y_P = 0.016048461092498585;
+# elemento 78, no referencial do braco [m]
+set: const real X_C = -3.383320647632692e-06;
+set: const real Y_C = -0.0077539992618739255;
+# elastico: comprimento livre, trecho 78-P e rigidez.
+# K = K40 e hipotese de projeto (40 % do peso a 90 graus), nao medida.
+set: const real L_LIVRE = 0.3007501678440648;
+set: const real D_78P = 0.038971674611585454;
+set: const real K_EL = 2549.82087128749;
+
+# gravidade [m/s^2]
+set: const real G_ACEL = 9.80665;
+# braco: massa [kg], CG no referencial do braco [m], Izz no CG [kg m^2]
+set: const real M_BRACO = 1.9783;
+set: const real XG_BRACO = 0.16259723999999998;
+set: const real YG_BRACO = 0.0;
+set: const real J_BRACO = 0.0113597926680422;
+# antebraco: massa [kg], CG no referencial do braco [m], Izz no CG [kg m^2]
+set: const real M_ANTEBRACO = 1.1826;
+set: const real XG_ANTEBRACO = 0.40469486;
+set: const real YG_ANTEBRACO = 0.0;
+set: const real J_ANTEBRACO = 0.00600497532219285;
+# mao: massa [kg], CG no referencial do braco [m], Izz no CG [kg m^2]
+set: const real M_MAO = 0.4453;
+set: const real XG_MAO = 0.6186979999999999;
+set: const real YG_MAO = 0.0;
+set: const real J_MAO = 0.0008707669900795082;
+# exo: massa [kg], CG no referencial do braco [m], Izz no CG [kg m^2]
+set: const real M_EXO = 0.16395099999999999;
+set: const real XG_EXO = 0.04173083853799861;
+set: const real YG_EXO = 0.022398516913302313;
+set: const real J_EXO = 0.0009659;
+
+# comprimentos dos segmentos (De Leva), do ombro para a mao [m]
+set: const real L_BRACO = 0.2817;
+set: const real L_ANTEBRACO = 0.2689;
+set: const real L_MAO = 0.0862;
+
+set: const integer REF_BRACO = 1;
+
+# um no por corpo, no centro de massa do corpo
+set: const integer NO_TRONCO = 1;
+set: const integer NO_BRACO = 2;
+set: const integer NO_ANTEBRACO = 3;
+set: const integer NO_MAO = 4;
+set: const integer NO_EXO = 5;
+# nos de saida (dummy), com rotulo maior que o do no de base
+set: const integer NO_A = 11;
+set: const integer NO_P = 12;
+set: const integer NO_78 = 13;
+
+set: const integer JT_TRONCO = 1;
+set: const integer JT_COTOVELO = 2;
+set: const integer JT_PUNHO = 3;
+set: const integer JT_OMBRO = 10;
+set: const integer JT_ART20 = 20;
+set: const integer JT_BRACADEIRA = 21;
+set: const integer EL_REGIME_I = 31;
+set: const integer EL_REGIME_II = 32;
+
+# Regime II: o trecho A-78 leva a mesma tracao do elastico inteiro. A extensao
+# total e |A-78| + d - s0, logo o comprimento de referencia do trecho e s0 - d.
+set: const real L0_I = L_LIVRE;
+set: const real L0_II = L_LIVRE - D_78P;
+# Movimento imposto na elevacao, igual com e sem o exo.
+# HIPOTESE, nao dado medido: sobe de 0 a THETA_ALVO em T_MOV, espera T_ESPERA
+# e desce em T_MOV. O perfil 10 s^3 - 15 s^4 + 6 s^5 comeca e termina com
+# velocidade e aceleracao nulas. Os valores podem ser trocados sem editar o
+# arquivo, pela variavel de ambiente MBDYNVARS (ver elevacao.py).
+set: ifndef const real THETA_ALVO = 180.;	# graus
+set: ifndef const real T_MOV = 4.;	# s
+set: ifndef const real T_ESPERA = 1.;	# s
+# Braco parado antes do movimento. Nos primeiros passos as reacoes trazem um
+# transitorio numerico (secao 4.1.3 do manual) que decai em cerca de 0,04 s;
+# elevacao.py so analisa a partir do inicio do movimento.
+set: const real T_PARTIDA = 0.2;	# s
+set: const real THETA_INICIAL = 0.;
+set: const real FATOR_G = 1.;
+set: const real T_FINAL = T_PARTIDA + 2.*T_MOV + T_ESPERA;
+
+begin: initial value;
+	initial time: 0.;
+	final time: T_FINAL;
+	time step: 2.5e-4;
+	method: ms, 0.6;
+	tolerance: 1.e-8;
+	max iterations: 50;
+	derivatives tolerance: 1.e-4;
+	derivatives max iterations: 50;
+	linear solver: naive, colamd;
+end: initial value;
+
+begin: control data;
+	structural nodes: 4;
+	joints: 4;
+	rigid bodies: 3;
+	gravity;
+	# a geometria inicial ja satisfaz os vinculos
+	skip initial joint assembly;
+	# grava 1 a cada 10 passos
+	output meter: meter, 0., forever, steps, 10;
+	output precision: 16;
+end: control data;
+
+begin: nodes;
+	# Tronco na origem. Cada segmento tem o seu no no centro de massa, com
+	# velocidade inicial nula.
+	reference: REF_BRACO,
+		null,
+		euler, 0., 0., THETA_INICIAL - pi/2.,
+		null, null;
+	structural: NO_TRONCO, static,
+		null, eye, null, null;
+	structural: NO_BRACO, dynamic,
+		reference, REF_BRACO, XG_BRACO, YG_BRACO, 0.,
+		reference, REF_BRACO, eye,
+		null, null;
+	structural: NO_ANTEBRACO, dynamic,
+		reference, REF_BRACO, XG_ANTEBRACO, YG_ANTEBRACO, 0.,
+		reference, REF_BRACO, eye,
+		null, null;
+	structural: NO_MAO, dynamic,
+		reference, REF_BRACO, XG_MAO, YG_MAO, 0.,
+		reference, REF_BRACO, eye,
+		null, null;
+end: nodes;
+
+begin: elements;
+	# Tronco engastado, membro humano (De Leva) e gravidade: valem com e sem exo.
+	joint: JT_TRONCO, clamp, NO_TRONCO, node, node;
+
+	# Massa e inercia de cada segmento no seu centro de massa, que e o proprio
+	# no. Movimento plano: so Izz entra na dinamica. Ixx e Iyy repetem Izz
+	# apenas para preencher a matriz e nao afetam nenhum resultado.
+	body: 1, NO_BRACO, M_BRACO, null,
+		diag, J_BRACO, J_BRACO, J_BRACO;
+	body: 2, NO_ANTEBRACO, M_ANTEBRACO, null,
+		diag, J_ANTEBRACO, J_ANTEBRACO, J_ANTEBRACO;
+	body: 3, NO_MAO, M_MAO, null,
+		diag, J_MAO, J_MAO, J_MAO;
+
+	# Cotovelo e punho: juntas com angulo relativo imposto. O angulo e zero
+	# (membro estendido), a mesma hipotese do modelo estatico; o ultimo "null"
+	# de cada junta e esse angulo. O momento de cada junta sai no .jnt.
+	joint: JT_COTOVELO, total joint,
+		NO_BRACO, position, L_BRACO - XG_BRACO, 0., 0.,
+		NO_ANTEBRACO, position, L_BRACO - XG_ANTEBRACO, 0., 0.,
+		position constraint, active, active, active, null,
+		orientation constraint, active, active, active, null;
+	joint: JT_PUNHO, total joint,
+		NO_ANTEBRACO, position, L_BRACO + L_ANTEBRACO - XG_ANTEBRACO, 0., 0.,
+		NO_MAO, position, L_BRACO + L_ANTEBRACO - XG_MAO, 0., 0.,
+		position constraint, active, active, active, null,
+		orientation constraint, active, active, active, null;
+
+	gravity: uniform, 0., -1., 0., const, FATOR_G*G_ACEL;
+	# ombro com theta(t) imposto. O momento z desta junta e o torque
+	# que o ombro precisa fazer, com sinal trocado.
+	joint: JT_OMBRO, total joint,
+		NO_TRONCO, position, null,
+		NO_BRACO, position, -XG_BRACO, 0., 0.,
+		position constraint, active, active, active, null,
+		orientation constraint, active, active, active,
+			single, 0., 0., 1., string,
+			"-pi/2. + THETA_ALVO*pi/180.*((sramp(Time - T_PARTIDA, T_MOV)/T_MOV)^3*(10. - 15.*(sramp(Time - T_PARTIDA, T_MOV)/T_MOV) + 6.*(sramp(Time - T_PARTIDA, T_MOV)/T_MOV)^2) - (sramp(Time - T_PARTIDA - T_MOV - T_ESPERA, T_MOV)/T_MOV)^3*(10. - 15.*(sramp(Time - T_PARTIDA - T_MOV - T_ESPERA, T_MOV)/T_MOV) + 6.*(sramp(Time - T_PARTIDA - T_MOV - T_ESPERA, T_MOV)/T_MOV)^2))";
+end: elements;

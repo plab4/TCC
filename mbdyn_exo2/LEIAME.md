@@ -88,9 +88,20 @@ Hipóteses herdadas do TCC: K = K40 = 2,55 N/mm é hipótese de projeto, não me
 | `elevacao_com_exo.mbd`, `elevacao_sem_exo.mbd` | Elevação com movimento imposto |
 | `elevacao_movimento.set`, `elevacao_junta.inc` | Ângulo, tempos e perfil do movimento |
 | `elevacao.py` | Roda a elevação nas durações pedidas, confere e gera tabela e figura |
+| `juntar.py`, `arquivo_unico/` | Gera e guarda a elevação em arquivos `.mbd` únicos, sem `include`, para copiar para qualquer pasta |
 | `animar.py` | Desenha as posições calculadas pelo MBDyn: `poses.png` e `movimento.gif` |
 
 ## Como rodar
+
+Só com o MBDyn, sem Python e sem o resto da pasta, bastam os arquivos de `arquivo_unico/`. O cálculo é o mesmo; a saída é gravada a cada 2,5 ms, para os resultados ocuparem 10 vezes menos espaço.
+
+```bash
+mbdyn -f exo_2_completo.mbd
+# tempo (s) e torque do ombro (N.m), sem os 0,2 s de braço parado
+awk '$1==10 && ++n>80 {print (n-1)*2.5e-3, -$13}' exo_2_completo.jnt > torque.txt
+```
+
+Os `.mbd` da pasta principal usam `include` e só rodam com os outros arquivos ao lado.
 
 Com o MBDyn instalado:
 
