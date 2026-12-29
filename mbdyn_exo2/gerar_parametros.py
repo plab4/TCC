@@ -80,6 +80,11 @@ def texto(curva="tracejada", k=None):
                    (f"M_{nome}", c["massa"]), (f"XG_{nome}", c["pos"][0]/1e3),
                    (f"YG_{nome}", c["pos"][1]/1e3),
                    (f"J_{nome}", c["izz_cg"]/1e6)]
+    escala = m.ESTATURA/m.ESTATURA_REF_DE_LEVA
+    linhas += ["", "# comprimentos dos segmentos (De Leva), do ombro para a mao "
+               "[m]"]
+    linhas += [(f"L_{nome}", seg[2]*escala/1e3)
+               for nome, seg in zip(nomes, m.DE_LEVA_TAB4)]
     return "\n".join(x if isinstance(x, str) else
                      f"set: const real {x[0]} = {float(x[1])!r};"
                      for x in linhas) + "\n"

@@ -1,18 +1,29 @@
-# Rotulos e grandezas derivadas comuns aos tres casos do exo 2.
-# Referencial: origem na articulacao 20 (pivo O), x anterior, y para cima,
-# z saindo do plano. theta = 0 com o braco pendente e 90 graus na horizontal.
-# O eixo x do no BRACO aponta em theta - 90 graus.
+# Rotulos e grandezas derivadas comuns a todos os casos do exo 2.
+# Referencial: origem na articulacao 20 (pivo O), admitida no centro do ombro,
+# x anterior, y para cima, z saindo do plano. theta = 0 com o braco pendente,
+# 90 graus na horizontal e 180 graus na vertical para cima. O referencial do
+# braco tem origem em O e eixo x ao longo do braco, na direcao theta - 90.
 include: "parametros.set";
 
+set: const integer REF_BRACO = 1;
+
+# um no por corpo, no centro de massa do corpo
 set: const integer NO_TRONCO = 1;
 set: const integer NO_BRACO = 2;
+set: const integer NO_ANTEBRACO = 3;
+set: const integer NO_MAO = 4;
+set: const integer NO_EXO = 5;
 # nos de saida (dummy), com rotulo maior que o do no de base
 set: const integer NO_A = 11;
 set: const integer NO_P = 12;
 set: const integer NO_78 = 13;
 
 set: const integer JT_TRONCO = 1;
-set: const integer JT_OMBRO = 20;
+set: const integer JT_COTOVELO = 2;
+set: const integer JT_PUNHO = 3;
+set: const integer JT_OMBRO = 10;
+set: const integer JT_ART20 = 20;
+set: const integer JT_BRACADEIRA = 21;
 set: const integer EL_REGIME_I = 31;
 set: const integer EL_REGIME_II = 32;
 

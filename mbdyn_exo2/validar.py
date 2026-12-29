@@ -19,6 +19,7 @@ import shutil
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -28,7 +29,7 @@ from gerar_parametros import m
 
 AQUI = Path(__file__).resolve().parent
 CASOS = ("varredura_elastico", "varredura_total", "dinamica_livre")
-JT_OMBRO, EL_I, EL_II, NO_BRACO = 20, 31, 32, 2
+JT_OMBRO, EL_I, EL_II, NO_BRACO = 10, 31, 32, 2
 PASSO_DIN = 5e-4            # s, igual ao time step de dinamica_livre.mbd
 THETA0_DIN = 60.0           # graus, igual a THETA_INICIAL de dinamica_livre.mbd
 # criterios de aceitacao, fixados antes de rodar o MBDyn
@@ -123,14 +124,23 @@ def etapa_entrada(mod):
     }
 
 
+@lru_cache(maxsize=None)
+def ler_tabelas(caminho):
+    """Todas as linhas de um .jnt ou .mov, separadas pelo rotulo."""
+    grupos = {}
+    with open(caminho) as arq:
+        for linha in arq:
+            rotulo, _, resto = linha.strip().partition(" ")
+            grupos.setdefault(rotulo, []).append(resto)
+    return {r: np.hstack([np.full((len(x), 1), float(r)),
+                          np.loadtxt(x, ndmin=2)]) for r, x in grupos.items()}
+
+
 def ler_linhas(caminho, rotulo):
     """Linhas de um .jnt ou .mov com o rotulo dado, uma por passo."""
-    with open(caminho) as arq:
-        linhas = [x.split() for x in arq]
-    linhas = [[float(v) for v in x] for x in linhas if x and x[0] == str(rotulo)]
     # elemento que nunca ficou ativo: tabela vazia, larga o bastante para as
     # colunas usadas
-    return np.array(linhas) if linhas else np.empty((0, 25))
+    return ler_tabelas(caminho).get(str(rotulo), np.empty((0, 25)))
 
 
 def rodar(mbdyn, caso, saida):

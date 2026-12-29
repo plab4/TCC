@@ -1,22 +1,9 @@
-begin: nodes;
-	structural: NO_TRONCO, static,
-		null, eye, null, null;
-	structural: NO_BRACO, dynamic,
-		null,
-		euler, 0., 0., THETA_INICIAL - pi/2.,
+	# Braco do exo no seu centro de massa. O pino P e o elemento 78 sao pontos
+	# do braco do exo; a ancoragem A fica na barra 18, fixa no tronco.
+	structural: NO_EXO, dynamic,
+		reference, REF_BRACO, XG_EXO, YG_EXO, 0.,
+		reference, REF_BRACO, eye,
 		null, null;
 	structural: NO_A, dummy, NO_TRONCO, offset, X_A, Y_A, 0., eye;
-	structural: NO_P, dummy, NO_BRACO, offset, X_P, Y_P, 0., eye;
-	structural: NO_78, dummy, NO_BRACO, offset, X_C, Y_C, 0., eye;
-end: nodes;
-
-# F = K*(l - l0) so em tracao. O argumento e a deformacao l/l0 - 1; a faixa
-# vai ate 2 porque, fora dos pontos dados, o MBDyn zera a derivada.
-scalar function: "elastico_I", multilinear,
-	-1., 0.,
-	 0., 0.,
-	 2., 2.*K_EL*L0_I;
-scalar function: "elastico_II", multilinear,
-	-1., 0.,
-	 0., 0.,
-	 2., 2.*K_EL*L0_II;
+	structural: NO_P, dummy, NO_EXO, offset, X_P - XG_EXO, Y_P - YG_EXO, 0., eye;
+	structural: NO_78, dummy, NO_EXO, offset, X_C - XG_EXO, Y_C - YG_EXO, 0., eye;

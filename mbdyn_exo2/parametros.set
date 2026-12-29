@@ -39,3 +39,8 @@ set: const real M_EXO = 0.16395099999999999;
 set: const real XG_EXO = 0.04173083853799861;
 set: const real YG_EXO = 0.022398516913302313;
 set: const real J_EXO = 0.0009659;
+
+# comprimentos dos segmentos (De Leva), do ombro para a mao [m]
+set: const real L_BRACO = 0.2817;
+set: const real L_ANTEBRACO = 0.2689;
+set: const real L_MAO = 0.0862;

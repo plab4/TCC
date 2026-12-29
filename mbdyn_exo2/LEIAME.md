@@ -9,60 +9,78 @@ Os três casos rodaram no MBDyn (`develop`, commit `ef838837`) e coincidem com o
 | Verificação | Resultado | Critério |
 | --- | --- | --- |
 | Dados de entrada contra `torque_model_ottobock.py`, 1801 ângulos | 8,4·10⁻¹⁵ N·m | 10⁻⁹ N·m |
-| Torque do elástico, varredura de 0° a 180° | diferença máxima de 1,4·10⁻⁹ N·m | 10⁻⁵ N·m |
-| Torque do elástico mais peso, varredura de 0° a 180° | diferença máxima de 1,0·10⁻⁸ N·m | 10⁻⁵ N·m |
+| Torque do elástico, varredura de 0° a 180° | diferença máxima de 4,4·10⁻⁹ N·m | 10⁻⁵ N·m |
+| Torque do elástico mais peso, varredura de 0° a 180° | diferença máxima de 4,4·10⁻⁹ N·m | 10⁻⁵ N·m |
 | Transição entre os regimes | entre 24,5° e 24,6°, com 246 passos no regime II nos dois modelos | mesmo número de passos |
-| Braço solto em 60°, 5 s, contra integração independente | diferença máxima de 3,0·10⁻⁴ graus | 0,05° |
-| Conservação da energia | desvio de 2,0·10⁻⁶ da amplitude da energia potencial | 10⁻³ |
+| Braço solto em 60°, 5 s, contra integração independente | diferença máxima de 8,6·10⁻⁴ graus | 0,05° |
+| Conservação da energia | desvio de 4,3·10⁻⁶ da amplitude da energia potencial | 10⁻³ |
 
 Os critérios foram fixados antes da primeira execução. Ensaios complementares, feitos em cópias da pasta:
 
-- **Outras curvas:** com ℓ₀ das curvas pontilhada e contínua, os três casos também passam. Na pontilhada, a força do elástico zera em 166,2° e fica zero até o fim, como no modelo estático.
+- **Outras curvas:** com ℓ₀ das curvas pontilhada e contínua, os três casos também passam. Na pontilhada, a força do elástico zera em 166,1° e fica zero até o fim, como no modelo estático.
 - **Modelo errado:** com o elemento 78 ignorado (regime I sempre ativo), o validador reprova as duas varreduras e a dinâmica. A diferença de torque chega a 2,9 N·m em θ = 0°.
-- **Passo de tempo:** soltando o braço de 20°, sem cruzar a transição, o erro cai 4,00 vezes a cada redução do passo à metade (segunda ordem). Soltando de 60°, cai 4,1 e 3,2 vezes, porque a quina do torque na transição ocorre no meio de um passo.
+- **Passo de tempo:** soltando o braço de 20°, sem cruzar a transição, o erro cai 4,00 vezes a cada redução do passo à metade (segunda ordem). Soltando de 60°, cai 3,7 e 4,1 vezes, porque a quina do torque na transição ocorre no meio de um passo.
+- **Junta do cotovelo:** com o antebraço dobrado a 90° e o braço na horizontal, sem o exo, o ombro sustenta 7,652 N·m, igual ao calculado à mão, e o momento no cotovelo é nulo, porque o antebraço fica na vertical.
 
 **O que isso prova e o que não prova.** A concordância mostra que o MBDyn e o Python resolvem o mesmo modelo. Não é validação experimental, e não reduz a incerteza de K, de ℓ₀ nem das massas.
 
 ## Elevação do braço com e sem o exo
 
-Movimento imposto: o braço sobe de 0° a 90°, fica 1 s parado e desce no mesmo tempo da subida. **O movimento é hipótese, não dado medido.** O perfil é um polinômio de 5º grau com velocidade e aceleração nulas nas pontas, e a duração foi variada para mostrar o quanto ela pesa. "Sem o exo" tem só o membro humano, sem o elástico e sem o braço do exo. Números em `resultados/elevacao.csv`, gráfico em `resultados/elevacao.png`.
+Movimento imposto: a partir do repouso, o braço sobe de 0° a 180°, fica 1 s parado e desce no mesmo tempo da subida. **O movimento é hipótese, não dado medido.** O perfil é um polinômio de 5º grau com velocidade e aceleração nulas nas pontas, e a duração foi variada para mostrar o quanto ela pesa. "Sem o exo" tem só o membro humano, sem o elástico e sem o braço do exo. Números em `resultados/elevacao.csv`, gráfico em `resultados/elevacao.png`, posições em `resultados/poses.png` e animação em `resultados/movimento.gif`.
 
-| Grandeza | Subida em 1 s, sem / com | 2 s, sem / com | 4 s, sem / com |
+| Grandeza | Subida em 2 s, sem / com | 4 s, sem / com | 8 s, sem / com |
 | --- | --- | --- | --- |
-| Torque sustentando o braço a 90° (N·m) | 10,55 / 6,37 | 10,55 / 6,37 | 10,55 / 6,37 |
-| Torque médio em módulo no ciclo (N·m) | 7,65 / 4,42 | 7,08 / 4,18 | 6,69 / 4,09 |
-| Redução do torque médio | 42,2 % | 40,9 % | 38,8 % |
-| Trabalho do ombro na subida (J) | 10,55 / 6,14 | 10,55 / 6,14 | 10,55 / 6,14 |
+| Maior torque do ombro (N·m) | 10,69 / 6,39 | 10,56 / 6,46 | 10,55 / 6,53 |
+| Ângulo do maior torque | 81° / 83° | 88° / 101° | 89° / 104° |
+| Torque médio em módulo no ciclo (N·m) | 3,69 / 2,52 | 3,85 / 2,62 | 4,05 / 2,79 |
+| Redução do torque médio | 31,8 % | 31,9 % | 31,2 % |
+| Trabalho do ombro na subida (J) | 21,10 / 13,52 | 21,10 / 13,52 | 21,10 / 13,52 |
+| Maior momento no cotovelo (N·m) | 2,97 / 2,97 | 2,90 / 2,90 | 2,90 / 2,90 |
+| Maior momento no punho (N·m) | 0,31 / 0,31 | 0,30 / 0,30 | 0,30 / 0,30 |
 
-- **A redução a 90° não é um achado.** Ela vem de K40, escolhido para cobrir 40 % do peso nesse ângulo. Fica em 39,6 % porque o braço do exo acrescenta peso.
-- **O maior torque é o de sustentação nas três durações.** Na subida em 1 s, o torque cai antes do topo porque o braço já está desacelerando.
-- **Com o braço abaixado, o exo atrapalha.** Em 0° ele empurra o braço para cima e o ombro precisa fazer 1,47 N·m para baixo. No modelo estático, o módulo do torque do ombro fica maior com o exo do que sem ele abaixo de 3,9°. A causa é o elemento 78 fora do eixo (p = 7,754 mm no CAD); com p = 0, configuração preferida pela patente, o torque antes do contato é nulo.
-- **Conferência:** contra o cálculo em Python (inércia, elástico e peso), a diferença máxima é de 0,0074 N·m, na subida em 1 s, para um critério de 0,01. O trabalho na subida coincide com a variação da energia potencial.
+- **O tamanho da redução perto de 90° não é um achado.** Ele vem de K40, escolhido para cobrir 40 % do peso a 90°.
+- **O exo não alivia cotovelo nem punho.** Ele só age no ombro, e os momentos nas outras juntas são iguais com e sem o exo.
+- **Nas pontas do movimento, o exo atrapalha.** Com o braço parado em 0°, ele empurra o braço para cima e o ombro precisa fazer 1,47 N·m para baixo; em 180°, 0,20 N·m. No modelo estático, o módulo do torque do ombro fica maior com o exo do que sem ele abaixo de 3,9° e acima de 179,4°. Em 0°, a causa é o elemento 78 fora do eixo (p = 7,754 mm no CAD); com p = 0, configuração preferida pela patente, o torque antes do contato é nulo.
+- **Conferência:** contra o cálculo em Python (inércia, elástico e peso), a diferença máxima foi de 0,0019 N·m no ombro, 0,0007 N·m no cotovelo, 0,0001 N·m no punho e 0,00001 N·m na braçadeira, para um critério de 0,01. O trabalho na subida coincide com a variação da energia potencial.
 
-Limites: o torque é o momento resultante no ombro, não a força de cada músculo. O modelo é plano, com cotovelo estendido, mão vazia, tronco fixo e centro do ombro fixo, sem atrito nem perdas no elástico.
+A média inclui a pausa de 1 s no alto, onde o torque é quase nulo. Por isso ela cresce com a duração: a pausa pesa menos no ciclo.
 
-Dois ajustes numéricos foram necessários. As reações têm um transitório nos primeiros 0,04 s (seção 4.1.3 do manual do MBDyn), então o braço fica 0,2 s parado antes do movimento e esse trecho fica fora da análise. O passo foi reduzido de 1 ms para 0,25 ms, porque com 1 ms a subida em 1 s tinha erro de 0,030 N·m e não passava no critério.
+Limites: o torque é o momento resultante em cada junta, não a força de cada músculo. O modelo é plano, com cotovelo e punho estendidos, mão vazia, tronco fixo e centro do ombro fixo, sem atrito nem perdas no elástico. Até 180°, supõe que todo o giro acontece no ombro, sem a parcela da escápula.
+
+Dois ajustes numéricos foram necessários. As reações têm um transitório nos primeiros 0,04 s (seção 4.1.3 do manual do MBDyn), então o braço fica 0,2 s parado antes do movimento e esse trecho fica fora da análise. O passo foi reduzido de 1 ms para 0,25 ms, porque com 1 ms a subida de 0° a 90° em 1 s tinha erro de 0,030 N·m e não passava no critério.
 
 ## Modelo
 
-- Origem na articulação 20 (pivô O), x anterior, y para cima. θ = 0° com o braço pendente e 90° na horizontal, como no TCC.
-- **Tronco:** nó estático engastado, com a ancoragem A.
-- **Braço:** um nó com quatro corpos, que são braço, antebraço e mão (De Leva, 1996) e o braço do exoesqueleto (CAD). O pino P e o elemento 78 são pontos fixos nele.
-- **Elástico:** um `rod` por regime, com força K·(ℓ − ℓ₀) só em tração.
+- Origem na articulação 20 (pivô O), x anterior, y para cima. θ = 0° com o braço pendente, 90° na horizontal e 180° na vertical para cima, como no TCC.
+- **Tronco:** nó estático engastado, com a ancoragem A na barra 18.
+- **Corpos móveis:** braço, antebraço, mão (De Leva, 1996) e braço do exoesqueleto (CAD). Cada um tem o seu nó no próprio centro de massa, com massa e momento de inércia nesse ponto.
+- **Juntas:**
+
+| Junta | Liga | O que faz |
+| --- | --- | --- |
+| Ombro | tronco e braço | Gira; o ângulo é imposto, ou livre em `dinamica_livre.mbd` |
+| Cotovelo | braço e antebraço | Ângulo relativo imposto, igual a zero (membro estendido) |
+| Punho | antebraço e mão | Ângulo relativo imposto, igual a zero |
+| Articulação 20 | barra 18 e braço do exo | Gira livre |
+| Braçadeira 12 | braço e braço do exo | Obriga os dois a girar juntos; transmite só momento |
+
+- **Elástico:** um `rod` por regime, com força K·(ℓ − ℓ₀) só em tração. O pino P e o elemento 78 são pontos do braço do exo, sem massa própria.
   - Regime I: de A a P, com comprimento de referência ℓ₀.
   - Regime II: de A ao 78, com comprimento de referência ℓ₀ − d, em que d é o trecho fixo entre o 78 e P. Equivale ao pino sem atrito do modelo estático.
 - **Troca de regime:** calculada a cada passo pelo sinal de (P − A) × (C78 − A). O ângulo de transição não é imposto.
 
-Hipóteses herdadas do TCC: K = K40 = 2,55 N/mm é hipótese de projeto, não medida; ℓ₀ = 300,75 mm vem do espaçamento entre as curvas da Figura 16 da patente; o 78 é pontual e sem atrito; a barra 18 gira com o braço. Não há amortecimento no elástico, porque não há dado para ele.
+Para dobrar o cotovelo ou o punho, troca-se o último `null` da junta em `membro_elementos.inc` por um ângulo em função do tempo. O `elevacao.py` supõe o membro estendido, então a conferência dele deixa de valer nesse caso.
+
+Hipóteses herdadas do TCC: K = K40 = 2,55 N/mm é hipótese de projeto, não medida; ℓ₀ = 300,75 mm vem do espaçamento entre as curvas da Figura 16 da patente; o 78 é pontual e sem atrito; a barra 18 é fixa em relação ao tronco e a articulação 20 fica no centro do ombro. Não há amortecimento no elástico, porque não há dado para ele.
 
 ## Arquivos
 
 | Arquivo | Conteúdo |
 | --- | --- |
 | `gerar_parametros.py` | Gera `parametros.set` a partir do modelo em Python, em SI. Aceita `--curva` e `--k` |
-| `exo2_comum.set`, `exo2_nos.inc` | Rótulos, nós e lei do elástico |
-| `membro_elementos.inc` | Tronco, membro humano e gravidade: valem com e sem o exo |
-| `exo2_elementos.inc` | Só o exo: elástico nos dois regimes e braço do exo |
+| `exo2_comum.set` | Rótulos e grandezas derivadas |
+| `membro_nos.inc`, `membro_elementos.inc` | Tronco, braço, antebraço e mão, com cotovelo, punho e gravidade: valem com e sem o exo |
+| `exo2_nos.inc`, `exo2_elementos.inc`, `exo2_elastico.inc` | Só o exo: braço do exo, articulação 20, braçadeira e elástico |
 | `varredura_elastico.mbd` | Varredura estática de 0° a 180° sem gravidade: torque do elástico |
 | `varredura_total.mbd` | A mesma varredura com gravidade: elástico mais peso |
 | `dinamica_livre.mbd` | Braço solto em 60°, 5 s. É verificação numérica, não movimento humano: não há músculo, atrito nem batente, e a oscilação chega a θ = −36,6° na integração de referência |
@@ -70,6 +88,7 @@ Hipóteses herdadas do TCC: K = K40 = 2,55 N/mm é hipótese de projeto, não me
 | `elevacao_com_exo.mbd`, `elevacao_sem_exo.mbd` | Elevação com movimento imposto |
 | `elevacao_movimento.set`, `elevacao_junta.inc` | Ângulo, tempos e perfil do movimento |
 | `elevacao.py` | Roda a elevação nas durações pedidas, confere e gera tabela e figura |
+| `animar.py` | Desenha as posições calculadas pelo MBDyn: `poses.png` e `movimento.gif` |
 
 ## Como rodar
 
@@ -80,7 +99,8 @@ cd mbdyn_exo2
 python gerar_parametros.py          # opções: --curva, --k
 python validar.py --so-entrada      # não precisa do MBDyn
 python validar.py --mbdyn CAMINHO/bin/mbdyn
-python elevacao.py --mbdyn CAMINHO/bin/mbdyn --theta 90 --duracoes 1 2 4
+python elevacao.py --mbdyn CAMINHO/bin/mbdyn --theta 180 --duracoes 2 4 8
+python animar.py                    # depois de elevacao.py
 ```
 
 A saída completa fica em `saida/`, que não é versionada.

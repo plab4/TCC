@@ -23,8 +23,8 @@ begin: initial value;
 end: initial value;
 
 begin: control data;
-	structural nodes: 5;
-	joints: 4;
+	structural nodes: 8;
+	joints: 8;
 	rigid bodies: 4;
 	gravity;
 	# a geometria inicial ja satisfaz os vinculos; sem isto a forca do
@@ -33,14 +33,18 @@ begin: control data;
 	output precision: 16;
 end: control data;
 
-include: "exo2_nos.inc";
+begin: nodes;
+	include: "membro_nos.inc";
+	include: "exo2_nos.inc";
+end: nodes;
+include: "exo2_elastico.inc";
 
 begin: elements;
 	include: "membro_elementos.inc";
 	include: "exo2_elementos.inc";
 
-	# articulacao 20 livre em torno de z
+	# ombro livre em torno de z
 	joint: JT_OMBRO, revolute hinge,
 		NO_TRONCO, position, null, orientation, eye,
-		NO_BRACO, position, null, orientation, eye;
+		NO_BRACO, position, -XG_BRACO, 0., 0., orientation, eye;
 end: elements;

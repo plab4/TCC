@@ -1,12 +1,15 @@
 """Elevacao do braco no MBDyn: torque exigido do ombro com e sem o exo 2.
 
-    python elevacao.py --mbdyn CAMINHO [--theta 90] [--duracoes 1 2 4]
+    python elevacao.py --mbdyn CAMINHO [--theta 180] [--duracoes 2 4 8]
 
 Movimento imposto (hipotese): sobe de 0 a --theta em T, espera 1 s e desce em
 T. Roda no MBDyn os dois casos para cada T e confere cada instante, do inicio
 ao fim do movimento, com
 tau_ombro = I*theta'' - tau_elastico - tau_peso, calculado a parte com
 torque_model_ottobock.py e as derivadas analiticas do movimento.
+
+Confere do mesmo modo o momento no cotovelo, no punho e na bracadeira (o
+torque que o exo entrega ao braco).
 
 Sinal: positivo quando o ombro precisa levantar o braco; negativo quando
 precisa empurra-lo para baixo.
@@ -31,6 +34,7 @@ AQUI = Path(__file__).resolve().parent
 PASSO = 2.5e-4                # s, igual ao time step dos .mbd
 ESPERA = 1.0                # s
 PARTIDA = 0.2               # s, braco parado; igual a T_PARTIDA
+JT_COTOVELO, JT_PUNHO, JT_BRACADEIRA = 2, 3, 21
 CASOS = {"sem": "elevacao_sem_exo", "com": "elevacao_com_exo"}
 # criterios fixados antes de rodar
 TOL_TORQUE = 0.01           # N.m, cerca de 0,1 % do pico do peso
@@ -56,6 +60,32 @@ def torque_ombro_python(theta, acel, caso, p):
                          c["cg_angulo_braco_grau"])
     tau = c["izz_o_kgm2"]*acel - peso
     return tau - v.referencia(graus, p)[0]["tau"] if caso == "com" else tau
+
+
+def juntas_python(theta, acel, caso, p):
+    """Momentos no cotovelo e no punho e torque do exo no braco [N.m].
+
+    Com o membro estendido, cada segmento distal i, com CG a d_i do ombro e a
+    r_i da junta, pede J_i*theta'' + m_i*r_i*(d_i*theta'' + g*sen(theta)).
+    """
+    corpos, comp = gp.conjunto()["corpos"], [x[2] for x in m.DE_LEVA_TAB4]
+    escala = m.ESTATURA/m.ESTATURA_REF_DE_LEVA/1e3
+    eixo = {"cotovelo": comp[0]*escala, "punho": (comp[0] + comp[1])*escala}
+    r = {}
+    for nome, distais in (("cotovelo", corpos[1:3]), ("punho", corpos[2:3])):
+        r[nome] = sum(
+            c["izz_cg"]/1e6*acel + c["massa"]*(c["pos"][0]/1e3 - eixo[nome])
+            * (c["pos"][0]/1e3*acel + m.GRAVIDADE*np.sin(theta))
+            for c in distais)
+    if caso == "com":
+        graus, exo = np.degrees(theta), corpos[3]
+        raio = np.hypot(*exo["pos"])
+        peso = m.torque_peso(graus, exo["massa"], raio, np.degrees(
+            np.arctan2(exo["pos"][1], exo["pos"][0])))
+        inercia = (exo["izz_cg"] + exo["massa"]*raio**2)/1e6
+        r["exo_no_braco"] = (v.referencia(graus, p)[0]["tau"] + peso
+                             - inercia*acel)
+    return r
 
 
 def energia(theta, caso, p):
@@ -90,16 +120,27 @@ def rodar(mbdyn, caso, alvo, dur, saida):
     t = (np.arange(len(junta)) - n0)*PASSO
     if abs(t[-1] - (2*dur + ESPERA)) > 1.5*PASSO:
         raise SystemExit(f"{nome}: termina em {t[-1]:g} s")
-    return t[n0:], junta[n0:, 18] + np.pi/2, -junta[n0:, 12]
+    def momento(rotulo, sinal):
+        return sinal*v.ler_linhas(saida/f"{nome}.jnt", rotulo)[n0:, 12]
+    extras = {"cotovelo": momento(JT_COTOVELO, -1),
+              "punho": momento(JT_PUNHO, -1)}
+    if caso == "com":
+        extras["exo_no_braco"] = momento(JT_BRACADEIRA, 1)
+    return t[n0:], junta[n0:, 18] + np.pi/2, -junta[n0:, 12], extras
 
 
-def analisar(t, theta, tau, caso, alvo, dur, p):
+def analisar(t, theta, tau, extras, caso, alvo, dur, p):
     ref_th, om, ac = movimento(t, alvo, dur)
     ref = torque_ombro_python(ref_th, ac, caso, p)
     subida = t <= dur + PASSO/2
     pot = tau*om
     trab = float(np.trapezoid(pot[subida], t[subida]))
     de = energia(np.radians([0.0, float(alvo)]), caso, p)
+    ref_j = juntas_python(ref_th, ac, caso, p)
+    juntas = {}
+    for nome, valor in extras.items():
+        juntas[f"dif_max_{nome}_Nm"] = float(np.abs(valor - ref_j[nome]).max())
+        juntas[f"max_{nome}_Nm"] = float(np.abs(valor).max())
     parado = (t > dur + 0.1) & (t < dur + ESPERA - 0.1)
     i = np.abs(tau).argmax()
     return {
@@ -114,6 +155,7 @@ def analisar(t, theta, tau, caso, alvo, dur, p):
         "torque_braco_parado_0_graus_Nm": float(tau[0]),
         "trabalho_na_subida_J": trab,
         "trabalho_pela_energia_J": float(de[1] - de[0]),
+        **juntas,
     }
 
 
@@ -132,18 +174,20 @@ def figura(curvas, alvo, caminho):
                            sharey="row", sharex="col", squeeze=False,
                            height_ratios=(1, 2.4), constrained_layout=True)
     for j, d in enumerate(durs):
-        t, th, _ = curvas["com", d]
+        t, th = curvas["com", d][:2]
         ax[0, j].plot(t, np.degrees(th), color=tinta2, lw=2)
         ax[0, j].set_title(f"subida em {d:g} s".replace(".", ","),
                            color=tinta, fontsize=11)
         for caso in ("sem", "com"):
-            t, th, tau = curvas[caso, d]
+            t, th, tau = curvas[caso, d][:3]
             ax[1, j].plot(t, tau, color=cor[caso], lw=2, label=nome[caso],
                           solid_capstyle="round")
-            # rotulo no meio do trecho em que o braco fica parado no alvo
-            i = round((d + ESPERA/2)/PASSO)
+            # rotulo do maior torque da subida
+            i = tau[t <= d].argmax()
+            ax[1, j].plot(t[i], tau[i], "o", ms=8, color=cor[caso], mec="w",
+                          mew=1.5)
             ax[1, j].annotate(f"{tau[i]:.2f}".replace(".", ","),
-                              (t[i], tau[i]), xytext=(0, 6), ha="center",
+                              (t[i], tau[i]), xytext=(0, 8), ha="center",
                               textcoords="offset points", color=tinta,
                               fontsize=9)
         ax[1, j].axhline(0, color=tinta2, lw=0.8, zorder=1)
@@ -171,9 +215,9 @@ def figura(curvas, alvo, caminho):
 def main():
     leitor = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     leitor.add_argument("--mbdyn", default=shutil.which("mbdyn"))
-    leitor.add_argument("--theta", type=float, default=90.0, help="graus")
+    leitor.add_argument("--theta", type=float, default=180.0, help="graus")
     leitor.add_argument("--duracoes", type=float, nargs="+",
-                        default=[1.0, 2.0, 4.0], help="s")
+                        default=[2.0, 4.0, 8.0], help="s")
     leitor.add_argument("--saida", type=Path, default=AQUI/"saida")
     a = leitor.parse_args()
     if not a.mbdyn:
@@ -186,9 +230,11 @@ def main():
         curvas = dict(zip(chaves, ex.map(
             lambda k: rodar(a.mbdyn, k[0], a.theta, k[1], saida), chaves)))
     linhas, ok = [], True
-    for (caso, d), (t, th, tau) in curvas.items():
-        r = analisar(t, th, tau, caso, a.theta, d, p)
+    for (caso, d), (t, th, tau, extras) in curvas.items():
+        r = analisar(t, th, tau, extras, caso, a.theta, d, p)
         r["aprovado"] = (r["dif_max_torque_Nm"] < TOL_TORQUE
+                         and all(r[f"dif_max_{n}_Nm"] < TOL_TORQUE
+                                 for n in extras)
                          and r["dif_max_theta_graus"] < TOL_THETA
                          and abs(r["trabalho_na_subida_J"]
                                  - r["trabalho_pela_energia_J"]) < TOL_TRABALHO)
@@ -198,7 +244,7 @@ def main():
     figura(curvas, a.theta, saida/"elevacao.png")
     (saida/"elevacao.json").write_text(json.dumps(linhas, indent=1))
     with open(saida/"elevacao.csv", "w", newline="") as arq:
-        w = csv.DictWriter(arq, linhas[0].keys())
+        w = csv.DictWriter(arq, max(linhas, key=len).keys())
         w.writeheader()
         w.writerows(linhas)
     for x in linhas:

@@ -1,8 +1,8 @@
-	# articulacao 20 com theta(t) imposto. O momento z desta junta e o torque
+	# ombro com theta(t) imposto. O momento z desta junta e o torque
 	# que o ombro precisa fazer, com sinal trocado.
 	joint: JT_OMBRO, total joint,
 		NO_TRONCO, position, null,
-		NO_BRACO, position, null,
+		NO_BRACO, position, -XG_BRACO, 0., 0.,
 		position constraint, active, active, active, null,
 		orientation constraint, active, active, active,
 			single, 0., 0., 1., string,
