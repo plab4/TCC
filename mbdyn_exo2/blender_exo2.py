@@ -33,8 +33,8 @@ from mathutils import Vector
 ARQUIVO = ""           # ex.: r"\\wsl.localhost\Ubuntu\home\USUARIO\modelos\exo_2_completo.mov"
 FPS = 25
 COSTAS = 0.070         # m, do centro do ombro a superficie das costas (desenho)
-AFASTAMENTO = 0.083    # m, do centro do ombro ao plano medio do exo (desenho)
-MEIA_LARGURA = 0.19    # m, da coluna ao centro do ombro (desenho)
+AFASTAMENTO = 0.088    # m, do centro do ombro ao plano medio do exo (desenho)
+MEIA_LARGURA = 0.20    # m, da coluna ao centro do ombro, pela Figura 18 da EP
 OPACIDADE_CAD = {"elemento_8": 0.45, "capa_a": 0.30, "capa_b": 0.30}
 CENA = "Exo 2 MBDyn"
 
@@ -256,14 +256,14 @@ def boneco(d, raiz):
     """Tronco, cabeca e cinto: so ilustracao, com as costas planas."""
     c = COSTAS
     d.secoes("tronco", "tronco", raiz, (
-        (-0.52, 0.090, 0.060, c - 0.030), (-0.50, 0.130, 0.095, c - 0.008),
-        (-0.44, 0.160, 0.115, c), (-0.36, 0.152, 0.110, c),
-        (-0.27, 0.143, 0.105, c), (-0.14, 0.152, 0.125, c),
-        (-0.05, 0.155, 0.120, c), (0.01, 0.150, 0.100, c - 0.002),
-        (0.050, 0.115, 0.075, c - 0.010), (0.080, 0.075, 0.058, c - 0.022),
+        (-0.52, 0.100, 0.060, c - 0.030), (-0.50, 0.140, 0.095, c - 0.008),
+        (-0.44, 0.170, 0.115, c), (-0.36, 0.175, 0.112, c),
+        (-0.27, 0.180, 0.110, c), (-0.14, 0.184, 0.125, c),
+        (-0.05, 0.180, 0.118, c), (0.00, 0.168, 0.100, c - 0.003),
+        (0.045, 0.128, 0.075, c - 0.012), (0.080, 0.078, 0.058, c - 0.022),
         (0.105, 0.052, 0.050, c - 0.028), (0.19, 0.048, 0.052, c - 0.030)))
     d.secoes("cinto_16", "cinto", raiz, (
-        (-0.440, 0.166, 0.121, c + 0.005), (-0.385, 0.160, 0.117, c + 0.005)))
+        (-0.440, 0.177, 0.121, c + 0.005), (-0.385, 0.181, 0.118, c + 0.005)))
     d.esfera("cabeca", "tronco", raiz, (0, 0.265, -0.015), 0.115,
              (0.80, 1.08, 0.95))
 
