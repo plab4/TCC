@@ -1,1 +1,7 @@
 saida/
+__pycache__/
+# pecas do CAD e cenas do Blender: ficam so na maquina do autor
+pecas_cad/
+blender/
+*.blend
+*.blend1

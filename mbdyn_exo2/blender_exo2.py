@@ -11,11 +11,14 @@ comprimentos dos segmentos, a alavanca, a ancoragem A, o pino P e o elemento 78.
 O que e so desenho: espessuras, tronco, cabeca, bracadeira, prolongamento da
 barra 18 e o afastamento lateral do exo (no modelo, tudo esta no mesmo plano).
 
-Para trocar o desenho por uma peca do CAD: importar o STL e torna-lo filho do
-corpo (corpo_EXO, corpo_BRACO, ...). A origem de cada um e o centro de massa.
+Pecas do CAD: se houver uma pasta pecas_cad ao lado do .mov com barra_18.stl,
+barra_ancoragem.stl, elemento_8.stl, capa_a.stl e capa_b.stl (em mm, na posicao
+em que estao no Fusion), elas entram no lugar do exo esquematico. O elastico, o
+pino P e o elemento 78 nao estao no CAD e continuam desenhados pelo script.
 """
 import math
 import re
+import struct
 from pathlib import Path
 
 import bmesh
@@ -25,13 +28,23 @@ from mathutils import Vector
 ARQUIVO = ""           # ex.: r"\\wsl.localhost\Ubuntu\home\USUARIO\modelos\exo_2_completo.mov"
 FPS = 25
 AFASTAMENTO = 0.075    # m, so visual: exo ao lado do braco
+OPACIDADE_CAD = {"elemento_8": 0.45, "capa_a": 0.30, "capa_b": 0.30}
 CENA = "Exo 2 MBDyn"
+
+# pose do CAD, dos mesmos parametros do TCC (torque_model_ottobock.py)
+O_CAD = (31.023, 123.596)     # mm, eixo da articulacao 20 no Fusion
+Z_CAD = 4.2                   # mm, plano medio das pecas
+BRACO_CAD = 7.962             # graus, braco acima da horizontal no Fusion
+FIXAS = ("barra_18", "barra_ancoragem", "capa_a", "capa_b")
+COR_CAD = {"barra_18": "barra", "barra_ancoragem": "barra",
+           "elemento_8": "exo", "capa_a": "capa", "capa_b": "capa"}
 
 NOS = {"BRACO": 2, "ANTEBRACO": 3, "MAO": 4, "EXO": 5}
 NO_A, NO_P, NO_78 = 11, 12, 13
 CORES = {"pele": (0.80, 0.58, 0.45), "tronco": (0.62, 0.65, 0.70),
          "exo": (0.03, 0.19, 0.65), "barra": (0.20, 0.22, 0.25),
-         "elastico": (0.85, 0.14, 0.03), "escuro": (0.02, 0.02, 0.02)}
+         "elastico": (0.85, 0.14, 0.03), "escuro": (0.02, 0.02, 0.02),
+         "capa": (0.45, 0.47, 0.50)}
 
 
 # ---------------------------------------------------------------- leitura
@@ -84,19 +97,23 @@ class Desenho:
         self.cena = cena
         self.materiais = {}
 
-    def material(self, nome):
-        if nome not in self.materiais:
+    def material(self, nome, opacidade=1.0):
+        chave = nome, opacidade
+        if chave not in self.materiais:
             m = bpy.data.materials.new(f"exo2_{nome}")
             if m.node_tree is None:
                 m.use_nodes = True
             cor = (*CORES[nome], 1)
-            m.diffuse_color = cor
+            m.diffuse_color = (*CORES[nome], opacidade)
+            if opacidade < 1 and hasattr(m, "surface_render_method"):
+                m.surface_render_method = "BLENDED"      # EEVEE
             for no in m.node_tree.nodes:
                 if no.type == "BSDF_PRINCIPLED":
                     no.inputs["Base Color"].default_value = cor
                     no.inputs["Roughness"].default_value = 0.55
-            self.materiais[nome] = m
-        return self.materiais[nome]
+                    no.inputs["Alpha"].default_value = opacidade
+            self.materiais[chave] = m
+        return self.materiais[chave]
 
     def objeto(self, nome, dado, pai=None, pos=(0, 0, 0)):
         o = bpy.data.objects.new(nome, dado)
@@ -130,6 +147,52 @@ class Desenho:
         return o
 
 
+def ler_stl(caminho):
+    """Vertices unicos [mm] e triangulos de um STL binario."""
+    b = caminho.read_bytes()
+    n = struct.unpack("<I", b[80:84])[0]
+    if len(b) != 84 + 50*n:
+        raise RuntimeError(f"{caminho.name}: nao e um STL binario.")
+    indice, faces = {}, []
+    for k in range(n):
+        c = struct.unpack_from("<9f", b, 96 + 50*k)
+        f = [indice.setdefault(c[j:j + 3], len(indice)) for j in (0, 3, 6)]
+        if len(set(f)) == 3:
+            faces.append(f)
+    return list(indice), faces
+
+
+def pecas_cad(pasta):
+    """{nome: caminho} das cinco pecas, ou {} para usar o exo esquematico."""
+    pecas = {n: pasta/f"{n}.stl" for n in COR_CAD}
+    faltam = [n for n, c in pecas.items() if not c.is_file()]
+    if faltam and len(faltam) < len(pecas):
+        raise RuntimeError("Faltam pecas em " + str(pasta) + ": "
+                           + ", ".join(faltam))
+    return {} if faltam else pecas
+
+
+def montar_cad(d, p, raiz, corpo_exo, pecas):
+    """Poe cada peca no referencial em que ela se move."""
+    giro = math.radians(-BRACO_CAD)       # leva o eixo do braco do CAD a +x
+    c, s = math.cos(giro), math.sin(giro)
+    for nome, caminho in pecas.items():
+        verts, faces = ler_stl(caminho)
+        pts = [((x - O_CAD[0])/1e3, (y - O_CAD[1])/1e3,
+                (zz - Z_CAD)/1e3 + AFASTAMENTO) for x, y, zz in verts]
+        if nome not in FIXAS:
+            pts = [(c*x - s*y - p["XG_EXO"], s*x + c*y - p["YG_EXO"], zz)
+                   for x, y, zz in pts]
+        me = bpy.data.meshes.new(f"cad_{nome}")
+        me.from_pydata(pts, [], faces)
+        for f in me.polygons:
+            f.use_smooth = True
+        me.set_sharp_from_angle(angle=math.radians(30))
+        me.materials.append(d.material(COR_CAD[nome],
+                                       OPACIDADE_CAD.get(nome, 1.0)))
+        d.objeto(f"cad_{nome}", me, raiz if nome in FIXAS else corpo_exo)
+
+
 def limpar():
     """Apaga so o que uma execucao anterior deste script criou."""
     velha = bpy.data.scenes.get(CENA)
@@ -142,7 +205,7 @@ def limpar():
     bpy.data.scenes.remove(velha)
 
 
-def montar(d, p):
+def montar(d, p, pecas):
     # no MBDyn, y e a vertical; no Blender, z. A raiz faz a conversao.
     raiz = d.objeto("exo2_raiz", None)
     raiz.rotation_euler = (math.pi/2, 0, 0)
@@ -174,25 +237,15 @@ def montar(d, p):
         return (x - p["XG_EXO"], y - p["YG_EXO"], z + dz)
     e = corpos["EXO"]
     pino, el78 = (p["X_P"], p["Y_P"]), (p["X_C"], p["Y_C"])
-    d.tubo("alavanca", "exo", e, no_exo(0, 0), no_exo(*pino), 0.006)
-    d.tubo("pino_P", "exo", e, no_exo(*pino, -0.008), no_exo(*pino, 0.02), 0.004)
-    d.tubo("elemento_78", "escuro", e, no_exo(*el78, 0), no_exo(*el78, 0.022),
-           0.0035)
-    d.tubo("elemento_8", "exo", e, no_exo(0, 0), no_exo(0.17, 0), 0.008)
-    d.tubo("bracadeira_12", "exo", e, (0.145 - p["XG_EXO"], -p["YG_EXO"], 0),
-           (0.185 - p["XG_EXO"], -p["YG_EXO"], 0), 0.049, 0.048)
-    d.tubo("bracadeira_ligacao", "exo", e, no_exo(0.165, 0, -z + 0.03),
-           no_exo(0.165, 0), 0.008)
-    d.tubo("articulacao_20", "exo", e, no_exo(0, 0, -0.012), no_exo(0, 0, 0.010),
-           0.013)
+    if pecas:
+        montar_cad(d, p, raiz, e, pecas)
+        d.tubo("pino_P", "escuro", e, no_exo(*pino, -0.019),
+               no_exo(*pino, 0.019), 0.002)
+        d.tubo("elemento_78", "escuro", e, no_exo(*el78, -0.019),
+               no_exo(*el78, 0.019), 0.0025)
+    else:
+        esquema(d, p, raiz, e, no_exo, pino, el78)
 
-    # barra 18 fixa no tronco: passa por O e pela ancoragem A
-    a = Vector((p["X_A"], p["Y_A"], z))
-    o = Vector((0, 0, z))
-    d.tubo("barra_18", "barra", raiz, o - Vector((0, 0, 0.012)),
-           o + 1.25*(a - o) - Vector((0, 0, 0.012)), 0.007)
-    d.tubo("ancoragem_A", "barra", raiz, a - Vector((0, 0, 0.016)),
-           a + Vector((0, 0, 0.018)), 0.006)
     d.esfera("tronco", "tronco", raiz, (-0.02, -0.26, -0.20), 0.30,
              (0.40, 1.05, 0.56))
     d.tubo("pescoco", "tronco", raiz, (-0.01, 0.0, -0.20), (0.0, 0.14, -0.20),
@@ -214,11 +267,35 @@ def montar(d, p):
     return corpos, trechos
 
 
-def animar(cena, p, dt, nos, corpos, trechos):
+def esquema(d, p, raiz, e, no_exo, pino, el78):
+    """Exo so com os pontos do modelo, sem pecas do CAD."""
+    z = AFASTAMENTO
+    d.tubo("alavanca", "exo", e, no_exo(0, 0), no_exo(*pino), 0.006)
+    d.tubo("pino_P", "exo", e, no_exo(*pino, -0.008), no_exo(*pino, 0.02), 0.004)
+    d.tubo("elemento_78", "escuro", e, no_exo(*el78, 0), no_exo(*el78, 0.022),
+           0.0035)
+    d.tubo("elemento_8", "exo", e, no_exo(0, 0), no_exo(0.17, 0), 0.008)
+    d.tubo("bracadeira_12", "exo", e, (0.145 - p["XG_EXO"], -p["YG_EXO"], 0),
+           (0.185 - p["XG_EXO"], -p["YG_EXO"], 0), 0.049, 0.048)
+    d.tubo("bracadeira_ligacao", "exo", e, no_exo(0.165, 0, -z + 0.03),
+           no_exo(0.165, 0), 0.008)
+    d.tubo("articulacao_20", "exo", e, no_exo(0, 0, -0.012), no_exo(0, 0, 0.010),
+           0.013)
+
+    # barra 18 fixa no tronco: passa por O e pela ancoragem A
+    a = Vector((p["X_A"], p["Y_A"], z))
+    o = Vector((0, 0, z))
+    d.tubo("barra_18", "barra", raiz, o - Vector((0, 0, 0.012)),
+           o + 1.25*(a - o) - Vector((0, 0, 0.012)), 0.007)
+    d.tubo("ancoragem_A", "barra", raiz, a - Vector((0, 0, 0.016)),
+           a + Vector((0, 0, 0.018)), 0.006)
+
+
+def animar(cena, p, dt, nos, corpos, trechos, dz):
     ultimo = math.floor((len(nos[NOS["BRACO"]]) - 1)*dt*FPS + 1e-6)
     cena.render.fps, cena.render.fps_base = FPS, 1.0
     cena.frame_start, cena.frame_end = 0, ultimo
-    zf = AFASTAMENTO + 0.014
+    zf = AFASTAMENTO + dz
     contato_em = []
     for q in range(ultimo + 1):
         i = q/FPS/dt
@@ -291,8 +368,11 @@ def main():
     p, dt, nos = ler(mov)
     limpar()
     cena = bpy.data.scenes.new(CENA)
-    corpos, trechos = montar(Desenho(cena), p)
-    ultimo, contato = animar(cena, p, dt, nos, corpos, trechos)
+    pecas = pecas_cad(mov.parent/"pecas_cad")
+    corpos, trechos = montar(Desenho(cena), p, pecas)
+    # no CAD o elastico corre no plano medio; no esquema, a frente da barra
+    ultimo, contato = animar(cena, p, dt, nos, corpos, trechos,
+                             0.0 if pecas else 0.014)
     filmagem(cena, mov)
     if bpy.context.window:                           # com a janela aberta
         bpy.context.window.scene = cena
@@ -302,7 +382,7 @@ def main():
                 area.spaces[0].shading.type = "MATERIAL"
     cena.view_layers[0].update()       # sem janela, o 4.2 so anima depois disto
     cena.frame_set(0)
-    print(f"Exo 2: {mov.name}, {ultimo + 1} quadros a {FPS} por segundo "
+    print(f"Exo 2 ({'pecas do CAD' if pecas else 'esquematico'}): {mov.name}, {ultimo + 1} quadros a {FPS} por segundo "
           f"({ultimo/FPS:.2f} s); elastico encostado no 78 em "
           f"{sum(contato)} quadros.")
     return cena

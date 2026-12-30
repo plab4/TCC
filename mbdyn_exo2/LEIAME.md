@@ -131,6 +131,13 @@ O script cria uma cena própria e não mexe nas outras do arquivo aberto. Confer
 
 Vêm do MBDyn a posição e o ângulo dos corpos, os comprimentos dos segmentos e os pontos A, P e 78. São só desenho as espessuras, o tronco, a cabeça, a braçadeira, o prolongamento da barra 18 e o afastamento lateral do exo. **A cena é um esquema, não a aparência do produto.** O movimento é imposto e por isso é igual com e sem o exo: a diferença está no torque, que se vê em `resultados/elevacao.png`.
 
+**Com as peças do CAD:** se houver, ao lado do `.mov`, uma pasta `pecas_cad` com `barra_18.stl`, `barra_ancoragem.stl`, `elemento_8.stl`, `capa_a.stl` e `capa_b.stl` (STL binário, em mm, na posição do Fusion), o script usa essas peças no lugar do exo esquemático. O alinhamento usa os valores do TCC: eixo da articulação 20 em (31,023; 123,596) mm e braço a 7,962° acima da horizontal. Conferência: o centro de massa da malha do elemento 8 cai na origem do corpo do MBDyn com diferença de 0,005 mm. O elástico, o pino P e o elemento 78 não estão no CAD e são desenhados pelo script. As peças não são versionadas.
+
+Ao girar as peças do CAD com o movimento do modelo, aparecem duas interferências. O modelo do MBDyn não tem contato entre peças, então elas não alteram os resultados:
+
+- **Elemento 8 e barra 18:** o volume comum fica abaixo de 0,02 cm³ entre 60° e 150° e cresce nos extremos, até 0,32 cm³ em 0° e 1,08 cm³ em 180°.
+- **Elástico e capas:** com as capas fixas, a reta do elástico atravessa a parede de uma delas em 13 dos 14 ângulos conferidos, com o maior trecho, de 21 mm, em 0° e 15°.
+
 **Com o add-on BlendyN** (<https://github.com/zanoni-mbdyn/blendyn>, versão 1.3.0): lê os mesmos arquivos e desenha nós, corpos, juntas e elásticos por símbolos. Importou este modelo sem alteração. O ZIP do GitHub instala no Blender 4.2 LTS e é recusado no 5.3.1, porque traz bibliotecas só para Python 3.11 e 3.14.
 
 ## Como compilar o MBDyn
