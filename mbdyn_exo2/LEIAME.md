@@ -41,7 +41,7 @@ Movimento imposto: a partir do repouso, o braço sobe de 0° a 180°, fica 1 s p
 - **O tamanho da redução perto de 90° não é um achado.** Ele vem de K40, escolhido para cobrir 40 % do peso a 90°.
 - **O exo não alivia cotovelo nem punho.** Ele só age no ombro, e os momentos nas outras juntas são iguais com e sem o exo.
 - **Nas pontas do movimento, o exo atrapalha.** Com o braço parado em 0°, ele empurra o braço para cima e o ombro precisa fazer 1,47 N·m para baixo; em 180°, 0,20 N·m. No modelo estático, o módulo do torque do ombro fica maior com o exo do que sem ele abaixo de 3,9° e acima de 179,4°. Em 0°, a causa é o elemento 78 fora do eixo (p = 7,754 mm no CAD); com p = 0, configuração preferida pela patente, o torque antes do contato é nulo.
-- **Conferência:** contra o cálculo em Python (inércia, elástico e peso), a diferença máxima foi de 0,0019 N·m no ombro, 0,0007 N·m no cotovelo, 0,0001 N·m no punho e 0,00001 N·m na braçadeira, para um critério de 0,01. O trabalho na subida coincide com a variação da energia potencial.
+- **Conferência:** contra o cálculo em Python (inércia, elástico e peso), a diferença máxima foi de 0,0018 N·m no ombro, 0,0007 N·m no cotovelo, 0,0001 N·m no punho e 0,00001 N·m na braçadeira, para um critério de 0,01. O trabalho na subida coincide com a variação da energia potencial.
 
 A média inclui a pausa de 1 s no alto, onde o torque é quase nulo. Por isso ela cresce com a duração: a pausa pesa menos no ciclo.
 
