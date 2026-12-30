@@ -89,6 +89,7 @@ Hipóteses herdadas do TCC: K = K40 = 2,55 N/mm é hipótese de projeto, não me
 | `elevacao_movimento.set`, `elevacao_junta.inc` | Ângulo, tempos e perfil do movimento |
 | `elevacao.py` | Roda a elevação nas durações pedidas, confere e gera tabela e figura |
 | `juntar.py`, `arquivo_unico/` | Gera e guarda a elevação em arquivos `.mbd` únicos, sem `include`, para copiar para qualquer pasta |
+| `blender_exo2.py` | Monta no Blender a cena do exo 2 com o movimento calculado pelo MBDyn |
 | `animar.py` | Desenha as posições calculadas pelo MBDyn: `poses.png` e `movimento.gif` |
 
 ## Como rodar
@@ -116,12 +117,29 @@ python animar.py                    # depois de elevacao.py
 
 A saída completa fica em `saida/`, que não é versionada.
 
+## Blender
+
+O MBDyn calcula e o Blender só mostra: a cena é montada a partir dos arquivos `.mov`, `.log` e `.out` da simulação.
+
+**Com `blender_exo2.py`:**
+
+1. Deixar na mesma pasta `blender_exo2.py`, `exo_2_completo.mov`, `exo_2_completo.log` e `exo_2_completo.out`.
+2. No Blender, aba Scripting, Open, escolher o script e Run Script. Para usar outra simulação, escrever o caminho do `.mov` em `ARQUIVO`.
+3. Barra de espaço para ver o movimento em tempo real; Render > Render Animation para gravar `exo_2_completo_blender.mp4`.
+
+O script cria uma cena própria e não mexe nas outras do arquivo aberto. Conferido nas versões 4.2.23 e 5.3.1, sem janela: nos 231 quadros, a posição dos corpos e as pontas do elástico diferem do `.mov` em menos de 10⁻⁷ m. A imagem e o vídeo de amostra (`resultados/blender_amostra.png` e `resultados/blender_previa.mp4`) foram feitos com o motor Cycles; o script deixa o EEVEE selecionado, que não foi testado por exigir placa de vídeo.
+
+Vêm do MBDyn a posição e o ângulo dos corpos, os comprimentos dos segmentos e os pontos A, P e 78. São só desenho as espessuras, o tronco, a cabeça, a braçadeira, o prolongamento da barra 18 e o afastamento lateral do exo. **A cena é um esquema, não a aparência do produto.** O movimento é imposto e por isso é igual com e sem o exo: a diferença está no torque, que se vê em `resultados/elevacao.png`.
+
+**Com o add-on BlendyN** (<https://github.com/zanoni-mbdyn/blendyn>, versão 1.3.0): lê os mesmos arquivos e desenha nós, corpos, juntas e elásticos por símbolos. Importou este modelo sem alteração. O ZIP do GitHub instala no Blender 4.2 LTS e é recusado no 5.3.1, porque traz bibliotecas só para Python 3.11 e 3.14.
+
 ## Como compilar o MBDyn
 
 Passos usados no Ubuntu 24.04 (cerca de 8 minutos com 4 núcleos). O repositório oficial é <https://public.gitlab.polimi.it/DAER/mbdyn>. Aqui o mesmo commit foi obtido de uma cópia no GitHub, `Maarrk/mbdyn`, conferida pelo registro do repositório oficial de manuais, `mmorandi/MBDyn-manuals`.
 
 ```bash
-sudo apt-get install gfortran libtool libltdl-dev pkg-config bison flex libsuitesparse-dev
+sudo apt-get install build-essential git autoconf automake libtool libltdl-dev \
+  pkg-config bison flex gfortran libsuitesparse-dev
 git clone https://public.gitlab.polimi.it/DAER/mbdyn.git
 cd mbdyn && git checkout ef838837ed541675eebde714af22bf26c50066c3
 sh bootstrap.sh
