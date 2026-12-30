@@ -14,7 +14,8 @@ barra 18 e o afastamento lateral do exo (no modelo, tudo esta no mesmo plano).
 Pecas do CAD: se houver uma pasta pecas_cad ao lado do .mov com barra_18.stl,
 barra_ancoragem.stl, elemento_8.stl, capa_a.stl e capa_b.stl (em mm, na posicao
 em que estao no Fusion), elas entram no lugar do exo esquematico. O elastico, o
-pino P e o elemento 78 nao estao no CAD e continuam desenhados pelo script.
+pino P e o elemento 78 nao estao no CAD e continuam desenhados pelo script. As
+capas acompanham o elastico; o MBDyn nao tem a massa delas.
 """
 import math
 import re
@@ -35,7 +36,8 @@ CENA = "Exo 2 MBDyn"
 O_CAD = (31.023, 123.596)     # mm, eixo da articulacao 20 no Fusion
 Z_CAD = 4.2                   # mm, plano medio das pecas
 BRACO_CAD = 7.962             # graus, braco acima da horizontal no Fusion
-FIXAS = ("barra_18", "barra_ancoragem", "capa_a", "capa_b")
+FIXAS = ("barra_18", "barra_ancoragem")
+CAPAS = ("capa_a", "capa_b")   # giram em torno de A, alinhadas ao elastico
 COR_CAD = {"barra_18": "barra", "barra_ancoragem": "barra",
            "elemento_8": "exo", "capa_a": "capa", "capa_b": "capa"}
 
@@ -173,14 +175,26 @@ def pecas_cad(pasta):
 
 
 def montar_cad(d, p, raiz, corpo_exo, pecas):
-    """Poe cada peca no referencial em que ela se move."""
+    """Poe cada peca no referencial em que ela se move e devolve as capas.
+
+    As capas ficam num corpo proprio, com origem na ancoragem A, que gira com o
+    trecho do elastico que sai de A. Na pose do CAD esse giro e nulo.
+    """
     giro = math.radians(-BRACO_CAD)       # leva o eixo do braco do CAD a +x
     c, s = math.cos(giro), math.sin(giro)
+    q = math.radians(BRACO_CAD)
+    ap = Vector((math.cos(q)*p["X_P"] - math.sin(q)*p["Y_P"] - p["X_A"],
+                 math.sin(q)*p["X_P"] + math.cos(q)*p["Y_P"] - p["Y_A"]))
+    capas = d.objeto("corpo_CAPAS", None, raiz, (p["X_A"], p["Y_A"], 0))
+    capas.empty_display_size = 0.05
+    capas["direcao_no_cad"] = math.atan2(ap.y, ap.x)
     for nome, caminho in pecas.items():
         verts, faces = ler_stl(caminho)
         pts = [((x - O_CAD[0])/1e3, (y - O_CAD[1])/1e3,
                 (zz - Z_CAD)/1e3 + AFASTAMENTO) for x, y, zz in verts]
-        if nome not in FIXAS:
+        if nome in CAPAS:
+            pts = [(x - p["X_A"], y - p["Y_A"], zz) for x, y, zz in pts]
+        elif nome not in FIXAS:
             pts = [(c*x - s*y - p["XG_EXO"], s*x + c*y - p["YG_EXO"], zz)
                    for x, y, zz in pts]
         me = bpy.data.meshes.new(f"cad_{nome}")
@@ -190,7 +204,9 @@ def montar_cad(d, p, raiz, corpo_exo, pecas):
         me.set_sharp_from_angle(angle=math.radians(30))
         me.materials.append(d.material(COR_CAD[nome],
                                        OPACIDADE_CAD.get(nome, 1.0)))
-        d.objeto(f"cad_{nome}", me, raiz if nome in FIXAS else corpo_exo)
+        d.objeto(f"cad_{nome}", me, raiz if nome in FIXAS else
+                 capas if nome in CAPAS else corpo_exo)
+    return capas
 
 
 def limpar():
@@ -237,8 +253,9 @@ def montar(d, p, pecas):
         return (x - p["XG_EXO"], y - p["YG_EXO"], z + dz)
     e = corpos["EXO"]
     pino, el78 = (p["X_P"], p["Y_P"]), (p["X_C"], p["Y_C"])
+    capas = None
     if pecas:
-        montar_cad(d, p, raiz, e, pecas)
+        capas = montar_cad(d, p, raiz, e, pecas)
         d.tubo("pino_P", "escuro", e, no_exo(*pino, -0.019),
                no_exo(*pino, 0.019), 0.002)
         d.tubo("elemento_78", "escuro", e, no_exo(*el78, -0.019),
@@ -264,7 +281,7 @@ def montar(d, p, pecas):
             x, y, zz = v.co
             v.co = (zz + 0.5, y, -x)
         trechos.append(t)
-    return corpos, trechos
+    return corpos, trechos, capas
 
 
 def esquema(d, p, raiz, e, no_exo, pino, el78):
@@ -291,7 +308,7 @@ def esquema(d, p, raiz, e, no_exo, pino, el78):
            a + Vector((0, 0, 0.018)), 0.006)
 
 
-def animar(cena, p, dt, nos, corpos, trechos, dz):
+def animar(cena, p, dt, nos, corpos, trechos, capas, dz):
     ultimo = math.floor((len(nos[NOS["BRACO"]]) - 1)*dt*FPS + 1e-6)
     cena.render.fps, cena.render.fps_base = FPS, 1.0
     cena.frame_start, cena.frame_end = 0, ultimo
@@ -316,6 +333,10 @@ def animar(cena, p, dt, nos, corpos, trechos, dz):
             t.scale = ((v - u).length, 1, 1)
             for canal in ("location", "rotation_euler", "scale"):
                 t.keyframe_insert(canal, frame=q)
+        if capas:
+            capas.rotation_euler = (0, 0, math.atan2(m.y - pa.y, m.x - pa.x)
+                                    - capas["direcao_no_cad"])
+            capas.keyframe_insert("rotation_euler", frame=q)
         contato_em.append(contato)
     return ultimo, contato_em
 
@@ -369,9 +390,9 @@ def main():
     limpar()
     cena = bpy.data.scenes.new(CENA)
     pecas = pecas_cad(mov.parent/"pecas_cad")
-    corpos, trechos = montar(Desenho(cena), p, pecas)
+    corpos, trechos, capas = montar(Desenho(cena), p, pecas)
     # no CAD o elastico corre no plano medio; no esquema, a frente da barra
-    ultimo, contato = animar(cena, p, dt, nos, corpos, trechos,
+    ultimo, contato = animar(cena, p, dt, nos, corpos, trechos, capas,
                              0.0 if pecas else 0.014)
     filmagem(cena, mov)
     if bpy.context.window:                           # com a janela aberta
