@@ -35,7 +35,7 @@ FPS = 25
 COSTAS = 0.070         # m, do centro do ombro a superficie das costas (desenho)
 AFASTAMENTO = 0.088    # m, do centro do ombro ao plano medio do exo (desenho)
 MEIA_LARGURA = 0.20    # m, da coluna ao centro do ombro, pela Figura 18 da EP
-OPACIDADE_CAD = {"elemento_8": 0.45, "capa_a": 0.30, "capa_b": 0.30}
+OPACIDADE_CAD = {"elemento_8": 0.45}    # 1 = solido; as demais sao solidas
 CENA = "Exo 2 MBDyn"
 
 # pose do CAD, dos mesmos parametros do TCC (torque_model_ottobock.py)
@@ -52,7 +52,7 @@ NO_A, NO_P, NO_78 = 11, 12, 13
 CORES = {"pele": (0.80, 0.58, 0.45), "tronco": (0.62, 0.65, 0.70),
          "exo": (0.03, 0.19, 0.65), "barra": (0.20, 0.22, 0.25),
          "elastico": (0.85, 0.14, 0.03), "escuro": (0.02, 0.02, 0.02),
-         "capa": (0.45, 0.47, 0.50), "cinto": (0.10, 0.11, 0.13)}
+         "capa": (0.035, 0.045, 0.065), "cinto": (0.10, 0.11, 0.13)}
 
 
 # ---------------------------------------------------------------- leitura
@@ -392,8 +392,8 @@ def filmagem(cena, mov):
     m = MEIA_LARGURA
     for nome, onde, alvo, lente in (
             ("exo2_camera_lado", (4.0, 0.0, -0.05), (0, 0.0, -0.05), None),
-            ("exo2_camera_detalhe", (m + 0.10, -1.05, 0.06),
-             (m - 0.012, -0.08, -0.022), 100),
+            ("exo2_camera_detalhe", (m + 0.08, -1.15, 0.02),
+             (m - 0.010, -0.08, -0.075), 82),
             ("exo2_camera", (0.60, -3.65, 0.40), (0, 0, 0.03), 68)):
         cam = bpy.data.objects.new(nome, bpy.data.cameras.new(nome))
         cena.collection.objects.link(cam)
