@@ -127,9 +127,14 @@ O MBDyn calcula e o Blender só mostra: a cena é montada a partir dos arquivos 
 2. No Blender, aba Scripting, Open, escolher o script e Run Script. Para usar outra simulação, escrever o caminho do `.mov` em `ARQUIVO`.
 3. Barra de espaço para ver o movimento em tempo real; Render > Render Animation para gravar `exo_2_completo_blender.mp4`.
 
-O script cria uma cena própria e não mexe nas outras do arquivo aberto. Conferido nas versões 4.2.23 e 5.3.1, sem janela: nos 231 quadros, a posição dos corpos e as pontas do elástico diferem do `.mov` em menos de 10⁻⁷ m. A imagem e o vídeo de amostra (`resultados/blender_amostra.png` e `resultados/blender_previa.mp4`) foram feitos com o motor Cycles; o script deixa o EEVEE selecionado, que não foi testado por exigir placa de vídeo.
+O script cria uma cena própria e não mexe nas outras do arquivo aberto. Conferido nas versões 4.2.23 e 5.3.1, sem janela: nos 231 quadros, a posição dos corpos e as pontas do elástico diferem do `.mov` em menos de 10⁻⁷ m. A imagem de amostra (`resultados/blender_amostra.png`) foi feita com o motor Cycles; o script deixa o EEVEE selecionado, que não foi testado por exigir placa de vídeo.
 
-Vêm do MBDyn a posição e o ângulo dos corpos, os comprimentos dos segmentos e os pontos A, P e 78. São só desenho as espessuras, o tronco, a cabeça, a braçadeira, o prolongamento da barra 18 e o afastamento lateral do exo. **A cena é um esquema, não a aparência do produto.** O movimento é imposto e por isso é igual com e sem o exo: a diferença está no torque, que se vê em `resultados/elevacao.png`.
+Vêm do MBDyn a posição e o ângulo dos corpos, os comprimentos dos segmentos e os pontos A, P e 78. São só desenho as espessuras, o boneco, o cinto, a braçadeira e a articulação 22. **A cena é um esquema, não a aparência do produto.** O movimento é imposto e por isso é igual com e sem o exo: a diferença está no torque, que se vê em `resultados/elevacao.png`.
+
+**Posição no corpo, por indicação do autor:** os braços sobem no plano das costas (abdução), como nas Figuras 3 e 18 da EP 3 504 033 B1. A barra 18 fica rente às costas em todo o movimento, e a articulação 20 fica atrás do ombro, com o eixo passando pelo centro dele. As contas do MBDyn não mudam, porque o modelo é plano e vertical, com um braço só; o lado esquerdo da cena é o espelho do direito. Duas ressalvas:
+
+- As curvas das Figuras 16 e 17 da patente, usadas no ajuste, são em função da anteversão, com o braço à frente do corpo, e não da abdução.
+- Nas Figuras 3 e 18 da patente, a articulação 20 fica mais perto da coluna do que o centro do ombro. A cena mantém a hipótese do modelo, com os dois eixos coincidentes.
 
 **Com as peças do CAD:** se houver, ao lado do `.mov`, uma pasta `pecas_cad` com `barra_18.stl`, `barra_ancoragem.stl`, `elemento_8.stl`, `capa_a.stl` e `capa_b.stl` (STL binário, em mm, na posição do Fusion), o script usa essas peças no lugar do exo esquemático. O alinhamento usa os valores do TCC: eixo da articulação 20 em (31,023; 123,596) mm e braço a 7,962° acima da horizontal. Conferência: o centro de massa da malha do elemento 8 cai na origem do corpo do MBDyn com diferença de 0,005 mm. O elástico, o pino P e o elemento 78 não estão no CAD e são desenhados pelo script. As peças não são versionadas.
 

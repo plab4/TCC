@@ -8,8 +8,12 @@ nada escrito em ARQUIVO, procura exo_2_completo.mov ao lado deste script.
 
 O que vem do MBDyn: posicao e angulo de cada corpo, em todos os quadros, e os
 comprimentos dos segmentos, a alavanca, a ancoragem A, o pino P e o elemento 78.
-O que e so desenho: espessuras, tronco, cabeca, bracadeira, prolongamento da
-barra 18 e o afastamento lateral do exo (no modelo, tudo esta no mesmo plano).
+O que e so desenho: espessuras, boneco, cinto, bracadeira e articulacao 22.
+
+Posicao no corpo, por indicacao do autor: os bracos sobem no plano das costas
+(abducao), a barra 18 fica rente as costas e a articulacao 20 fica atras do
+ombro, com o eixo passando pelo centro dele. O modelo do MBDyn e plano e
+vertical, com um braco so; o lado esquerdo e o espelho do direito.
 
 Pecas do CAD: se houver uma pasta pecas_cad ao lado do .mov com barra_18.stl,
 barra_ancoragem.stl, elemento_8.stl, capa_a.stl e capa_b.stl (em mm, na posicao
@@ -28,7 +32,9 @@ from mathutils import Vector
 
 ARQUIVO = ""           # ex.: r"\\wsl.localhost\Ubuntu\home\USUARIO\modelos\exo_2_completo.mov"
 FPS = 25
-AFASTAMENTO = 0.075    # m, so visual: exo ao lado do braco
+COSTAS = 0.070         # m, do centro do ombro a superficie das costas (desenho)
+AFASTAMENTO = 0.083    # m, do centro do ombro ao plano medio do exo (desenho)
+MEIA_LARGURA = 0.19    # m, da coluna ao centro do ombro (desenho)
 OPACIDADE_CAD = {"elemento_8": 0.45, "capa_a": 0.30, "capa_b": 0.30}
 CENA = "Exo 2 MBDyn"
 
@@ -46,7 +52,7 @@ NO_A, NO_P, NO_78 = 11, 12, 13
 CORES = {"pele": (0.80, 0.58, 0.45), "tronco": (0.62, 0.65, 0.70),
          "exo": (0.03, 0.19, 0.65), "barra": (0.20, 0.22, 0.25),
          "elastico": (0.85, 0.14, 0.03), "escuro": (0.02, 0.02, 0.02),
-         "capa": (0.45, 0.47, 0.50)}
+         "capa": (0.45, 0.47, 0.50), "cinto": (0.10, 0.11, 0.13)}
 
 
 # ---------------------------------------------------------------- leitura
@@ -142,6 +148,31 @@ class Desenho:
         o.rotation_euler = (b - a).to_track_quat("Z", "Y").to_euler()
         return o
 
+    def secoes(self, nome, cor, pai, niveis, n=48):
+        """Volume por secoes horizontais (y, meia largura, frente, costas).
+
+        A metade de tras tem expoente 5, quase plana, e a da frente 2,5.
+        """
+        def criar(bm):
+            aneis = []
+            for y, a, frente, costas in niveis:
+                b, zc, anel = (costas + frente)/2, (costas - frente)/2, []
+                for k in range(n):
+                    g = 2*math.pi*k/n
+                    c, s = math.cos(g), math.sin(g)
+                    e = 2/(5.0 if s > 0 else 2.5)
+                    anel.append(bm.verts.new((
+                        a*math.copysign(abs(c)**e, c), y,
+                        zc + b*math.copysign(abs(s)**e, s))))
+                aneis.append(anel)
+            for u, v in zip(aneis, aneis[1:]):
+                for k in range(n):
+                    bm.faces.new((u[k], u[(k + 1) % n], v[(k + 1) % n], v[k]))
+            bm.faces.new(aneis[0])
+            bm.faces.new(aneis[-1][::-1])
+            bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        return self.malha(nome, cor, pai, (0, 0, 0), criar)
+
     def esfera(self, nome, cor, pai, pos, r, escala=(1, 1, 1)):
         o = self.malha(nome, cor, pai, pos, lambda bm: bmesh.ops.create_uvsphere(
             bm, u_segments=40, v_segments=24, radius=r))
@@ -221,14 +252,33 @@ def limpar():
     bpy.data.scenes.remove(velha)
 
 
-def montar(d, p, pecas):
+def boneco(d, raiz):
+    """Tronco, cabeca e cinto: so ilustracao, com as costas planas."""
+    c = COSTAS
+    d.secoes("tronco", "tronco", raiz, (
+        (-0.52, 0.090, 0.060, c - 0.030), (-0.50, 0.130, 0.095, c - 0.008),
+        (-0.44, 0.160, 0.115, c), (-0.36, 0.152, 0.110, c),
+        (-0.27, 0.143, 0.105, c), (-0.14, 0.152, 0.125, c),
+        (-0.05, 0.155, 0.120, c), (0.01, 0.150, 0.100, c - 0.002),
+        (0.050, 0.115, 0.075, c - 0.010), (0.080, 0.075, 0.058, c - 0.022),
+        (0.105, 0.052, 0.050, c - 0.028), (0.19, 0.048, 0.052, c - 0.030)))
+    d.secoes("cinto_16", "cinto", raiz, (
+        (-0.440, 0.166, 0.121, c + 0.005), (-0.385, 0.160, 0.117, c + 0.005)))
+    d.esfera("cabeca", "tronco", raiz, (0, 0.265, -0.015), 0.115,
+             (0.80, 1.08, 0.95))
+
+
+def montar(d, p, pecas, lado):
+    """Um braco com o exo. x do modelo: para fora do corpo; z: para tras."""
+    raiz = d.objeto(f"exo2_raiz_{lado}", None)
     # no MBDyn, y e a vertical; no Blender, z. A raiz faz a conversao.
-    raiz = d.objeto("exo2_raiz", None)
     raiz.rotation_euler = (math.pi/2, 0, 0)
+    raiz.location = (MEIA_LARGURA if lado == "D" else -MEIA_LARGURA, 0, 0)
+    raiz.scale = (1 if lado == "D" else -1, 1, 1)
     z = AFASTAMENTO
     corpos = {}
     for nome in NOS:
-        corpos[nome] = c = d.objeto(f"corpo_{nome}", None, raiz)
+        corpos[nome] = c = d.objeto(f"corpo_{nome}_{lado}", None, raiz)
         c.empty_display_size = 0.05
         # euler123 do MBDyn = Rx Ry Rz, que no Blender e a ordem ZYX
         c.rotation_mode = "ZYX"
@@ -263,17 +313,17 @@ def montar(d, p, pecas):
     else:
         esquema(d, p, raiz, e, no_exo, pino, el78)
 
-    d.esfera("tronco", "tronco", raiz, (-0.02, -0.26, -0.20), 0.30,
-             (0.40, 1.05, 0.56))
-    d.tubo("pescoco", "tronco", raiz, (-0.01, 0.0, -0.20), (0.0, 0.14, -0.20),
-           0.052)
-    d.esfera("cabeca", "tronco", raiz, (0.015, 0.22, -0.20), 0.115,
-             (0.90, 1.10, 0.78))
+    # so desenho: bracadeira no braco, ligacao com o elemento 8, articulacao 22
+    d.tubo("bracadeira_12", "cinto", e, no_exo(0.145, 0, -z), no_exo(0.195, 0, -z),
+           0.0455, 0.0435)
+    d.tubo("bracadeira_ligacao", "cinto", e, no_exo(0.17, 0.022, -z + 0.035),
+           no_exo(0.17, 0.030, -0.012), 0.012)
+    d.esfera("articulacao_22", "barra", raiz, (-0.060, -0.398, z), 0.012)
 
     # elastico: dois trechos de comprimento unitario, esticados a cada quadro
     trechos = []
     for k in (1, 2):
-        t = d.malha(f"elastico_{k}", "elastico", raiz, (0, 0, 0),
+        t = d.malha(f"elastico_{k}_{lado}", "elastico", raiz, (0, 0, 0),
                     lambda bm: bmesh.ops.create_cone(
                         bm, cap_ends=True, segments=20, radius1=0.0035,
                         radius2=0.0035, depth=1.0))
@@ -291,11 +341,7 @@ def esquema(d, p, raiz, e, no_exo, pino, el78):
     d.tubo("pino_P", "exo", e, no_exo(*pino, -0.008), no_exo(*pino, 0.02), 0.004)
     d.tubo("elemento_78", "escuro", e, no_exo(*el78, 0), no_exo(*el78, 0.022),
            0.0035)
-    d.tubo("elemento_8", "exo", e, no_exo(0, 0), no_exo(0.17, 0), 0.008)
-    d.tubo("bracadeira_12", "exo", e, (0.145 - p["XG_EXO"], -p["YG_EXO"], 0),
-           (0.185 - p["XG_EXO"], -p["YG_EXO"], 0), 0.049, 0.048)
-    d.tubo("bracadeira_ligacao", "exo", e, no_exo(0.165, 0, -z + 0.03),
-           no_exo(0.165, 0), 0.008)
+    d.tubo("elemento_8", "exo", e, no_exo(0, 0), no_exo(0.17, 0.030), 0.008)
     d.tubo("articulacao_20", "exo", e, no_exo(0, 0, -0.012), no_exo(0, 0, 0.010),
            0.013)
 
@@ -303,7 +349,7 @@ def esquema(d, p, raiz, e, no_exo, pino, el78):
     a = Vector((p["X_A"], p["Y_A"], z))
     o = Vector((0, 0, z))
     d.tubo("barra_18", "barra", raiz, o - Vector((0, 0, 0.012)),
-           o + 1.25*(a - o) - Vector((0, 0, 0.012)), 0.007)
+           o + 1.18*(a - o) - Vector((0, 0, 0.012)), 0.007)
     d.tubo("ancoragem_A", "barra", raiz, a - Vector((0, 0, 0.016)),
            a + Vector((0, 0, 0.018)), 0.006)
 
@@ -342,16 +388,23 @@ def animar(cena, p, dt, nos, corpos, trechos, capas, dz):
 
 
 def filmagem(cena, mov):
-    # para gravar o detalhe: selecionar a camera e View > Cameras > Set Active
+    # para gravar outra vista: selecionar a camera e View > Cameras > Set Active
+    m = MEIA_LARGURA
     for nome, onde, alvo, lente in (
-            ("exo2_camera_detalhe", (0.10, -0.95, 0.06), (-0.005, 0, -0.01), 105),
-            ("exo2_camera", (0.95, -2.85, 0.40), (0.16, 0, 0.01), 70)):
+            ("exo2_camera_lado", (4.0, 0.0, -0.05), (0, 0.0, -0.05), None),
+            ("exo2_camera_detalhe", (m + 0.10, -1.05, 0.06),
+             (m - 0.012, -0.08, -0.022), 100),
+            ("exo2_camera", (0.60, -3.65, 0.40), (0, 0, 0.03), 68)):
         cam = bpy.data.objects.new(nome, bpy.data.cameras.new(nome))
         cena.collection.objects.link(cam)
         cam.location, alvo = onde, Vector(alvo)
         cam.rotation_euler = (alvo - Vector(onde)).to_track_quat(
             "-Z", "Y").to_euler()
-        cam.data.lens, cam.data.clip_start = lente, 0.01
+        cam.data.clip_start = 0.01
+        if lente:
+            cam.data.lens = lente
+        else:                                    # perfil, sem perspectiva
+            cam.data.type, cam.data.ortho_scale = "ORTHO", 1.3
         cena.camera = cam
     for nome, forca, giro in (("sol", 2.2, (0.9, 0.1, 0.5)),
                               ("contraluz", 0.6, (1.1, 0.0, -1.1))):
@@ -390,10 +443,15 @@ def main():
     limpar()
     cena = bpy.data.scenes.new(CENA)
     pecas = pecas_cad(mov.parent/"pecas_cad")
-    corpos, trechos, capas = montar(Desenho(cena), p, pecas)
-    # no CAD o elastico corre no plano medio; no esquema, a frente da barra
-    ultimo, contato = animar(cena, p, dt, nos, corpos, trechos, capas,
-                             0.0 if pecas else 0.014)
+    d = Desenho(cena)
+    corpo = d.objeto("exo2_corpo", None)
+    corpo.rotation_euler = (math.pi/2, 0, 0)
+    boneco(d, corpo)
+    for lado in "DE":
+        corpos, trechos, capas = montar(d, p, pecas, lado)
+        # no CAD o elastico corre no plano medio; no esquema, atras da barra
+        ultimo, contato = animar(cena, p, dt, nos, corpos, trechos, capas,
+                                 0.0 if pecas else 0.014)
     filmagem(cena, mov)
     if bpy.context.window:                           # com a janela aberta
         bpy.context.window.scene = cena
